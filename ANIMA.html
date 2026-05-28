@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANIMA Wellness Club — DCF Institucional 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --header-bg: #0f3d26;
+  --header-bg-2: #1a5c3a;
+  --olive-darkest: #0a2918;
+  --olive-dark: #145232;
+  --olive-mid: #1a6640;
+  --olive: #1f7a4a;
+  --olive-light: #2a9660;
+  --olive-bright: #38b878;
+  --olive-pale: #a0d8bc;
+  --bg: #f2f7f4;
+  --card-bg: #ffffff;
+  --card-border: #cce0d6;
+  --card-border-strong: #a8ccba;
+  --text-dark: #0e2a1c;
+  --text-mid: #2a5040;
+  --text-muted: #6a9078;
+  --text-on-dark: #e8f5ee;
+  --text-on-dark-mid: #a0ccb4;
+  --text-on-dark-muted: #5a8a6e;
+  --gold: #c8972a;
+  --cyan: #2a8baa;
+  --green: #1f7a4a;
+  --red: #c04040;
+  --amber: #d4a85a;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  background: var(--bg);
+  color: var(--text-dark);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+.wrapper { position: relative; }
+header {
+  background: linear-gradient(180deg, var(--header-bg) 0%, var(--header-bg-2) 100%);
+  color: var(--text-on-dark);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 3px solid #2a9660;
+}
+.header-inner { padding: 0 56px; }
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 36px 0 40px;
+  min-height: 134px;
+}
+.brand h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+}
+.brand h1 .em { color: var(--olive-light); font-weight: 600; }
+.brand h1 .rev { color: var(--text-on-dark-muted); font-size: 14px; font-weight: 500; margin-left: 8px; letter-spacing: 0.05em; }
+.brand p { font-size: 11px; color: var(--text-on-dark-mid); letter-spacing: 0.18em; text-transform: uppercase; margin-top: 6px; font-weight: 500; }
+.header-kpis { display: flex; gap: 44px; align-items: center; }
+.kpi-item { text-align: left; }
+.kpi-item .label { font-size: 10px; color: var(--text-on-dark-muted); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 6px; }
+.kpi-item .value { font-size: 22px; font-weight: 700; color: var(--olive-light); line-height: 1; letter-spacing: -0.01em; }
+.kpi-item .value.pale { color: var(--olive-pale); }
+.kpi-item .value.gold { color: var(--gold); }
+.kpi-item .value.cyan { color: #7dd4e8; }
+.header-meta {
+  display: flex; gap: 32px; padding: 14px 0 18px;
+  border-top: 1px solid rgba(42,150,96,0.15);
+  font-size: 12px; color: var(--text-on-dark-muted); font-weight: 500; flex-wrap: wrap;
+}
+.header-meta .meta-item .lbl { color: var(--text-on-dark-muted); }
+.header-meta .meta-item .val { color: var(--olive-light); font-weight: 600; margin-left: 4px; }
+.nav-tabs {
+  display: flex; gap: 0; overflow-x: auto; scrollbar-width: none;
+  background: var(--card-bg); border-bottom: 1px solid var(--card-border);
+  position: sticky; top: 134px; z-index: 90;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tabs-inner {
+  padding: 0 56px; display: flex; gap: 0; width: 100%;
+}
+.tab-btn {
+  padding: 18px 24px 16px; background: none; border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted); font-family: 'Montserrat', sans-serif;
+  font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text-dark); }
+.tab-btn.active { color: var(--olive-dark); border-bottom-color: var(--olive); font-weight: 700; }
+.content { padding: 40px 56px 100px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 18px; font-weight: 500; color: var(--text-mid); margin: 32px 0 20px; letter-spacing: -0.005em; }
+.section-title.first { margin-top: 0; }
+.hero-banner {
+  background: linear-gradient(135deg, var(--olive-dark) 0%, var(--olive-mid) 50%, var(--olive) 100%);
+  border-radius: 14px; padding: 28px 36px; margin-bottom: 28px; color: #fff;
+  display: flex; align-items: center; gap: 28px;
+  box-shadow: 0 8px 24px rgba(122,154,62,0.18); position: relative; overflow: hidden;
+}
+.hero-banner::before {
+  content: ''; position: absolute; top: -50%; right: -10%; width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.08), transparent 70%); pointer-events: none;
+}
+.hero-icon {
+  width: 58px; height: 58px; border-radius: 50%;
+  background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 28px;
+  color: var(--olive-pale); flex-shrink: 0; position: relative; z-index: 1;
+}
+.hero-content { display: flex; gap: 48px; align-items: center; flex: 1; position: relative; z-index: 1; flex-wrap: wrap; }
+.hero-item .hero-label { font-size: 10px; color: rgba(255,255,255,0.7); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 8px; }
+.hero-item .hero-value { font-size: 30px; font-weight: 700; color: #fff; line-height: 1; letter-spacing: -0.015em; }
+.hero-item .hero-value.cyan { color: #7dd4e8; }
+.hero-item .hero-value.gold { color: #f0d080; }
+.hero-item .hero-note { font-size: 11px; color: rgba(255,255,255,0.65); margin-top: 6px; font-weight: 500; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 28px; }
+.metric-card {
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 12px; padding: 22px 24px; position: relative; transition: all 0.2s;
+}
+.metric-card:hover { border-color: var(--olive-light); box-shadow: 0 4px 16px rgba(31,122,74,0.08); }
+.metric-card::before {
+  content: ''; position: absolute; left: 0; top: 16px; bottom: 16px;
+  width: 3px; background: var(--olive); border-radius: 2px;
+}
+.metric-card.gold::before { background: var(--gold); }
+.metric-card.cyan::before { background: var(--cyan); }
+.metric-card.green::before { background: var(--green); }
+.metric-card.red::before { background: var(--red); }
+.metric-card.amber::before { background: var(--amber); }
+.metric-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.13em; margin-bottom: 12px; font-weight: 600; }
+.metric-value { font-size: 28px; font-weight: 700; color: var(--gold); line-height: 1; letter-spacing: -0.015em; }
+.metric-value.olive { color: var(--olive); }
+.metric-value.cyan { color: var(--cyan); }
+.metric-value.green { color: var(--green); }
+.metric-value.red { color: var(--red); }
+.metric-value.amber { color: var(--amber); }
+.metric-value.dark { color: var(--text-dark); }
+.metric-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; font-weight: 500; }
+.chart-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 26px; margin-bottom: 22px; }
+.chart-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.chart-title { font-weight: 700; font-size: 13px; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.08em; }
+.chart-title .em-light { color: var(--text-muted); font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+.chart-subtitle { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+.chart-tag { font-size: 10px; padding: 4px 12px; border-radius: 20px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.chart-tag.olive { background: rgba(31,122,74,0.1); color: var(--olive-dark); border: 1px solid rgba(31,122,74,0.25); }
+.chart-tag.cyan { background: rgba(42,139,170,0.1); color: var(--cyan); border: 1px solid rgba(42,139,170,0.25); }
+.chart-tag.gold { background: rgba(200,151,42,0.1); color: var(--gold); border: 1px solid rgba(200,151,42,0.25); }
+.chart-tag.amber { background: rgba(212,168,90,0.1); color: var(--amber); border: 1px solid rgba(212,168,90,0.25); }
+.chart-wrap { position: relative; height: 280px; }
+.chart-wrap.tall { height: 340px; }
+.table-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; margin-bottom: 22px; }
+.table-header { padding: 18px 26px; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+.table-title { font-weight: 700; font-size: 13px; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.08em; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl thead th { background: var(--header-bg); color: #fff; padding: 14px 18px; text-align: right; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; border: none; }
+.tbl thead th:first-child { text-align: left; font-weight: 700; }
+.tbl tbody tr { border-bottom: 1px solid var(--card-border); transition: background 0.15s; }
+.tbl tbody tr:hover { background: rgba(31,122,74,0.04); }
+.tbl tbody td { padding: 11px 18px; text-align: right; color: var(--text-dark); font-size: 12.5px; font-weight: 500; }
+.tbl tbody td:first-child { text-align: left; font-weight: 500; }
+.tbl tbody tr.subtotal td { background: rgba(31,122,74,0.06); font-weight: 700; color: var(--olive-dark); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+.tbl tbody tr.total td { background: var(--header-bg); font-weight: 700; color: var(--olive-light); border-top: 2px solid var(--olive); }
+.tbl tbody tr.total td:first-child { color: #fff; }
+.neg { color: var(--red) !important; }
+.pos { color: var(--green) !important; }
+.muted-cell { color: var(--text-muted) !important; }
+.val-bridge {
+  display: flex; align-items: stretch; gap: 0;
+  background: var(--card-bg); border: 1px solid var(--card-border);
+  border-radius: 12px; overflow: hidden; margin-bottom: 24px;
+}
+.val-step { flex: 1; padding: 24px; border-right: 1px solid var(--card-border); position: relative; }
+.val-step:last-child { border-right: none; }
+.val-step::after {
+  content: '→'; position: absolute; right: -9px; top: 50%; transform: translateY(-50%);
+  color: var(--olive); font-size: 18px; z-index: 2; background: var(--card-bg);
+  width: 18px; text-align: center; font-weight: 300; line-height: 1;
+}
+.val-step:last-child::after { display: none; }
+.val-step .step-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.13em; font-weight: 600; margin-bottom: 10px; }
+.val-step .step-value { font-weight: 700; font-size: 21px; color: var(--text-dark); letter-spacing: -0.01em; }
+.val-step .step-value.olive { color: var(--olive); }
+.val-step .step-value.green { color: var(--green); }
+.val-step .step-value.cyan { color: var(--cyan); }
+.val-step .step-value.gold { color: var(--gold); }
+.val-step .step-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+.sensitivity-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sensitivity-table th, .sensitivity-table td { padding: 10px 14px; text-align: center; border: 1px solid var(--card-border); font-size: 11.5px; font-weight: 500; }
+.sensitivity-table thead th { background: var(--header-bg); color: #fff; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; border-color: var(--header-bg); }
+.sensitivity-table tbody th { background: rgba(31,122,74,0.08); color: var(--olive-dark); font-size: 10px; text-align: left; padding-left: 16px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.heat-h { background: rgba(31,122,74,0.15) !important; color: var(--green) !important; font-weight: 600; }
+.heat-m { background: rgba(212,168,90,0.12) !important; color: #946d2a !important; }
+.heat-l { background: rgba(199,92,92,0.1) !important; color: var(--red) !important; }
+.heat-base { background: linear-gradient(135deg, var(--olive) 0%, var(--olive-light) 100%) !important; color: #fff !important; font-weight: 700; border: 1px solid var(--olive-dark) !important; }
+.wacc-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 22px; }
+.param-list { list-style: none; }
+.param-list li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--card-border); font-size: 13px; }
+.param-list li:last-child { border-bottom: none; }
+.param-list .p-label { color: var(--text-mid); font-weight: 500; }
+.param-list .p-val { color: var(--olive-dark); font-weight: 700; }
+.param-list .highlight { border-top: 2px solid var(--olive); margin-top: 4px; padding-top: 14px; }
+.param-list .highlight .p-label { color: var(--olive-dark); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 12px; }
+.param-list .highlight .p-val { color: var(--olive); font-size: 18px; }
+.scenario-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 24px; }
+.scenario-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; }
+.scenario-card.base { border-color: var(--olive); box-shadow: 0 4px 20px rgba(31,122,74,0.12); }
+.scenario-card.base .sc-header { color: var(--olive); }
+.scenario-card.cons .sc-header { color: var(--red); }
+.scenario-card.opt .sc-header { color: var(--gold); }
+.sc-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; }
+.sc-item { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--card-border); font-size: 12.5px; }
+.sc-item:last-child { border-bottom: none; }
+.sc-label { color: var(--text-mid); }
+.sc-val { font-weight: 700; color: var(--text-dark); }
+.footer-bar {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+  background: var(--header-bg); color: var(--text-on-dark-muted);
+  font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em;
+  padding: 10px 56px; border-top: 1px solid var(--olive-dark);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.footer-bar span.sep { color: var(--olive-dark); }
+@media (max-width: 1100px) {
+  .header-inner { padding: 0 24px; }
+  .nav-tabs-inner { padding: 0 24px; }
+  .content { padding: 28px 24px 100px; }
+  .header-kpis { display: none; }
+  .header-meta { overflow-x: auto; }
+  .grid-2, .grid-3, .grid-4, .wacc-grid, .scenario-grid { grid-template-columns: 1fr; }
+  .val-bridge { flex-direction: column; }
+  .val-step::after { display: none; }
+  .footer-bar { padding: 10px 20px; font-size: 9.5px; }
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>ANIMA <span class="em">Wellness Club</span> <span class="rev">DCF 2026</span></h1>
+        <p>Wellness Premium · B2C / B2B / Eventos / ESG · FIC Equity — Análise de Valuation Institucional</p>
+      </div>
+      <div class="header-kpis">
+        <div class="kpi-item">
+          <div class="label">Enterprise Value</div>
+          <div class="value">R$ 10,0 M</div>
+        </div>
+        <div class="kpi-item">
+          <div class="label">WACC Base</div>
+          <div class="value pale">15,17%</div>
+        </div>
+        <div class="kpi-item">
+          <div class="label">TIR (Cenário Base)</div>
+          <div class="value gold">72,0%</div>
+        </div>
+        <div class="kpi-item">
+          <div class="label">Equity Value</div>
+          <div class="value cyan">R$ 10,3 M</div>
+        </div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="lbl">Data-base</span><span class="val">01/01/2026</span></div>
+      <div class="meta-item"><span class="lbl">Segmento</span><span class="val">Wellness Premium</span></div>
+      <div class="meta-item"><span class="lbl">Tributação</span><span class="val">Simples (Y0–Y2) → Lucro Presumido (Y3+)</span></div>
+      <div class="meta-item"><span class="lbl">Moeda</span><span class="val">Real constante (R$/IPCA)</span></div>
+      <div class="meta-item"><span class="lbl">CAPEX Inicial</span><span class="val">R$ 340.000</span></div>
+      <div class="meta-item"><span class="lbl">Break-even</span><span class="val">15–18 meses</span></div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('valuation')">Valuation</button>
+    <button class="tab-btn" onclick="switchTab('receita')">Receita</button>
+    <button class="tab-btn" onclick="switchTab('ebitda')">EBITDA / DRE</button>
+    <button class="tab-btn" onclick="switchTab('fcl')">Fluxo de Caixa Livre</button>
+    <button class="tab-btn" onclick="switchTab('wacc')">WACC / Beta</button>
+    <button class="tab-btn" onclick="switchTab('sensibilidade')">Sensibilidade</button>
+    <button class="tab-btn" onclick="switchTab('premissas')">Premissas</button>
+  </div>
+</nav>
+
+<div class="content">
+
+<!-- ==================== TAB 1: VALUATION ==================== -->
+<div class="tab-panel active" id="tab-valuation">
+  <div class="hero-banner">
+    <div class="hero-icon">◈</div>
+    <div class="hero-content">
+      <div class="hero-item">
+        <div class="hero-label">Enterprise Value (Gordon)</div>
+        <div class="hero-value">R$ 10.330.963</div>
+        <div class="hero-note">WACC 15,17% · g 3,50%</div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-label">Enterprise Value (Múltiplo)</div>
+        <div class="hero-value cyan">R$ 11.147.166</div>
+        <div class="hero-note">EV/EBITDA 8,0x · Y5</div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-label">Equity Value</div>
+        <div class="hero-value gold">R$ 10.330.963</div>
+        <div class="hero-note">Dívida Líquida R$ 0</div>
+      </div>
+      <div class="hero-item">
+        <div class="hero-label">TIR Estimada</div>
+        <div class="hero-value">72,0%</div>
+        <div class="hero-note">Payback ~24 meses</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Pontes de Valuation</h3>
+  <div class="val-bridge">
+    <div class="val-step">
+      <div class="step-label">NPV — Fluxos Y1–Y5</div>
+      <div class="step-value olive">R$ 2.053.399</div>
+      <div class="step-note">FCFF descontado a 15,17%</div>
+    </div>
+    <div class="val-step">
+      <div class="step-label">NPV — Valor Terminal</div>
+      <div class="step-value">R$ 8.277.564</div>
+      <div class="step-note">Gordon Growth · g = 3,5%</div>
+    </div>
+    <div class="val-step">
+      <div class="step-label">Enterprise Value</div>
+      <div class="step-value gold">R$ 10.330.963</div>
+      <div class="step-note">Método Gordon</div>
+    </div>
+    <div class="val-step">
+      <div class="step-label">(−) Dívida Líquida</div>
+      <div class="step-value muted-cell" style="color:var(--text-muted)">R$ 0</div>
+      <div class="step-note">Empresa sem endividamento líquido</div>
+    </div>
+    <div class="val-step">
+      <div class="step-label">Equity Value</div>
+      <div class="step-value green">R$ 10.330.963</div>
+      <div class="step-note">100% equity</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Composição do Enterprise Value <span class="em-light">Gordon Growth</span></div>
+          <div class="chart-subtitle">NPV Fluxos vs NPV Valor Terminal</div>
+        </div>
+        <span class="chart-tag olive">DCF</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartDonut"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Curva de Desconto <span class="em-light">FCFF por ano</span></div>
+          <div class="chart-subtitle">Barras: FCFF descontado · Linha: fator acumulado</div>
+        </div>
+        <span class="chart-tag cyan">DESCONTO</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartDesconto"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">DCF Detalhado — Método Gordon Growth</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Fluxo Descontado — Gordon Growth</span></div>
+    <table class="tbl">
+      <thead><tr><th>Linha</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>FCFF</td><td class="neg">–R$ 340.000</td><td class="neg">–R$ 488.518</td><td class="pos">R$ 615.612</td><td class="pos">R$ 756.249</td><td class="pos">R$ 1.252.579</td><td class="pos">R$ 1.869.437</td></tr>
+        <tr><td>Valor Terminal (Gordon)</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td>R$ 16.579.840</td></tr>
+        <tr class="subtotal"><td>FCL + Valor Terminal</td><td>–R$ 340.000</td><td>–R$ 488.518</td><td>R$ 615.612</td><td>R$ 756.249</td><td>R$ 1.252.579</td><td>R$ 18.449.277</td></tr>
+        <tr><td>Fator de Desconto</td><td>1,0000</td><td>0,8683</td><td>0,7539</td><td>0,6546</td><td>0,5684</td><td>0,4935</td></tr>
+        <tr><td>FCL Descontado</td><td class="neg">–R$ 340.000</td><td class="neg">–R$ 424.171</td><td class="pos">R$ 464.118</td><td class="pos">R$ 495.047</td><td class="pos">R$ 711.947</td><td class="pos">R$ 9.104.772</td></tr>
+        <tr class="total"><td>Enterprise Value Acumulado</td><td colspan="5" style="text-align:center;color:var(--olive-pale)">NPV Fluxos: R$ 2.053.399 · NPV VT: R$ 8.277.564</td><td>R$ 10.330.963</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Análise de Cenários</h3>
+  <div class="scenario-grid">
+    <div class="scenario-card cons">
+      <div class="sc-header">⬇ Conservador</div>
+      <div class="sc-item"><span class="sc-label">Receita Bruta Ano 5</span><span class="sc-val">R$ 4.500.000</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA Ano 5</span><span class="sc-val">R$ 900.000</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val">20,0%</span></div>
+      <div class="sc-item"><span class="sc-label">Break-even</span><span class="sc-val">~22 meses</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">16,67%</span></div>
+      <div class="sc-item"><span class="sc-label">Taxa Terminal (g)</span><span class="sc-val">2,5%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val neg">R$ 4.217.385</span></div>
+      <div class="sc-item"><span class="sc-label">TIR Estimada</span><span class="sc-val">49,3%</span></div>
+      <div class="sc-item"><span class="sc-label">Payback</span><span class="sc-val">~30 meses</span></div>
+    </div>
+    <div class="scenario-card base">
+      <div class="sc-header">★ Base (Adotado)</div>
+      <div class="sc-item"><span class="sc-label">Receita Bruta Ano 5</span><span class="sc-val">R$ 8.500.000</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA Ano 5</span><span class="sc-val">R$ 2.360.000</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val">27,75%</span></div>
+      <div class="sc-item"><span class="sc-label">Break-even</span><span class="sc-val">~18 meses</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">15,17%</span></div>
+      <div class="sc-item"><span class="sc-label">Taxa Terminal (g)</span><span class="sc-val">3,5%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val pos">R$ 10.011.995</span></div>
+      <div class="sc-item"><span class="sc-label">TIR Estimada</span><span class="sc-val">72,0%</span></div>
+      <div class="sc-item"><span class="sc-label">Payback</span><span class="sc-val">~24 meses</span></div>
+    </div>
+    <div class="scenario-card opt">
+      <div class="sc-header">⬆ Otimista</div>
+      <div class="sc-item"><span class="sc-label">Receita Bruta Ano 5</span><span class="sc-val">R$ 12.000.000</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA Ano 5</span><span class="sc-val">R$ 3.600.000</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val">30,0%</span></div>
+      <div class="sc-item"><span class="sc-label">Break-even</span><span class="sc-val">~14 meses</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">14,17%</span></div>
+      <div class="sc-item"><span class="sc-label">Taxa Terminal (g)</span><span class="sc-val">4,0%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val pos">R$ 16.614.574</span></div>
+      <div class="sc-item"><span class="sc-label">TIR Estimada</span><span class="sc-val">85,3%</span></div>
+      <div class="sc-item"><span class="sc-label">Payback</span><span class="sc-val">~18 meses</span></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Método Múltiplo EBITDA</h3>
+  <div class="grid-4">
+    <div class="metric-card gold">
+      <div class="metric-label">NPV — Fluxos Futuros</div>
+      <div class="metric-value dark" style="font-size:22px">R$ 1.829.542</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">EBITDA Saída Y5</div>
+      <div class="metric-value amber">R$ 2.360.000</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Múltiplo EV/EBITDA</div>
+      <div class="metric-value olive">8,0x</div>
+    </div>
+    <div class="metric-card green">
+      <div class="metric-label">Enterprise Value (Múltiplo)</div>
+      <div class="metric-value green" style="font-size:20px">R$ 11.147.166</div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 2: RECEITA ==================== -->
+<div class="tab-panel" id="tab-receita">
+  <div class="grid-4">
+    <div class="metric-card">
+      <div class="metric-label">Receita Bruta Y5 (2031)</div>
+      <div class="metric-value olive">R$ 8.500.000</div>
+      <div class="metric-sub">CAGR implícito ~∞ (partindo de zero)</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">Motor Dominante Y5</div>
+      <div class="metric-value gold">Motor 1 — B2C</div>
+      <div class="metric-sub">R$ 5.829.179 · 68,6% da receita</div>
+    </div>
+    <div class="metric-card cyan">
+      <div class="metric-label">Receita Líquida Y5</div>
+      <div class="metric-value cyan">R$ 7.416.250</div>
+      <div class="metric-sub">Dedução 12,75% (LP Y3+)</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Total Membros Ativos Y5</div>
+      <div class="metric-value amber">420</div>
+      <div class="metric-sub">Basic 190 · Premium 155 · VIP 75</div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Receita por Motor</h3>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Receita Bruta por Motor <span class="em-light">2027–2031</span></div>
+          <div class="chart-subtitle">4 motores empilhados (R$)</div>
+        </div>
+        <span class="chart-tag olive">Stacked</span>
+      </div>
+      <div class="chart-wrap tall"><canvas id="chartReceita"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Crescimento Receita Bruta <span class="em-light">% a.a.</span></div>
+          <div class="chart-subtitle">Variação percentual anual</div>
+        </div>
+        <span class="chart-tag gold">Growth</span>
+      </div>
+      <div class="chart-wrap tall"><canvas id="chartCrescimento"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Detalhamento Motor 1 — Memberships B2C</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Memberships B2C — Receita por Tier</span></div>
+    <table class="tbl">
+      <thead><tr><th>Fonte</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>Basic (R$ 590+/mês)</td><td class="muted-cell">—</td><td>R$ 245.670</td><td>R$ 531.077</td><td>R$ 927.957</td><td>R$ 1.294.382</td><td>R$ 1.604.890</td></tr>
+        <tr><td>Premium (R$ 990+/mês)</td><td class="muted-cell">—</td><td>R$ 294.448</td><td>R$ 680.502</td><td>R$ 1.167.085</td><td>R$ 1.763.119</td><td>R$ 2.194.382</td></tr>
+        <tr><td>VIP (R$ 1.890+/mês)</td><td class="muted-cell">—</td><td>R$ 179.881</td><td>R$ 424.005</td><td>R$ 938.070</td><td>R$ 1.423.165</td><td>R$ 2.029.907</td></tr>
+        <tr class="total"><td>Total Motor 1</td><td>—</td><td>R$ 719.999</td><td>R$ 1.635.584</td><td>R$ 3.033.112</td><td>R$ 4.480.666</td><td>R$ 5.829.179</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Drivers de Memberships B2C</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Membros Ativos e KPIs de Aquisição</span></div>
+    <table class="tbl">
+      <thead><tr><th>Driver</th><th>Y0</th><th>Y1</th><th>Y2</th><th>Y3</th><th>Y4</th><th>Y5</th></tr></thead>
+      <tbody>
+        <tr><td>Membros Basic</td><td class="muted-cell">0</td><td>35</td><td>72</td><td>120</td><td>160</td><td>190</td></tr>
+        <tr><td>Membros Premium</td><td class="muted-cell">0</td><td>25</td><td>55</td><td>90</td><td>130</td><td>155</td></tr>
+        <tr><td>Membros VIP</td><td class="muted-cell">0</td><td>8</td><td>18</td><td>38</td><td>55</td><td>75</td></tr>
+        <tr class="subtotal"><td>Total Membros Ativos</td><td>0</td><td>68</td><td>145</td><td>248</td><td>345</td><td>420</td></tr>
+        <tr><td>Churn Mensal (%)</td><td class="muted-cell">—</td><td>5,0%</td><td>4,5%</td><td>4,0%</td><td>3,5%</td><td>3,0%</td></tr>
+        <tr><td>CAC B2C (R$)</td><td class="muted-cell">—</td><td>R$ 1.200</td><td>R$ 900</td><td>R$ 700</td><td>R$ 600</td><td>R$ 500</td></tr>
+        <tr><td>LTV Premium (R$)</td><td class="muted-cell">—</td><td>R$ 19.800</td><td>R$ 23.100</td><td>R$ 27.225</td><td>R$ 32.760</td><td>R$ 39.600</td></tr>
+        <tr class="total"><td>LTV/CAC Ratio</td><td>—</td><td>16,5x</td><td>25,7x</td><td>38,9x</td><td>54,6x</td><td>79,2x</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Receita Bruta Consolidada</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Consolidado — 4 Motores + Deduções</span></div>
+    <table class="tbl">
+      <thead><tr><th>Linha</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>Motor 1 — Memberships B2C</td><td class="muted-cell">—</td><td>R$ 719.999</td><td>R$ 1.635.584</td><td>R$ 3.033.112</td><td>R$ 4.480.666</td><td>R$ 5.829.179</td></tr>
+        <tr><td>Motor 2 — Corporativo B2B</td><td class="muted-cell">—</td><td>R$ 180.000</td><td>R$ 540.000</td><td>R$ 1.080.000</td><td>R$ 1.350.000</td><td>R$ 1.500.000</td></tr>
+        <tr><td>Motor 3 — Eventos / Rooftop</td><td class="muted-cell">—</td><td>R$ 120.000</td><td>R$ 300.000</td><td>R$ 600.000</td><td>R$ 800.000</td><td>R$ 1.000.000</td></tr>
+        <tr><td>Motor 4 — Health Food / Avulsos / ESG</td><td class="muted-cell">—</td><td>R$ 180.000</td><td>R$ 540.000</td><td>R$ 1.020.000</td><td>R$ 1.320.000</td><td>R$ 1.500.000</td></tr>
+        <tr class="subtotal"><td>Receita Bruta</td><td>—</td><td>R$ 1.200.000</td><td>R$ 3.000.000</td><td>R$ 5.400.000</td><td>R$ 7.250.000</td><td>R$ 8.500.000</td></tr>
+        <tr><td>(−) Deduções</td><td class="muted-cell">—</td><td class="neg">–R$ 72.000</td><td class="neg">–R$ 180.000</td><td class="neg">–R$ 688.500</td><td class="neg">–R$ 924.375</td><td class="neg">–R$ 1.083.750</td></tr>
+        <tr><td>Margem Dedução</td><td class="muted-cell">—</td><td>6,0%</td><td>6,0%</td><td>12,75%</td><td>12,75%</td><td>12,75%</td></tr>
+        <tr class="total"><td>Receita Líquida</td><td>—</td><td>R$ 1.128.000</td><td>R$ 2.820.000</td><td>R$ 4.711.500</td><td>R$ 6.325.625</td><td>R$ 7.416.250</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 3: EBITDA / DRE ==================== -->
+<div class="tab-panel" id="tab-ebitda">
+  <div class="grid-4">
+    <div class="metric-card">
+      <div class="metric-label">EBITDA Y5 (2031)</div>
+      <div class="metric-value olive">R$ 2.360.000</div>
+      <div class="metric-sub">Margem 31,8%</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">EBIT Y5</div>
+      <div class="metric-value gold">R$ 2.292.000</div>
+      <div class="metric-sub">Após D&A R$ 68.000</div>
+    </div>
+    <div class="metric-card cyan">
+      <div class="metric-label">Lucro Líquido Y5</div>
+      <div class="metric-value cyan">R$ 1.719.000</div>
+      <div class="metric-sub">Margem líquida 23,2%</div>
+    </div>
+    <div class="metric-card red">
+      <div class="metric-label">EBITDA Y1 (2027)</div>
+      <div class="metric-value red">–R$ 500.000</div>
+      <div class="metric-sub">Fase pré-operacional</div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Evolução do EBITDA e Margens</h3>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">EBITDA + Margem EBITDA <span class="em-light">2027–2031</span></div>
+          <div class="chart-subtitle">Barras: EBITDA (R$) · Linha: Margem (%)</div>
+        </div>
+        <span class="chart-tag olive">DRE</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartEbitda"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Receita Líquida vs Lucro Líquido <span class="em-light">por ano</span></div>
+          <div class="chart-subtitle">Comparativo agrupado (R$)</div>
+        </div>
+        <span class="chart-tag cyan">P&L</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartPL"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">DRE Consolidado</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Demonstrativo de Resultado do Exercício</span></div>
+    <table class="tbl">
+      <thead><tr><th>Linha P&L</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>Receita Bruta</td><td class="muted-cell">—</td><td>R$ 1.200.000</td><td>R$ 3.000.000</td><td>R$ 5.400.000</td><td>R$ 7.250.000</td><td>R$ 8.500.000</td></tr>
+        <tr><td>(−) Deduções</td><td class="muted-cell">—</td><td class="neg">–R$ 72.000</td><td class="neg">–R$ 180.000</td><td class="neg">–R$ 688.500</td><td class="neg">–R$ 924.375</td><td class="neg">–R$ 1.083.750</td></tr>
+        <tr class="subtotal"><td>Receita Líquida</td><td>—</td><td>R$ 1.128.000</td><td>R$ 2.820.000</td><td>R$ 4.711.500</td><td>R$ 6.325.625</td><td>R$ 7.416.250</td></tr>
+        <tr><td>(−) OPEX Total</td><td class="muted-cell">—</td><td class="neg">–R$ 1.700.000</td><td class="neg">–R$ 2.500.000</td><td class="neg">–R$ 4.500.000</td><td class="neg">–R$ 5.710.000</td><td class="neg">–R$ 6.140.000</td></tr>
+        <tr class="subtotal"><td>EBITDA</td><td>—</td><td class="neg">–R$ 500.000</td><td class="pos">R$ 500.000</td><td class="pos">R$ 900.000</td><td class="pos">R$ 1.540.000</td><td class="pos">R$ 2.360.000</td></tr>
+        <tr><td>Margem EBITDA</td><td class="muted-cell">—</td><td class="neg">–44,3%</td><td class="pos">17,7%</td><td class="pos">19,1%</td><td class="pos">24,3%</td><td class="pos">31,8%</td></tr>
+        <tr><td>(−) D&A</td><td class="muted-cell">—</td><td class="neg">–R$ 68.000</td><td class="neg">–R$ 68.000</td><td class="neg">–R$ 68.000</td><td class="neg">–R$ 68.000</td><td class="neg">–R$ 68.000</td></tr>
+        <tr class="subtotal"><td>EBIT</td><td>—</td><td class="neg">–R$ 568.000</td><td class="pos">R$ 432.000</td><td class="pos">R$ 832.000</td><td class="pos">R$ 1.472.000</td><td class="pos">R$ 2.292.000</td></tr>
+        <tr><td>(+/−) Resultado Financeiro</td><td class="neg">–R$ 8.000</td><td class="neg">–R$ 6.400</td><td class="neg">–R$ 4.400</td><td class="neg">–R$ 2.400</td><td class="muted-cell">—</td><td class="muted-cell">—</td></tr>
+        <tr><td>EBT</td><td class="neg">–R$ 8.000</td><td class="neg">–R$ 574.400</td><td class="pos">R$ 427.600</td><td class="pos">R$ 829.600</td><td class="pos">R$ 1.472.000</td><td class="pos">R$ 2.292.000</td></tr>
+        <tr><td>(−) IRPJ/CSLL</td><td class="muted-cell">—</td><td class="neg">–R$ 72.000</td><td class="neg">–R$ 180.000</td><td class="neg">–R$ 207.400</td><td class="neg">–R$ 368.000</td><td class="neg">–R$ 573.000</td></tr>
+        <tr class="total"><td>Lucro Líquido</td><td class="neg">–R$ 8.000</td><td class="neg">–R$ 646.400</td><td class="pos">R$ 247.600</td><td class="pos">R$ 622.200</td><td class="pos">R$ 1.104.000</td><td class="pos">R$ 1.719.000</td></tr>
+        <tr><td>Margem Líquida</td><td class="muted-cell">—</td><td class="neg">–57,3%</td><td class="pos">8,8%</td><td class="pos">13,2%</td><td class="pos">17,5%</td><td class="pos">23,2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">OPEX por Categoria</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Estrutura de Despesas Operacionais</span></div>
+    <table class="tbl">
+      <thead><tr><th>Categoria</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>Folha Salarial (42%)</td><td class="muted-cell">—</td><td>R$ 714.000</td><td>R$ 1.050.000</td><td>R$ 1.890.000</td><td>R$ 2.398.200</td><td>R$ 2.578.800</td></tr>
+        <tr><td>Aluguel e Manutenção (39%)</td><td class="muted-cell">—</td><td>R$ 663.000</td><td>R$ 975.000</td><td>R$ 1.755.000</td><td>R$ 2.226.900</td><td>R$ 2.394.600</td></tr>
+        <tr><td>Custos Fixos (8,4%)</td><td class="muted-cell">—</td><td>R$ 142.800</td><td>R$ 210.000</td><td>R$ 378.000</td><td>R$ 479.640</td><td>R$ 515.760</td></tr>
+        <tr><td>Custos Variáveis (10,6%)</td><td class="muted-cell">—</td><td>R$ 180.200</td><td>R$ 265.000</td><td>R$ 477.000</td><td>R$ 605.260</td><td>R$ 650.840</td></tr>
+        <tr><td>Marketing (4%)</td><td class="muted-cell">—</td><td>R$ 68.000</td><td>R$ 100.000</td><td>R$ 180.000</td><td>R$ 228.400</td><td>R$ 245.600</td></tr>
+        <tr><td>TI / Plataformas (−4%)</td><td class="muted-cell">—</td><td class="neg">–R$ 68.000</td><td class="neg">–R$ 100.000</td><td class="neg">–R$ 180.000</td><td class="neg">–R$ 228.400</td><td class="neg">–R$ 245.600</td></tr>
+        <tr class="total"><td>Total OPEX</td><td>—</td><td>R$ 1.700.000</td><td>R$ 2.500.000</td><td>R$ 4.500.000</td><td>R$ 5.710.000</td><td>R$ 6.140.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 4: FLUXO DE CAIXA LIVRE ==================== -->
+<div class="tab-panel" id="tab-fcl">
+  <div class="grid-4">
+    <div class="metric-card red">
+      <div class="metric-label">FCFF 2026 (CAPEX)</div>
+      <div class="metric-value red">–R$ 340.000</div>
+      <div class="metric-sub">Investimento inicial</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">FCFF 2028 (Inflexão)</div>
+      <div class="metric-value olive">R$ 615.612</div>
+      <div class="metric-sub">Primeiro ano positivo</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">FCFF 2031</div>
+      <div class="metric-value gold">R$ 1.869.437</div>
+      <div class="metric-sub">Maturidade operacional</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">FCFF Acumulado Y1–Y5</div>
+      <div class="metric-value amber">R$ 3.764.859</div>
+      <div class="metric-sub">Líquido do investimento inicial</div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Fluxo de Caixa Livre para a Firma (FCFF)</h3>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">FCFF por Ano <span class="em-light">2026–2031</span></div>
+          <div class="chart-subtitle">Verde = positivo · Vermelho = negativo</div>
+        </div>
+        <span class="chart-tag olive">FCFF</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartFCFF"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">FCFF Acumulado <span class="em-light">2026–2031</span></div>
+          <div class="chart-subtitle">Linha de acumulação do fluxo</div>
+        </div>
+        <span class="chart-tag cyan">Acumulado</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartFCFFAcum"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">FCFF — Método NOPAT</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Fluxo de Caixa Livre para a Firma (FCFF)</span></div>
+    <table class="tbl">
+      <thead><tr><th>Linha FCL</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>EBIT</td><td class="muted-cell">—</td><td class="neg">–R$ 568.000</td><td class="pos">R$ 432.000</td><td class="pos">R$ 832.000</td><td class="pos">R$ 1.472.000</td><td class="pos">R$ 2.292.000</td></tr>
+        <tr><td>(−) Imposto s/ EBIT</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="neg">–R$ 208.000</td><td class="neg">–R$ 368.000</td><td class="neg">–R$ 573.000</td></tr>
+        <tr class="subtotal"><td>NOPAT</td><td>—</td><td class="neg">–R$ 568.000</td><td class="pos">R$ 432.000</td><td class="pos">R$ 624.000</td><td class="pos">R$ 1.104.000</td><td class="pos">R$ 1.719.000</td></tr>
+        <tr><td>(+) D&A</td><td class="muted-cell">—</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td></tr>
+        <tr><td>Fluxo de Caixa Bruto</td><td class="muted-cell">—</td><td class="neg">–R$ 500.000</td><td class="pos">R$ 500.000</td><td class="pos">R$ 692.000</td><td class="pos">R$ 1.172.000</td><td class="pos">R$ 1.787.000</td></tr>
+        <tr><td>(+/−) Variação CGL</td><td class="muted-cell">—</td><td class="neg">–R$ 16.482</td><td class="neg">–R$ 120.612</td><td class="neg">–R$ 74.249</td><td class="neg">–R$ 90.579</td><td class="neg">–R$ 82.437</td></tr>
+        <tr><td>(−) CAPEX</td><td class="neg">–R$ 340.000</td><td class="neg">–R$ 5.000</td><td class="neg">–R$ 5.000</td><td class="neg">–R$ 10.000</td><td class="neg">–R$ 10.000</td><td class="muted-cell">—</td></tr>
+        <tr class="total"><td>FCFF</td><td class="neg">–R$ 340.000</td><td class="neg">–R$ 488.518</td><td class="pos">R$ 615.612</td><td class="pos">R$ 756.249</td><td class="pos">R$ 1.252.579</td><td class="pos">R$ 1.869.437</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Capital de Giro Líquido</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Capital de Giro Líquido e Variação</span></div>
+    <table class="tbl">
+      <thead><tr><th>Item</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+      <tbody>
+        <tr><td>Contas a Receber</td><td class="muted-cell">—</td><td>R$ 92.712</td><td>R$ 231.780</td><td>R$ 387.246</td><td>R$ 519.914</td><td>R$ 609.554</td></tr>
+        <tr><td>Estoques (~1,5% Rec. Líq.)</td><td class="muted-cell">—</td><td>R$ 16.920</td><td>R$ 42.300</td><td>R$ 70.672</td><td>R$ 94.884</td><td>R$ 111.243</td></tr>
+        <tr><td>Contas a Pagar</td><td class="muted-cell">—</td><td class="neg">–R$ 93.150</td><td class="neg">–R$ 136.986</td><td class="neg">–R$ 246.575</td><td class="neg">–R$ 312.876</td><td class="neg">–R$ 336.438</td></tr>
+        <tr class="subtotal"><td>Capital de Giro Líquido</td><td>—</td><td>R$ 16.482</td><td>R$ 137.094</td><td>R$ 211.343</td><td>R$ 301.922</td><td>R$ 384.359</td></tr>
+        <tr class="total"><td>Variação CGL</td><td>—</td><td class="neg">–R$ 16.482</td><td class="neg">–R$ 120.612</td><td class="neg">–R$ 74.249</td><td class="neg">–R$ 90.579</td><td class="neg">–R$ 82.437</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 5: WACC / BETA ==================== -->
+<div class="tab-panel" id="tab-wacc">
+  <div class="grid-4">
+    <div class="metric-card">
+      <div class="metric-label">WACC Consolidado</div>
+      <div class="metric-value olive">15,17%</div>
+      <div class="metric-sub">90% equity / 10% dívida</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">Ke (Custo do Capital Próprio)</div>
+      <div class="metric-value gold">16,19%</div>
+      <div class="metric-sub">CAPM · Beta 0,95</div>
+    </div>
+    <div class="metric-card cyan">
+      <div class="metric-label">Kd Líquido (após IR)</div>
+      <div class="metric-value cyan">6,00%</div>
+      <div class="metric-sub">CDI + spread · IRPJ 25%</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Beta Adotado</div>
+      <div class="metric-value amber">0,95</div>
+      <div class="metric-sub">Re-alavancado D/E 10/90%</div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Componentes do WACC e ROIC vs WACC</h3>
+  <div class="wacc-grid">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">Componentes do WACC</div>
+          <div class="chart-subtitle">Horizontal — contribuição de cada elemento</div>
+        </div>
+        <span class="chart-tag olive">CAPM</span>
+      </div>
+      <div class="chart-wrap tall"><canvas id="chartWACCComp"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">ROIC vs WACC <span class="em-light">2026–2031</span></div>
+          <div class="chart-subtitle">Spread de criação de valor</div>
+        </div>
+        <span class="chart-tag cyan">Value Creation</span>
+      </div>
+      <div class="chart-wrap tall"><canvas id="chartROIC"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Parâmetros CAPM</h3>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Parâmetros WACC</div></div></div>
+      <ul class="param-list">
+        <li><span class="p-label">Taxa livre de risco (Selic 2026)</span><span class="p-val">12,50%</span></li>
+        <li><span class="p-label">Prêmio pelo risco de mercado</span><span class="p-val">3,50%</span></li>
+        <li><span class="p-label">Beta re-alavancado</span><span class="p-val">0,95</span></li>
+        <li><span class="p-label">Risco Brasil (CDS spread)</span><span class="p-val">1,45%</span></li>
+        <li class="highlight"><span class="p-label">Ke — Custo do Capital Próprio</span><span class="p-val">16,19%</span></li>
+        <li><span class="p-label">Custo médio da dívida bruta</span><span class="p-val">8,00%</span></li>
+        <li><span class="p-label">Alíquota IRPJ/CSLL</span><span class="p-val">25%</span></li>
+        <li class="highlight"><span class="p-label">Kd líquido</span><span class="p-val">6,00%</span></li>
+        <li><span class="p-label">% Equity</span><span class="p-val">90%</span></li>
+        <li><span class="p-label">% Debt</span><span class="p-val">10%</span></li>
+        <li class="highlight"><span class="p-label">WACC Consolidado</span><span class="p-val">15,17%</span></li>
+      </ul>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">ROIC por Ano</div></div></div>
+      <table class="tbl" style="font-size:12px">
+        <thead><tr><th>Indicador</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+        <tbody>
+          <tr><td>NOPAT</td><td class="muted-cell">—</td><td class="neg">–R$ 568.000</td><td class="pos">R$ 432.000</td><td class="pos">R$ 624.000</td><td class="pos">R$ 1.104.000</td><td class="pos">R$ 1.719.000</td></tr>
+          <tr><td>Capital Investido</td><td>R$ 340.000</td><td>R$ 340.000</td><td>R$ 340.000</td><td>R$ 340.000</td><td>R$ 340.000</td><td>R$ 340.000</td></tr>
+          <tr class="subtotal"><td>ROIC</td><td class="muted-cell">0%</td><td class="neg">–167,1%</td><td class="pos">127,1%</td><td class="pos">183,5%</td><td class="pos">324,7%</td><td class="pos">505,9%</td></tr>
+          <tr><td>WACC</td><td>15,17%</td><td>15,17%</td><td>15,17%</td><td>15,17%</td><td>15,17%</td><td>15,17%</td></tr>
+          <tr class="total"><td>Spread (ROIC − WACC)</td><td class="neg">–15,2%</td><td class="neg">–182,2%</td><td class="pos">+111,9%</td><td class="pos">+168,4%</td><td class="pos">+309,5%</td><td class="pos">+490,4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="section-title">Empresas Comparáveis — Beta</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Setor: Consumer Services / Fitness & Wellness Premium</span></div>
+    <table class="tbl">
+      <thead><tr><th>Empresa</th><th>Região</th><th>D/E</th><th>Alíq. IR</th><th>Beta Alavancado</th><th>Beta Desalavancado</th></tr></thead>
+      <tbody>
+        <tr><td>Smartfit (SMFT3)</td><td>Brasil</td><td>5%</td><td>34%</td><td>0,90</td><td>0,87</td></tr>
+        <tr><td>Bodytech (privada)</td><td>Brasil</td><td>18%</td><td>34%</td><td>1,05</td><td>0,92</td></tr>
+        <tr><td>Equinox Fitness</td><td>EUA</td><td>33%</td><td>25%</td><td>1,20</td><td>0,98</td></tr>
+        <tr><td>LifeFit Group</td><td>Europa</td><td>25%</td><td>30%</td><td>1,10</td><td>0,94</td></tr>
+        <tr><td>The Well NYC</td><td>EUA</td><td>11%</td><td>25%</td><td>0,85</td><td>0,79</td></tr>
+        <tr class="subtotal"><td>Mediana</td><td>—</td><td>18%</td><td>30%</td><td>1,05</td><td>0,92</td></tr>
+        <tr class="total"><td>Consenso / Média</td><td>—</td><td>18%</td><td>30%</td><td>1,02</td><td>0,90</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Sensibilidade do WACC</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">WACC por Estrutura de Capital</span></div>
+    <table class="tbl">
+      <thead><tr><th>Cenário</th><th>% Equity</th><th>Ke</th><th>% Debt</th><th>Kd</th><th>WACC</th></tr></thead>
+      <tbody>
+        <tr><td>Conservador (mais dívida)</td><td>75%</td><td>16,19%</td><td>25%</td><td>6,00%</td><td>13,64%</td></tr>
+        <tr class="subtotal"><td>Base (adotado)</td><td>90%</td><td>16,19%</td><td>10%</td><td>6,00%</td><td>15,17%</td></tr>
+        <tr><td>Otimista (pure equity)</td><td>100%</td><td>16,19%</td><td>0%</td><td>6,00%</td><td>16,19%</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== TAB 6: SENSIBILIDADE ==================== -->
+<div class="tab-panel" id="tab-sensibilidade">
+  <h3 class="section-title first">Matriz EV — WACC × Taxa de Crescimento Terminal (g)</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Enterprise Value (R$) — Gordon Growth · ★ Cenário Base: WACC 15,17% · g 3,5%</span></div>
+    <div style="overflow-x:auto;padding:0">
+      <table class="sensitivity-table">
+        <thead>
+          <tr>
+            <th>WACC \ g →</th>
+            <th>1,0%</th><th>1,5%</th><th>2,0%</th><th>2,5%</th><th>3,0%</th><th>3,5%</th><th>4,0%</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>12,0%</th><td class="heat-h">11.849.460</td><td class="heat-h">12.363.772</td><td class="heat-h">12.929.515</td><td class="heat-h">13.554.810</td><td class="heat-h">14.249.583</td><td class="heat-h">15.026.093</td><td class="heat-h">15.899.668</td></tr>
+          <tr><th>13,0%</th><td class="heat-h">10.556.819</td><td class="heat-h">10.972.240</td><td class="heat-h">11.425.426</td><td class="heat-h">11.921.772</td><td class="heat-h">12.467.754</td><td class="heat-h">13.071.207</td><td class="heat-h">13.741.710</td></tr>
+          <tr><th>14,0%</th><td class="heat-m">9.471.526</td><td class="heat-m">9.812.097</td><td class="heat-m">10.181.049</td><td class="heat-m">10.582.084</td><td class="heat-m">11.019.577</td><td class="heat-m">11.498.736</td><td class="heat-m">12.025.811</td></tr>
+          <tr><th>15,0%</th><td class="heat-m">8.548.795</td><td class="heat-m">8.831.562</td><td class="heat-m">9.136.079</td><td class="heat-m">9.464.958</td><td class="heat-m">9.821.244</td><td class="heat-m">10.208.511</td><td class="heat-m">10.630.984</td></tr>
+          <tr><th>15,17%</th><td class="heat-m">8.405.598</td><td class="heat-m">8.679.873</td><td class="heat-m">8.974.973</td><td class="heat-m">9.293.364</td><td class="heat-m">9.637.917</td><td class="heat-base">★ 10.011.995</td><td class="heat-m">10.419.562</td></tr>
+          <tr><th>16,0%</th><td class="heat-l">7.755.805</td><td class="heat-l">7.993.155</td><td class="heat-l">8.247.459</td><td class="heat-l">8.520.600</td><td class="heat-l">8.814.752</td><td class="heat-l">9.132.436</td><td class="heat-l">9.476.594</td></tr>
+          <tr><th>17,0%</th><td class="heat-l">7.067.952</td><td class="heat-l">7.269.086</td><td class="heat-l">7.483.629</td><td class="heat-l">7.712.968</td><td class="heat-l">7.958.689</td><td class="heat-l">8.222.610</td><td class="heat-l">8.506.834</td></tr>
+          <tr><th>18,0%</th><td class="heat-l">6.466.437</td><td class="heat-l">6.638.315</td><td class="heat-l">6.820.935</td><td class="heat-l">7.015.337</td><td class="heat-l">7.222.699</td><td class="heat-l">7.444.363</td><td class="heat-l">7.681.859</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <h3 class="section-title">Gráficos de Sensibilidade</h3>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">EV por WACC <span class="em-light">g fixo em 3,5%</span></div>
+          <div class="chart-subtitle">Enterprise Value variando WACC</div>
+        </div>
+        <span class="chart-tag olive">WACC</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartSensWACC"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <div class="chart-title">EV por g <span class="em-light">WACC fixo em 15,17%</span></div>
+          <div class="chart-subtitle">Enterprise Value variando taxa terminal</div>
+        </div>
+        <span class="chart-tag gold">g terminal</span>
+      </div>
+      <div class="chart-wrap"><canvas id="chartSensG"></canvas></div>
+    </div>
+  </div>
+
+  <h3 class="section-title">Matriz EV — EV/EBITDA × WACC</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Enterprise Value (R$) — Múltiplo EBITDA · ★ Cenário Base: WACC 15,17% · Múltiplo 8,0x</span></div>
+    <div style="overflow-x:auto;padding:0">
+      <table class="sensitivity-table">
+        <thead>
+          <tr>
+            <th>WACC \ EV/EBITDA →</th>
+            <th>5,0x</th><th>6,0x</th><th>7,0x</th><th>8,0x</th><th>9,0x</th><th>10,0x</th><th>12,0x</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>12,0%</th><td class="heat-h">8.805.311</td><td class="heat-h">10.144.438</td><td class="heat-h">11.483.565</td><td class="heat-h">12.822.693</td><td class="heat-h">14.161.820</td><td class="heat-h">15.500.948</td><td class="heat-h">18.179.202</td></tr>
+          <tr><th>13,0%</th><td class="heat-h">8.421.369</td><td class="heat-h">9.702.283</td><td class="heat-h">10.983.196</td><td class="heat-h">12.264.109</td><td class="heat-h">13.545.023</td><td class="heat-h">14.825.936</td><td class="heat-h">17.387.763</td></tr>
+          <tr><th>14,0%</th><td class="heat-m">8.056.720</td><td class="heat-m">9.282.430</td><td class="heat-m">10.508.140</td><td class="heat-m">11.733.850</td><td class="heat-m">12.959.560</td><td class="heat-m">14.185.270</td><td class="heat-m">16.636.690</td></tr>
+          <tr><th>15,0%</th><td class="heat-m">7.710.231</td><td class="heat-m">8.883.568</td><td class="heat-m">10.056.905</td><td class="heat-m">11.230.242</td><td class="heat-m">12.403.579</td><td class="heat-m">13.576.916</td><td class="heat-m">15.923.591</td></tr>
+          <tr><th>15,17%</th><td class="heat-m">7.653.057</td><td class="heat-m">8.817.760</td><td class="heat-m">9.982.463</td><td class="heat-base">★ 11.147.166</td><td class="heat-m">12.311.869</td><td class="heat-m">13.476.571</td><td class="heat-m">15.805.977</td></tr>
+          <tr><th>16,0%</th><td class="heat-l">7.380.846</td><td class="heat-l">8.504.472</td><td class="heat-l">9.628.099</td><td class="heat-l">10.751.726</td><td class="heat-l">11.875.352</td><td class="heat-l">12.998.979</td><td class="heat-l">15.246.233</td></tr>
+          <tr><th>17,0%</th><td class="heat-l">7.067.577</td><td class="heat-l">8.143.999</td><td class="heat-l">9.220.422</td><td class="heat-l">10.296.844</td><td class="heat-l">11.373.267</td><td class="heat-l">12.449.689</td><td class="heat-l">14.602.534</td></tr>
+          <tr><th>18,0%</th><td class="heat-l">6.769.504</td><td class="heat-l">7.801.082</td><td class="heat-l">8.832.660</td><td class="heat-l">9.864.238</td><td class="heat-l">10.895.815</td><td class="heat-l">11.927.393</td><td class="heat-l">13.990.549</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== TAB 7: PREMISSAS ==================== -->
+<div class="tab-panel" id="tab-premissas">
+  <div class="grid-4">
+    <div class="metric-card">
+      <div class="metric-label">IPCA Y0 (2026)</div>
+      <div class="metric-value olive">4,17%</div>
+      <div class="metric-sub">Convergindo para 3,52% Y3+</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">Selic Y0 (2026)</div>
+      <div class="metric-value gold">12,50%</div>
+      <div class="metric-sub">Meta: 10,00% Y2+</div>
+    </div>
+    <div class="metric-card cyan">
+      <div class="metric-label">PIB Real Y1</div>
+      <div class="metric-value cyan">1,80%</div>
+      <div class="metric-sub">Crescendo para 2,00% Y2+</div>
+    </div>
+    <div class="metric-card amber">
+      <div class="metric-label">Câmbio R$/USD</div>
+      <div class="metric-value amber">5,40</div>
+      <div class="metric-sub">Estabilizando em 5,50 Y2+</div>
+    </div>
+  </div>
+
+  <h3 class="section-title first">Evolução Macroeconômica</h3>
+  <div class="chart-card">
+    <div class="chart-header">
+      <div>
+        <div class="chart-title">IPCA e Selic por Ano <span class="em-light">Y0–Y5</span></div>
+        <div class="chart-subtitle">Trajetória de taxas nominais</div>
+      </div>
+      <span class="chart-tag olive">Macro</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartMacro"></canvas></div>
+  </div>
+
+  <h3 class="section-title">Premissas Macroeconômicas</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Variáveis Macro — 2026–2031</span></div>
+    <table class="tbl">
+      <thead><tr><th>Variável</th><th>Y0 (2026)</th><th>Y1 (2027)</th><th>Y2 (2028)</th><th>Y3 (2029)</th><th>Y4 (2030)</th><th>Y5 (2031)</th></tr></thead>
+      <tbody>
+        <tr><td>IPCA</td><td>4,17%</td><td>3,80%</td><td>3,52%</td><td>3,52%</td><td>3,52%</td><td>3,52%</td></tr>
+        <tr><td>Selic nominal</td><td>12,50%</td><td>10,50%</td><td>10,00%</td><td>10,00%</td><td>10,00%</td><td>10,00%</td></tr>
+        <tr><td>Financiamento CAPEX</td><td>6,00%</td><td>6,00%</td><td>6,00%</td><td>6,00%</td><td>6,00%</td><td>6,00%</td></tr>
+        <tr><td>PIB real</td><td>1,84%</td><td>1,80%</td><td>2,00%</td><td>2,00%</td><td>2,00%</td><td>2,00%</td></tr>
+        <tr class="total"><td>Câmbio R$/USD</td><td>5,40</td><td>5,45</td><td>5,50</td><td>5,50</td><td>5,50</td><td>5,50</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">Premissas Operacionais — B2B Corporativo</h3>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Drivers B2B — Empresas Parceiras e Ticket</span></div>
+    <table class="tbl">
+      <thead><tr><th>Driver</th><th>Y1 (2027)</th><th>Y2 (2028)</th><th>Y3 (2029)</th><th>Y4 (2030)</th><th>Y5 (2031)</th></tr></thead>
+      <tbody>
+        <tr><td>Nº Empresas Parceiras</td><td>2</td><td>5</td><td>10</td><td>13</td><td>15</td></tr>
+        <tr><td>Ticket Médio Mensal (R$)</td><td>R$ 12.500</td><td>R$ 15.000</td><td>R$ 17.000</td><td>R$ 18.000</td><td>R$ 20.000</td></tr>
+        <tr class="total"><td>Receita B2B Anual (R$)</td><td>R$ 180.000</td><td>R$ 540.000</td><td>R$ 1.020.000</td><td>R$ 1.350.000</td><td>R$ 1.500.000</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="section-title">CAPEX e Depreciação</h3>
+  <div class="grid-2">
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">CAPEX por Item</span></div>
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th></tr></thead>
+        <tbody>
+          <tr><td>Infraestrutura e Reforma</td><td>R$ 210.000</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td></tr>
+          <tr><td>Equipamentos</td><td>R$ 90.000</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td>R$ 5.000</td><td>R$ 5.000</td></tr>
+          <tr><td>Tecnologia (CRM/ERP/App)</td><td>R$ 25.000</td><td>R$ 5.000</td><td>R$ 5.000</td><td class="muted-cell">—</td><td class="muted-cell">—</td></tr>
+          <tr><td>Marketing e Branding</td><td>R$ 15.000</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td><td class="muted-cell">—</td></tr>
+          <tr class="total"><td>Total CAPEX</td><td>R$ 340.000</td><td>R$ 5.000</td><td>R$ 5.000</td><td>R$ 10.000</td><td>R$ 10.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">D&A por Item</span></div>
+      <table class="tbl">
+        <thead><tr><th>Item</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th></tr></thead>
+        <tbody>
+          <tr><td>Infraestrutura (10 anos)</td><td>R$ 21.000</td><td>R$ 21.000</td><td>R$ 21.000</td><td>R$ 21.000</td><td>R$ 21.000</td></tr>
+          <tr><td>Equipamentos (5 anos)</td><td>R$ 18.000</td><td>R$ 18.000</td><td>R$ 19.000</td><td>R$ 20.000</td><td>R$ 20.000</td></tr>
+          <tr><td>Tecnologia (3 anos)</td><td>R$ 10.000</td><td>R$ 10.000</td><td>R$ 10.000</td><td>R$ 10.000</td><td>R$ 10.000</td></tr>
+          <tr><td>Pré-operacional (3 anos)</td><td>R$ 19.000</td><td>R$ 19.000</td><td>R$ 18.000</td><td>R$ 17.000</td><td>R$ 17.000</td></tr>
+          <tr class="total"><td>Total D&A</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td><td>R$ 68.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<div class="footer-bar">
+  <span>Documento Confidencial</span>
+  <span class="sep">|</span>
+  <span>FIC Equity</span>
+  <span class="sep">|</span>
+  <span>DCF Institucional ANIMA Wellness Club</span>
+  <span class="sep">|</span>
+  <span>2026</span>
+  <span class="sep">|</span>
+  <span>Para Investidores, Family Offices e Fundos ESG</span>
+</div>
+
+</div><!-- /wrapper -->
+
+<script>
+// ── Tab switching ──
+function switchTab(id) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// ── Color palette ──
+const C = {
+  olive: '#1f7a4a', oliveLight: '#2a9660', oliveDark: '#145232',
+  gold: '#c8972a', cyan: '#2a8baa', red: '#c04040', amber: '#d4a85a',
+  header: '#0f3d26', pale: '#a0d8bc', mid: '#1a6640',
+  gridLine: 'rgba(31,122,74,0.08)', white: '#ffffff'
+};
+
+const baseChartOpts = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } } },
+  scales: {
+    x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+    y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } }
+  }
+};
+
+function brlFmt(v) { return 'R$ ' + Math.round(v).toLocaleString('pt-BR'); }
+function pctFmt(v) { return v.toFixed(1) + '%'; }
+
+document.addEventListener('DOMContentLoaded', function() {
+
+// ─── CHART 1: Donut — Composição EV ───
+new Chart(document.getElementById('chartDonut'), {
+  type: 'doughnut',
+  data: {
+    labels: ['NPV Fluxos Futuros (Y1–Y5)', 'NPV Valor Terminal (Gordon)'],
+    datasets: [{
+      data: [2053399, 8277564],
+      backgroundColor: [C.oliveLight, C.gold],
+      borderColor: [C.oliveDark, '#a07020'],
+      borderWidth: 2, hoverOffset: 8
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e', padding: 16 } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.label + ': ' + brlFmt(ctx.parsed) } }
+    },
+    cutout: '62%'
+  }
+});
+
+// ─── CHART 2: Bar + Line — Curva de desconto ───
+new Chart(document.getElementById('chartDesconto'), {
+  type: 'bar',
+  data: {
+    labels: ['2026','2027','2028','2029','2030','2031'],
+    datasets: [
+      {
+        type: 'bar', label: 'FCFF Descontado (R$)',
+        data: [-340000, -424171, 464118, 495047, 711947, 9104772],
+        backgroundColor: ctx => ctx.raw < 0 ? 'rgba(192,64,64,0.75)' : 'rgba(31,122,74,0.75)',
+        borderColor: ctx => ctx.raw < 0 ? C.red : C.olive, borderWidth: 1,
+        yAxisID: 'y'
+      },
+      {
+        type: 'line', label: 'Fator de Desconto',
+        data: [1.0, 0.8683, 0.7539, 0.6546, 0.5684, 0.4935],
+        borderColor: C.gold, backgroundColor: 'rgba(200,151,42,0.1)',
+        borderWidth: 2, pointRadius: 4, tension: 0.3, fill: false,
+        yAxisID: 'y2'
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? brlFmt(ctx.raw) : ctx.raw.toFixed(4) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { type:'linear', position:'left', grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(1)+'M' } },
+      y2: { type:'linear', position:'right', min:0, max:1.2, grid: { drawOnChartArea: false }, ticks: { font: { family: 'Montserrat', size: 11 }, color: C.gold, callback: v => v.toFixed(2) } }
+    }
+  }
+});
+
+// ─── CHART 3: Stacked Bar — Receita por Motor ───
+new Chart(document.getElementById('chartReceita'), {
+  type: 'bar',
+  data: {
+    labels: ['2027','2028','2029','2030','2031'],
+    datasets: [
+      { label: 'Motor 1 — B2C', data: [719999,1635584,3033112,4480666,5829179], backgroundColor: 'rgba(31,122,74,0.85)', borderColor: '#0f3d26', borderWidth: 1 },
+      { label: 'Motor 2 — B2B', data: [180000,540000,1080000,1350000,1500000], backgroundColor: 'rgba(200,151,42,0.8)', borderColor: '#a07020', borderWidth: 1 },
+      { label: 'Motor 3 — Eventos', data: [120000,300000,600000,800000,1000000], backgroundColor: 'rgba(42,139,170,0.8)', borderColor: '#1a6a8a', borderWidth: 1 },
+      { label: 'Motor 4 — Health/ESG', data: [180000,540000,1020000,1320000,1500000], backgroundColor: 'rgba(192,64,64,0.6)', borderColor: '#8a1010', borderWidth: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 10 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { stacked: true, grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { stacked: true, grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => 'R$' + (v/1000000).toFixed(1)+'M' } }
+    }
+  }
+});
+
+// ─── CHART 4: Line — Crescimento % receita ───
+new Chart(document.getElementById('chartCrescimento'), {
+  type: 'line',
+  data: {
+    labels: ['2027','2028','2029','2030','2031'],
+    datasets: [{
+      label: 'Crescimento Receita Bruta (%)',
+      data: [null, 150, 80, 34.3, 17.2],
+      borderColor: C.gold, backgroundColor: 'rgba(200,151,42,0.08)',
+      borderWidth: 2.5, pointRadius: 5, tension: 0.3, fill: true,
+      pointBackgroundColor: C.gold
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' ' + pctFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => v+'%' } }
+    }
+  }
+});
+
+// ─── CHART 5: Bar + Line — EBITDA + Margem ───
+new Chart(document.getElementById('chartEbitda'), {
+  type: 'bar',
+  data: {
+    labels: ['2027','2028','2029','2030','2031'],
+    datasets: [
+      {
+        type: 'bar', label: 'EBITDA (R$)',
+        data: [-500000, 500000, 900000, 1540000, 2360000],
+        backgroundColor: ctx => ctx.raw < 0 ? 'rgba(192,64,64,0.7)' : 'rgba(31,122,74,0.7)',
+        borderColor: ctx => ctx.raw < 0 ? C.red : C.olive, borderWidth: 1,
+        yAxisID: 'y'
+      },
+      {
+        type: 'line', label: 'Margem EBITDA (%)',
+        data: [-44.3, 17.7, 19.1, 24.3, 31.8],
+        borderColor: C.gold, borderWidth: 2, pointRadius: 4, tension: 0.3, fill: false,
+        yAxisID: 'y2', pointBackgroundColor: C.gold
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? brlFmt(ctx.raw) : pctFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { type:'linear', position:'left', grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(1)+'M' } },
+      y2: { type:'linear', position:'right', grid: { drawOnChartArea: false }, ticks: { font: { family: 'Montserrat', size: 11 }, color: C.gold, callback: v => v+'%' } }
+    }
+  }
+});
+
+// ─── CHART 6: Grouped Bar — Receita Líquida vs Lucro Líquido ───
+new Chart(document.getElementById('chartPL'), {
+  type: 'bar',
+  data: {
+    labels: ['2027','2028','2029','2030','2031'],
+    datasets: [
+      { label: 'Receita Líquida', data: [1128000,2820000,4711500,6325625,7416250], backgroundColor: 'rgba(31,122,74,0.7)', borderColor: C.olive, borderWidth: 1 },
+      { label: 'Lucro Líquido', data: [-646400,247600,622200,1104000,1719000], backgroundColor: ctx => ctx.raw < 0 ? 'rgba(199,92,92,0.6)' : 'rgba(200,151,42,0.7)', borderColor: ctx => ctx.raw < 0 ? C.red : C.gold, borderWidth: 1 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(1)+'M' } }
+    }
+  }
+});
+
+// ─── CHART 7: Bar — FCFF por ano ───
+new Chart(document.getElementById('chartFCFF'), {
+  type: 'bar',
+  data: {
+    labels: ['2026','2027','2028','2029','2030','2031'],
+    datasets: [{
+      label: 'FCFF (R$)',
+      data: [-340000,-488518,615612,756249,1252579,1869437],
+      backgroundColor: ctx => ctx.raw < 0 ? 'rgba(192,64,64,0.75)' : 'rgba(31,122,74,0.75)',
+      borderColor: ctx => ctx.raw < 0 ? C.red : C.olive, borderWidth: 1.5,
+      borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' FCFF: ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(1)+'M' } }
+    }
+  }
+});
+
+// ─── CHART 8: Line — FCFF Acumulado ───
+const fcffVals = [-340000,-488518,615612,756249,1252579,1869437];
+const fcffAcum = fcffVals.reduce((acc,v,i) => { acc.push((acc[i-1]||0)+v); return acc; }, []);
+new Chart(document.getElementById('chartFCFFAcum'), {
+  type: 'line',
+  data: {
+    labels: ['2026','2027','2028','2029','2030','2031'],
+    datasets: [{
+      label: 'FCFF Acumulado (R$)',
+      data: fcffAcum,
+      borderColor: C.oliveLight, backgroundColor: 'rgba(42,150,96,0.08)',
+      borderWidth: 2.5, pointRadius: 5, tension: 0.35, fill: true,
+      pointBackgroundColor: ctx => ctx.raw < 0 ? C.red : C.oliveLight
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' Acumulado: ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(1)+'M' } }
+    }
+  }
+});
+
+// ─── CHART 9: Horizontal Bar — Componentes WACC ───
+new Chart(document.getElementById('chartWACCComp'), {
+  type: 'bar',
+  data: {
+    labels: ['Taxa Livre de Risco (Selic)', 'Prêmio Mercado × Beta', 'Risco Brasil (CDS)', 'Kd ponderado (10% × 6%)'],
+    datasets: [{
+      label: 'Contribuição para WACC (%)',
+      data: [11.25, 3.325, 1.305, 0.60],
+      backgroundColor: [C.olive, C.gold, C.cyan, C.amber],
+      borderColor: [C.oliveDark, '#a07020', '#1a6a8a', '#a07820'],
+      borderWidth: 1.5, borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.raw.toFixed(3) + '%' } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => v+'%' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } }
+    }
+  }
+});
+
+// ─── CHART 10: Line dupla — ROIC vs WACC ───
+new Chart(document.getElementById('chartROIC'), {
+  type: 'line',
+  data: {
+    labels: ['2026','2027','2028','2029','2030','2031'],
+    datasets: [
+      {
+        label: 'ROIC (%)',
+        data: [0, -167.1, 127.1, 183.5, 324.7, 505.9],
+        borderColor: C.oliveLight, backgroundColor: 'rgba(42,150,96,0.08)',
+        borderWidth: 2.5, pointRadius: 5, tension: 0.3, fill: false,
+        pointBackgroundColor: ctx => ctx.raw < 0 ? C.red : C.oliveLight
+      },
+      {
+        label: 'WACC (%)',
+        data: [15.17, 15.17, 15.17, 15.17, 15.17, 15.17],
+        borderColor: C.red, borderDash: [6,3],
+        borderWidth: 1.5, pointRadius: 0, fill: false
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + ctx.raw.toFixed(1) + '%' } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => v+'%' } }
+    }
+  }
+});
+
+// ─── CHART 11: Bar — EV por WACC (g=3,5%) ───
+new Chart(document.getElementById('chartSensWACC'), {
+  type: 'bar',
+  data: {
+    labels: ['12,0%','13,0%','14,0%','15,0%','15,17%','16,0%','17,0%','18,0%'],
+    datasets: [{
+      label: 'Enterprise Value (R$) — g=3,5%',
+      data: [15026093,13071207,11498736,10208511,10011995,9132436,8222610,7444363],
+      backgroundColor: ctx => ctx.dataIndex === 4 ? C.olive : 'rgba(31,122,74,0.5)',
+      borderColor: ctx => ctx.dataIndex === 4 ? C.oliveDark : C.olive,
+      borderWidth: 1.5, borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' EV: ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 10 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 10 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(0)+'M' }, min: 6000000 }
+    }
+  }
+});
+
+// ─── CHART 12: Bar — EV por g (WACC=15,17%) ───
+new Chart(document.getElementById('chartSensG'), {
+  type: 'bar',
+  data: {
+    labels: ['1,0%','1,5%','2,0%','2,5%','3,0%','3,5%','4,0%'],
+    datasets: [{
+      label: 'Enterprise Value (R$) — WACC=15,17%',
+      data: [8405598,8679873,8974973,9293364,9637917,10011995,10419562],
+      backgroundColor: ctx => ctx.dataIndex === 5 ? C.gold : 'rgba(200,151,42,0.5)',
+      borderColor: ctx => ctx.dataIndex === 5 ? '#a07020' : C.gold,
+      borderWidth: 1.5, borderRadius: 4
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' EV: ' + brlFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 10 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 10 }, color: '#7a9b8e', callback: v => (v/1000000).toFixed(0)+'M' }, min: 7500000 }
+    }
+  }
+});
+
+// ─── CHART 13: Line — IPCA e Selic ───
+new Chart(document.getElementById('chartMacro'), {
+  type: 'line',
+  data: {
+    labels: ['Y0 (2026)','Y1 (2027)','Y2 (2028)','Y3 (2029)','Y4 (2030)','Y5 (2031)'],
+    datasets: [
+      {
+        label: 'IPCA (%)',
+        data: [4.17, 3.80, 3.52, 3.52, 3.52, 3.52],
+        borderColor: C.oliveLight, backgroundColor: 'rgba(42,150,96,0.08)',
+        borderWidth: 2.5, pointRadius: 5, tension: 0.3, fill: true,
+        pointBackgroundColor: C.oliveLight
+      },
+      {
+        label: 'Selic nominal (%)',
+        data: [12.50, 10.50, 10.00, 10.00, 10.00, 10.00],
+        borderColor: C.gold, backgroundColor: 'rgba(200,151,42,0.05)',
+        borderWidth: 2.5, pointRadius: 5, tension: 0.3, fill: true,
+        pointBackgroundColor: C.gold
+      }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { labels: { font: { family: 'Montserrat', size: 11 }, color: '#3d5a4e' } },
+      tooltip: { callbacks: { label: ctx => ' ' + ctx.dataset.label + ': ' + pctFmt(ctx.raw) } }
+    },
+    scales: {
+      x: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e' } },
+      y: { grid: { color: C.gridLine }, ticks: { font: { family: 'Montserrat', size: 11 }, color: '#7a9b8e', callback: v => v+'%' } }
+    }
+  }
+});
+
+}); // DOMContentLoaded
+</script>
+</body>
+</html>

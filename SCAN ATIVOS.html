@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Scan Ativos — DCF Institucional 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  --g0:#1a1a18;--g1:#2e2e2a;--g2:#444440;--g3:#606058;--g4:#888880;--g5:#b0b0a8;--g6:#d0d0c8;--g7:#e8e8e0;--g8:#f4f4ee;
+  --au-deep:#7a5800;--au-dark:#a07800;--au:#c8a000;--au-mid:#ddb800;--au-br:#f0cc20;--au-lt:#f8e060;--au-pl:#fef5b0;
+  --bg:#f2f2ec;--card:#fff;--bord:#dcdcd0;--bord-s:#b8b880;
+  --text:#141410;--textm:#30302a;--textmu:#706858;
+  --todk:#e8e090;--todkm:#c0a840;--todkmu:#706040;
+  --grn:#2a7a2a;--red:#c03030;--teal:#207070;--blu:#204090;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+header{background:linear-gradient(160deg,var(--g0) 0%,var(--g1) 60%,#2a2818 100%);position:sticky;top:0;z-index:100;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--g2),var(--au-dark),var(--au),var(--au-br),var(--au-lt),var(--au-br),var(--au),var(--au-dark),var(--g2)) 1;}
+.hi{padding:0 56px;}
+.ht{display:flex;align-items:center;justify-content:space-between;padding:34px 0 38px;min-height:130px;}
+.brand h1{font-size:28px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;
+  background:linear-gradient(135deg,var(--g6) 0%,var(--au-lt) 35%,var(--au) 65%,var(--g6) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand h1 .sub{display:block;font-size:12px;font-weight:400;letter-spacing:.22em;margin-top:5px;
+  background:linear-gradient(90deg,var(--g5),var(--au-dark));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand p{font-size:11px;color:var(--todkmu);letter-spacing:.2em;text-transform:uppercase;margin-top:8px;font-weight:400;}
+.hkpis{display:flex;gap:44px;align-items:center;}
+.ki .lbl{font-size:10px;color:var(--todkmu);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-bottom:5px;}
+.ki .val{font-size:22px;font-weight:700;line-height:1;
+  background:linear-gradient(135deg,var(--au-pl),var(--au-br));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ki .val.g{background:none;-webkit-text-fill-color:#66ff88;}
+.ki .val.w{background:linear-gradient(135deg,#fff,var(--g6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hm{display:flex;gap:28px;padding:12px 0 16px;border-top:1px solid rgba(200,160,0,.14);font-size:11.5px;color:var(--todkmu);flex-wrap:wrap;}
+.hm .mi .l{color:var(--todkmu);}
+.hm .mi .v{color:var(--au-lt);font-weight:600;margin-left:4px;}
+
+.nav-tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--g1);border-bottom:1px solid rgba(192,160,0,.1);position:sticky;top:130px;z-index:90;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nti{padding:0 56px;display:flex;width:100%;}
+.tb{padding:17px 22px 15px;background:none;border:none;border-bottom:2px solid transparent;color:var(--g4);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tb:hover{color:var(--au-mid);}
+.tb.active{color:var(--au-br);border-bottom-color:var(--au);font-weight:700;}
+
+.content{padding:38px 56px 100px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.st{font-size:17px;font-weight:500;color:var(--textm);margin:30px 0 18px;}
+.st.f{margin-top:0;}
+
+.hero{background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 50%,#282818 100%);border-radius:14px;padding:26px 34px;margin-bottom:26px;display:flex;align-items:center;gap:26px;border:1px solid rgba(192,160,0,.12);box-shadow:0 8px 36px rgba(0,0,0,.4),0 0 60px rgba(192,160,0,.04);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--au-dark),var(--au-br),var(--au-lt),var(--au-br),var(--au-dark),transparent);}
+.hero-icon{width:56px;height:56px;border-radius:50%;background:rgba(192,160,0,.1);border:1px solid rgba(192,160,0,.25);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;z-index:1;}
+.hc{display:flex;gap:44px;align-items:center;flex:1;flex-wrap:wrap;z-index:1;}
+.hi2 .hl{font-size:10px;color:rgba(255,255,255,.36);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-bottom:7px;}
+.hi2 .hv{font-size:28px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--au-pl),var(--au-br),var(--au));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hi2 .hv.gray{background:linear-gradient(135deg,var(--g6),var(--g5));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hi2 .hv.g{background:none;-webkit-text-fill-color:#66ff88;}
+.hi2 .hn{font-size:11px;color:rgba(255,255,255,.32);margin-top:5px;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:22px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px;}
+
+.mc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:20px 22px;position:relative;transition:all .2s;}
+.mc:hover{border-color:var(--au-dark);box-shadow:0 4px 16px rgba(192,160,0,.09);}
+.mc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--au-lt),var(--au));}
+.mc.gray::before{background:linear-gradient(180deg,var(--g5),var(--g4));}
+.mc.green::before{background:var(--grn);}
+.mc.teal::before{background:var(--teal);}
+.mc.blue::before{background:var(--blu);}
+.ml{font-size:10px;color:var(--textmu);text-transform:uppercase;letter-spacing:.13em;margin-bottom:10px;font-weight:600;}
+.mv{font-size:26px;font-weight:700;color:var(--au-dark);line-height:1;}
+.mv.gray{color:var(--g3);}
+.mv.green{color:var(--grn);}
+.mv.teal{color:var(--teal);}
+.mv.blue{color:var(--blu);}
+.ms{font-size:11px;color:var(--textmu);margin-top:7px;font-weight:500;}
+
+.cc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:24px;margin-bottom:20px;}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+.ct{font-weight:700;font-size:12.5px;color:var(--text);text-transform:uppercase;letter-spacing:.08em;}
+.cs{font-size:11px;color:var(--textmu);margin-top:5px;}
+.ctag{font-size:10px;padding:4px 11px;border-radius:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.ctag.au{background:linear-gradient(135deg,rgba(200,160,0,.13),rgba(160,120,0,.06));color:var(--au-deep);border:1px solid rgba(200,160,0,.3);}
+.ctag.gy{background:rgba(144,144,132,.1);color:var(--g2);border:1px solid rgba(144,144,132,.25);}
+.ctag.gn{background:rgba(42,122,42,.1);color:#114411;border:1px solid rgba(42,122,42,.25);}
+.cw{position:relative;height:270px;}
+.cw.t{height:330px;}
+
+.tc{background:var(--card);border:1px solid var(--bord);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.th2{padding:16px 24px;border-bottom:1px solid var(--bord);display:flex;align-items:center;justify-content:space-between;}
+.tt{font-weight:700;font-size:12.5px;color:var(--text);text-transform:uppercase;letter-spacing:.08em;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl thead th{background:linear-gradient(180deg,var(--g0),var(--g1));color:var(--au-lt);padding:11px 13px;text-align:right;font-size:10px;font-weight:600;letter-spacing:.05em;border:none;white-space:nowrap;}
+.tbl thead th:first-child{text-align:left;}
+.tbl tbody tr{border-bottom:1px solid var(--bord);transition:background .15s;}
+.tbl tbody tr:nth-child(even){background:rgba(192,160,0,.03);}
+.tbl tbody tr:hover{background:rgba(192,160,0,.06);}
+.tbl tbody td{padding:9px 13px;text-align:right;color:var(--text);font-size:11.5px;font-weight:500;white-space:nowrap;}
+.tbl tbody td:first-child{text-align:left;}
+.tbl tbody tr.sub td{background:rgba(192,160,0,.06);font-style:italic;color:var(--au-deep);}
+.tbl tbody tr.tot td{background:linear-gradient(90deg,var(--g0),var(--g1));color:var(--au-lt);font-weight:700;border-top:none;}
+.neg{color:var(--red)!important;}
+.pos{color:var(--grn)!important;}
+.mu{color:var(--textmu)!important;font-size:11px!important;}
+
+.vb{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--bord);border-radius:12px;overflow:hidden;margin-bottom:22px;}
+.vs{flex:1;padding:22px;border-right:1px solid var(--bord);position:relative;}
+.vs:last-child{border-right:none;}
+.vs::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--au);font-size:16px;z-index:2;background:var(--card);width:20px;text-align:center;}
+.vs:last-child::after{display:none;}
+.vsl{font-size:10px;color:var(--textmu);text-transform:uppercase;letter-spacing:.13em;font-weight:600;margin-bottom:9px;}
+.vsv{font-weight:700;font-size:20px;color:var(--text);}
+.vsv.au{color:var(--au-dark);}
+.vsv.g{color:var(--grn);}
+.vsn{font-size:11px;color:var(--textmu);margin-top:5px;font-weight:500;}
+
+.stbl{width:100%;border-collapse:collapse;}
+.stbl th,.stbl td{padding:9px 11px;text-align:center;border:1px solid var(--bord);font-size:11px;font-weight:500;}
+.stbl thead th{background:linear-gradient(180deg,var(--g0),var(--g1));color:var(--au-lt);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;border-color:var(--g1);}
+.stbl tbody th{background:rgba(192,160,0,.07);color:var(--au-deep);font-size:10px;text-align:left;padding-left:13px;font-weight:700;white-space:nowrap;}
+.hh{background:rgba(42,122,42,.15)!important;color:#114411!important;font-weight:600;}
+.hm2{background:rgba(192,160,0,.12)!important;color:var(--au-deep)!important;}
+.hl2{background:rgba(192,48,48,.09)!important;color:var(--red)!important;}
+.hbase{background:linear-gradient(135deg,var(--au-dark),var(--au-br))!important;color:var(--g0)!important;font-weight:800;border:1px solid var(--au)!important;}
+
+.pl{list-style:none;}
+.pl li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bord);font-size:13px;}
+.pl li:last-child{border-bottom:none;}
+.plk{color:var(--textm);font-weight:500;}
+.plv{color:var(--au-dark);font-weight:700;}
+.plh{border-top:2px solid var(--au);margin-top:4px;padding-top:13px;}
+.plh .plk{color:var(--au-deep);font-weight:700;text-transform:uppercase;font-size:12px;}
+.plh .plv{font-size:18px;background:linear-gradient(90deg,var(--au-dark),var(--au-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.scg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px;}
+.scc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:22px;}
+.scc.base{border-color:var(--au);box-shadow:0 4px 20px rgba(192,160,0,.1);}
+.scc.base .sch{color:var(--au-deep);}
+.scc.cons .sch{color:var(--textmu);}
+.scc.opt .sch{color:var(--grn);}
+.sch{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+.sci{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bord);font-size:12px;}
+.sci:last-child{border-bottom:none;}
+.scl{color:var(--textm);}
+.scv{font-weight:700;color:var(--text);}
+
+.nb{background:rgba(192,160,0,.06);border:1px solid var(--bord-s);border-left:3px solid var(--au);border-radius:8px;padding:13px 16px;margin:14px 0;font-size:12px;color:var(--textm);line-height:1.6;}
+.nb strong{color:var(--au-deep);}
+.nb.gray{border-left-color:var(--g4);background:rgba(144,144,128,.06);}
+
+.swg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;}
+.swc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:22px;}
+.swt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;}
+.swt.gn{color:var(--grn);}
+.swt.rd{color:var(--red);}
+.swt.au{color:var(--au-dark);}
+.swt.gy{color:var(--g3);}
+.swi{font-size:12px;color:var(--textm);padding:6px 0;border-bottom:1px dashed var(--bord);line-height:1.5;}
+.swi:last-child{border-bottom:none;}
+
+.dc{background:linear-gradient(135deg,var(--g0) 0%,var(--g1) 55%,#202010 100%);border:1px solid rgba(192,160,0,.14);border-radius:13px;padding:26px;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(240,204,32,.05);position:relative;overflow:hidden;}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--au-dark),var(--au-br),var(--g6),var(--au-br),var(--au-dark),transparent);}
+.dc h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;background:linear-gradient(90deg,var(--au-pl),var(--au-br),var(--g6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dc p{font-size:13px;color:var(--todkmu);line-height:1.8;}
+
+.kstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+.kc{background:linear-gradient(135deg,var(--g0),var(--g1));border:1px solid rgba(192,160,0,.14);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--g3),var(--au),var(--au-br),var(--g6),var(--au-br),var(--au),var(--g3));}
+.kc .kl{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--todkmu);margin-bottom:7px;font-weight:600;}
+.kc .kv{font-size:20px;font-weight:700;margin-bottom:4px;background:linear-gradient(135deg,var(--au-pl),var(--au-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.kc .ks{font-size:10.5px;color:var(--todkmu);}
+
+.phasegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px;}
+.phcard{background:linear-gradient(135deg,var(--g0),var(--g1));border:1px solid rgba(192,160,0,.12);border-radius:12px;padding:20px;position:relative;}
+.phcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:2px 0 0 2px;background:linear-gradient(180deg,var(--au-br),var(--g5));}
+.phcard .ph-num{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--todkmu);margin-bottom:6px;}
+.phcard .ph-name{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;background:linear-gradient(135deg,var(--au-pl),var(--au-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.phcard .ph-desc{font-size:11px;color:var(--todkmu);line-height:1.5;margin-bottom:8px;}
+.phcard .ph-val{font-size:19px;font-weight:700;color:#fff;}
+.phcard .ph-sub{font-size:10px;color:var(--todkmu);}
+
+.footer-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--g0);color:var(--todkmu);font-size:10px;font-weight:500;letter-spacing:.07em;padding:9px 56px;border-top:1px solid rgba(192,160,0,.08);display:flex;align-items:center;justify-content:center;gap:8px;}
+.footer-bar span.sep{color:rgba(192,160,0,.15);}
+
+@media(max-width:768px){
+  .hi,.nti{padding:0 20px;}
+  .content{padding:22px 20px 100px;}
+  .hkpis{display:none;}
+  .g2,.g3,.g4,.scg,.swg,.kstrip,.phasegrid{grid-template-columns:1fr;}
+  .vb{flex-direction:column;}
+  .vs::after{display:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="ht">
+      <div class="brand">
+        <h1>SCAN ATIVOS <span class="sub">Marketplace · Ativos Judiciais · M&A Digital</span></h1>
+        <p>FIC Capital Group · Certificação LEGALCERT · B2B Precatórios · PME M&A · 4 Fases de Monetização</p>
+      </div>
+      <div class="hkpis">
+        <div class="ki"><div class="lbl">Enterprise Value</div><div class="val">R$ 17,9 MM</div></div>
+        <div class="ki"><div class="lbl">TIR Exit M&A</div><div class="val g">41,0% a.a.</div></div>
+        <div class="ki"><div class="lbl">WACC (DCF)</div><div class="val w">17,0%</div></div>
+        <div class="ki"><div class="lbl">Receita Y9</div><div class="val">R$ 9,3 MM</div></div>
+      </div>
+    </div>
+    <div class="hm">
+      <div class="mi"><span class="l">Valuation</span><span class="v">2026 · Horizonte 9 anos</span></div>
+      <div class="mi"><span class="l">Segmento</span><span class="v">Legaltech / Marketplace B2B Judicial</span></div>
+      <div class="mi"><span class="l">Tributação</span><span class="v">Lucro Presumido → Lucro Real (Y3+)</span></div>
+      <div class="mi"><span class="l">Rodada Seed</span><span class="v">R$ 600.000 (100% equity)</span></div>
+      <div class="mi"><span class="l">Payback</span><span class="v">38 meses (Q2 Y4)</span></div>
+      <div class="mi"><span class="l">Break-even EBITDA</span><span class="v">Q3 2029 (Y3)</span></div>
+    </div>
+  </div>
+</header>
+<nav class="nav-tabs">
+  <div class="nti">
+    <button class="tb active" onclick="switchTab('valuation')">Valuation</button>
+    <button class="tb" onclick="switchTab('receita')">Receita</button>
+    <button class="tb" onclick="switchTab('ebitda')">EBITDA / DRE</button>
+    <button class="tb" onclick="switchTab('fcl')">Fluxo de Caixa</button>
+    <button class="tb" onclick="switchTab('wacc')">WACC / Beta</button>
+    <button class="tb" onclick="switchTab('sensibilidade')">Sensibilidade</button>
+    <button class="tb" onclick="switchTab('premissas')">Premissas</button>
+    <button class="tb" onclick="switchTab('tese')">Tese de Investimento</button>
+  </div>
+</nav>
+<div class="content">
+
+<!-- VALUATION -->
+<div id="tab-valuation" class="tab-panel active">
+  <div class="hero">
+    <div class="hero-icon">⚖️</div>
+    <div class="hc">
+      <div class="hi2"><div class="hl">EV — Perpetuidade (WACC 17%, g=2%)</div><div class="hv">R$ 17,9 MM</div><div class="hn">NPV R$6,2MM + TV R$11,7MM</div></div>
+      <div class="hi2"><div class="hl">EV — 6× EBITDA Y9</div><div class="hv gray">R$ 11,9 MM</div><div class="hn">EBITDA 2035: R$3,9MM</div></div>
+      <div class="hi2"><div class="hl">TIR / Exit Estratégico M&A</div><div class="hv g">27,4% / 41,0% a.a.</div><div class="hn">ROI 5 anos: 231%</div></div>
+      <div class="hi2"><div class="hl">Payback / VPL (TMA 18%)</div><div class="hv">38m / R$184k</div><div class="hn">Seed R$600k · 100% equity</div></div>
+    </div>
+  </div>
+
+  <div class="vb">
+    <div class="vs"><div class="vsl">Rodada Seed</div><div class="vsv" style="color:var(--red)">−R$ 600k</div><div class="vsn">100% equity · plataforma + CG</div></div>
+    <div class="vs"><div class="vsl">NPV Fluxos (Y0–Y9)</div><div class="vsv au">R$ 6,2 MM</div><div class="vsn">FCL descontado @ WACC 17%</div></div>
+    <div class="vs"><div class="vsl">Terminal Value (g=2%)</div><div class="vsv au">R$ 11,7 MM</div><div class="vsn">Gordon Growth — 65,5% do EV</div></div>
+    <div class="vs"><div class="vsl">Enterprise Value</div><div class="vsv au">R$ 17,9 MM</div><div class="vsn">WACC 17% · horizonte 9 anos</div></div>
+    <div class="vs"><div class="vsl">Equity Value</div><div class="vsv g">R$ 17,9 MM</div><div class="vsn">Dívida zero · 100% equity</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Composição EV — Perpetuidade</div><div class="cs">NPV Fluxos vs Terminal Value WACC 17%</div></div><span class="ctag au">Donut</span></div><div class="cw"><canvas id="cEvComp"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">FCL Descontado por Ano (R$ k)</div><div class="cs">2026–2035 | WACC 17% | Positivo a partir de Y8</div></div><span class="ctag gy">Bar</span></div><div class="cw"><canvas id="cFclD"></canvas></div></div>
+  </div>
+
+  <div class="g4">
+    <div class="mc"><div class="ml">EV — Perpetuidade</div><div class="mv">R$ 17,9 MM</div><div class="ms">WACC 17% · g 2%</div></div>
+    <div class="mc green"><div class="ml">EV — 6× EBITDA Y9</div><div class="mv green">R$ 11,9 MM</div><div class="ms">EBITDA Y9: R$3,9MM</div></div>
+    <div class="mc gray"><div class="ml">TIR 5a / TIR Exit M&A</div><div class="mv gray">27,4% / 41%</div><div class="ms">VPL positivo acima de TMA 18%</div></div>
+    <div class="mc teal"><div class="ml">ROI 5 anos / Payback</div><div class="mv teal">231% / 38m</div><div class="ms">Seed R$600k retornado Q2 Y4</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="tc"><div class="th2"><span class="tt">DCF — Perpetuidade Gordon (g=2%, WACC=17%)</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>NPV — Fluxos (Y0–Y9)</td><td class="pos">R$ 6.181.039</td></tr>
+      <tr><td>NPV — Terminal Value</td><td class="pos">R$ 11.730.484</td></tr>
+      <tr class="tot"><td>Enterprise Value</td><td>R$ 17.911.523</td></tr>
+      <tr><td>(−) Dívida Líquida</td><td class="mu">R$ 0 (sem dívida onerosa)</td></tr>
+      <tr class="tot"><td>Equity Value</td><td class="pos">R$ 17.911.523</td></tr>
+      <tr><td>WACC (DCF)</td><td class="mu">17,0% (Ke = 20,4% com estrutura 100% equity)</td></tr>
+      <tr><td>Terminal Growth Rate (g)</td><td class="mu">2,0%</td></tr>
+      <tr><td>TV como % do EV</td><td class="mu">65,5%</td></tr>
+    </tbody></table></div>
+
+    <div class="tc"><div class="th2"><span class="tt">Indicadores de Retorno — Resumo Executivo</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>TIR — Horizonte 5 anos</td><td class="pos">27,4% a.a.</td></tr>
+      <tr><td>TIR — Exit Estratégico M&A Y5</td><td class="pos">41,0% a.a.</td></tr>
+      <tr><td>VPL (TMA 18%, 5 anos)</td><td class="pos">R$ 184.000</td></tr>
+      <tr><td>Payback Simples</td><td>38 meses (Q2 2030)</td></tr>
+      <tr><td>ROI Acumulado 5 anos</td><td class="pos">231%</td></tr>
+      <tr><td>Valuation 6× EBITDA Y5</td><td>R$ 8,36 MM</td></tr>
+      <tr class="tot"><td>Valuation DCF 10× FCF Y5</td><td>R$ 13,9 MM (teto conservador saída)</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="nb"><strong>Valuation de R$17,9MM sobre Seed de R$600k:</strong> Múltiplo implícito de <strong>29,9×</strong> sobre capital investido no cenário perpetuidade (WACC 17%). Valuation da Série A recomendada em Y2: R$3–5MM pré-money com 1.200+ listings e receita recorrente iniciada. Exit estratégico (M&A bancário ou fintech de crédito) em Y5: TIR de 41% a.a. Mercado endereçável total: R$300Bi em estoque de precatórios.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- RECEITA -->
+<div id="tab-receita" class="tab-panel">
+  <p class="st f">Schedule de Receita — 4 Fases de Monetização (2027–2035)</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Receita Bruta Total (R$ k)</div><div class="cs">R$98k → R$9.314k | CAGR ~80% | 4 fases convergindo</div></div><span class="ctag au">Bar</span></div><div class="cw"><canvas id="cRecAnual"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Mix por Fase de Monetização</div><div class="cs">Publicação → Success Fee → Premium → Dados</div></div><span class="ctag gy">Stacked Bar</span></div><div class="cw"><canvas id="cRecMix"></canvas></div></div>
+  </div>
+
+  <div class="phasegrid">
+    <div class="phcard"><div class="ph-num">Fase 1 · Y1–Y9</div><div class="ph-name">Publicação</div><div class="ph-desc">Taxa fixa por anúncio · R$197→R$233 · crescente com volume</div><div class="ph-val">R$ 5,3 MM</div><div class="ph-sub">Receita Y9 · 22.932 anúncios</div></div>
+    <div class="phcard"><div class="ph-num">Fase 2 · Y2–Y9</div><div class="ph-name">Success Fee</div><div class="ph-desc">0,5%–1,5% do valor negociado · 163 trans./mês Y9</div><div class="ph-val">R$ 2,3 MM</div><div class="ph-sub">Receita Y9 · alinhado ao resultado</div></div>
+    <div class="phcard"><div class="ph-num">Fase 3 · Y3–Y9</div><div class="ph-name">Premium</div><div class="ph-desc">R$800–1.000/mês · compradores institucionais</div><div class="ph-val">R$ 1,1 MM</div><div class="ph-sub">Receita Y9 · 95 assinantes</div></div>
+    <div class="phcard"><div class="ph-num">Fase 4 · Y4–Y9</div><div class="ph-name">Dados de Mercado</div><div class="ph-desc">Licenciamento · benchmarks · precificação de ativos</div><div class="ph-val">R$ 521 k</div><div class="ph-sub">Receita Y9 · 31 licenças</div></div>
+  </div>
+
+  <div class="cc">
+    <div class="ch"><div><div class="ct">Anúncios Publicados & Transações por Mês</div><div class="cs">500 → 22.932 listings | 0 → 163 trans./mês | CAC R$45–80 decrescente</div></div><span class="ctag gy">Dupla Escala</span></div>
+    <div class="cw"><canvas id="cListings"></canvas></div>
+  </div>
+
+  <div class="tc"><div class="th2"><span class="tt">Receita por Fase — 2027 a 2035 (R$)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Fase</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>Publicação (R$197–233)</td><td>98.500</td><td>236.400</td><td>505.000</td><td>931.500</td><td>1.590.000</td><td>2.278.500</td><td>3.263.400</td><td>4.357.080</td><td>5.343.156</td></tr>
+      <tr><td>Success Fee (0,5%–1,5%)</td><td>—</td><td>204.000</td><td>324.000</td><td>513.000</td><td>816.000</td><td>1.197.000</td><td>1.636.800</td><td>2.042.400</td><td>2.309.880</td></tr>
+      <tr><td>Premium Institucional</td><td>—</td><td>—</td><td>96.000</td><td>182.400</td><td>364.800</td><td>582.120</td><td>777.600</td><td>979.200</td><td>1.140.000</td></tr>
+      <tr><td>Dados de Mercado</td><td>—</td><td>—</td><td>—</td><td>48.000</td><td>120.000</td><td>211.200</td><td>316.800</td><td>421.200</td><td>520.800</td></tr>
+      <tr class="tot"><td>Receita Bruta Total</td><td>98.500</td><td>440.400</td><td>925.000</td><td>1.674.900</td><td>2.890.800</td><td>4.268.820</td><td>5.993.600</td><td>7.799.880</td><td>9.313.836</td></tr>
+      <tr class="sub"><td>Crescimento YoY</td><td>—</td><td class="pos">+347%</td><td class="pos">+110%</td><td class="pos">+81%</td><td class="pos">+73%</td><td class="pos">+48%</td><td class="pos">+40%</td><td class="pos">+30%</td><td class="pos">+19%</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="nb"><strong>Unit Economics:</strong> CAC médio R$45–80 (decrescente com escala) · LTV médio publicante R$590 · LTV/CAC 7,4×→13,1× · Break-even por publicante em 1,5 anúncios. Taxa de recompra evolui de 35% (Y1) para 65% (Y9) — fidelização estrutural com escala.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- EBITDA / DRE -->
+<div id="tab-ebitda" class="tab-panel">
+  <p class="st f">DRE Consolidado — 2026 a 2035</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">EBITDA por Ano (R$ k)</div><div class="cs">Negativo Y1–Y3 · Break-even Q3 2029 · R$3,9MM em Y9</div></div><span class="ctag au">Bar</span></div><div class="cw t"><canvas id="cEbitda"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Margens — Bruta, EBITDA & Líquida</div><div class="cs">% Receita Líquida | 2027–2035</div></div><span class="ctag gy">Tripla Linha</span></div><div class="cw t"><canvas id="cMargens"></canvas></div></div>
+  </div>
+  <div class="tc"><div class="th2"><span class="tt">DRE Consolidado — 2026 a 2035 (R$ k)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Linha P&L</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>(=) Receita Bruta</td><td>—</td><td>98,5</td><td>440,4</td><td>925,0</td><td>1.674,9</td><td>2.890,8</td><td>4.268,8</td><td>5.993,6</td><td>7.799,9</td><td>9.313,8</td></tr>
+      <tr><td>(−) ISS/PIS/COFINS (12,75%)</td><td>—</td><td class="neg">−12,6</td><td class="neg">−56,2</td><td class="neg">−117,9</td><td class="neg">−213,6</td><td class="neg">−368,6</td><td class="neg">−544,3</td><td class="neg">−764,1</td><td class="neg">−994,4</td><td class="neg">−1.187,5</td></tr>
+      <tr class="sub"><td>(=) Receita Líquida</td><td>—</td><td>85,9</td><td>384,2</td><td>807,1</td><td>1.461,4</td><td>2.522,2</td><td>3.724,5</td><td>5.229,5</td><td>6.805,4</td><td>8.126,3</td></tr>
+      <tr><td>(−) Fee LEGALCERT (5% RB)</td><td>—</td><td class="neg">−4,3</td><td class="neg">−19,2</td><td class="neg">−40,4</td><td class="neg">−73,1</td><td class="neg">−126,1</td><td class="neg">−186,2</td><td class="neg">−261,5</td><td class="neg">−340,3</td><td class="neg">−406,3</td></tr>
+      <tr class="sub"><td>(=) Margem Bruta (95%)</td><td>—</td><td class="pos">81,6</td><td class="pos">365,0</td><td class="pos">766,7</td><td class="pos">1.388,3</td><td class="pos">2.396,1</td><td class="pos">3.538,3</td><td class="pos">4.968,0</td><td class="pos">6.465,2</td><td class="pos">7.719,0</td></tr>
+      <tr><td>(−) OPEX Total</td><td>—</td><td class="neg">−462,0</td><td class="neg">−642,0</td><td class="neg">−930,0</td><td class="neg">−1.296,0</td><td class="neg">−1.788,0</td><td class="neg">−2.292,0</td><td class="neg">−2.828,0</td><td class="neg">−3.348,0</td><td class="neg">−3.822,0</td></tr>
+      <tr class="tot"><td>(=) EBITDA</td><td>—</td><td class="neg">−380,4</td><td class="neg">−277,0</td><td class="neg">−163,3</td><td class="pos">92,3</td><td class="pos">608,1</td><td class="pos">1.246,3</td><td class="pos">2.140,0</td><td class="pos">3.117,2</td><td class="pos">3.897,0</td></tr>
+      <tr class="sub"><td>Margem EBITDA</td><td>—</td><td class="neg">—</td><td class="neg">−72%</td><td class="neg">−20%</td><td class="pos">6%</td><td class="pos">24%</td><td class="pos">33%</td><td class="pos">41%</td><td class="pos">46%</td><td class="pos">48%</td></tr>
+      <tr><td>(−) D&A</td><td>—</td><td class="neg">−50,3</td><td class="neg">−50,3</td><td class="neg">−88,8</td><td class="neg">−97,0</td><td class="neg">−117,0</td><td class="neg">−100,0</td><td class="neg">−120,0</td><td class="neg">−140,0</td><td class="neg">−160,0</td></tr>
+      <tr><td>(−) IRPJ/CSLL (34% Y3+)</td><td>—</td><td class="mu">—</td><td class="mu">—</td><td class="neg">−10,9</td><td class="neg">−169,1</td><td class="neg">−473,9</td><td class="neg">−877,8</td><td class="neg">−1.386,9</td><td class="neg">−1.991,6</td><td class="neg">−2.409,7</td></tr>
+      <tr class="tot"><td>(=) Resultado Líquido</td><td>—</td><td class="neg">−386,4</td><td class="neg">−289,0</td><td class="neg">−195,2</td><td class="neg">−92,8</td><td class="pos">129,2</td><td class="pos">382,6</td><td class="pos">807,1</td><td class="pos">1.219,6</td><td class="pos">1.612,3</td></tr>
+      <tr class="sub"><td>Margem Líquida</td><td>—</td><td class="neg">—</td><td class="neg">—</td><td class="neg">—</td><td class="neg">−6%</td><td class="pos">5%</td><td class="pos">10%</td><td class="pos">15%</td><td class="pos">18%</td><td class="pos">20%</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="nb"><strong>OPEX por Categoria (Y9):</strong> Equipe R$2.430k (64%) · Marketing R$756k (20%) · Infra Tech R$216k (6%) · Jurídico R$144k (4%) · CS R$180k (5%) · Admin R$96k (3%). Alavancagem operacional: OPEX cresce 8,3× de Y1 a Y9, enquanto receita bruta cresce 94,6×. Margem EBITDA evolui de −72% (Y2) para 48% (Y9).</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- FCL -->
+<div id="tab-fcl" class="tab-panel">
+  <p class="st f">Fluxo de Caixa Livre (FCFF) — 2026 a 2035</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">FCFF por Ano (R$ k)</div><div class="cs">Y0–Y7 negativos · Positivo a partir de Y8 (2034)</div></div><span class="ctag au">Bar</span></div><div class="cw t"><canvas id="cFcffBar"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">FCFF Acumulado (R$ k)</div><div class="cs">Break-even caixa esperado em Q4 Y9 · Série A em Y2</div></div><span class="ctag gn">Line</span></div><div class="cw t"><canvas id="cFcffAcum"></canvas></div></div>
+  </div>
+  <div class="tc"><div class="th2"><span class="tt">FCFF — Método NOPAT (R$ k)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Linha</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>(=) NOPAT</td><td>—</td><td class="neg">−398</td><td class="neg">−295</td><td class="neg">−198</td><td class="neg">−101</td><td class="pos">104</td><td class="pos">333</td><td class="pos">717</td><td class="pos">1.090</td><td class="pos">1.457</td></tr>
+      <tr><td>(+) D&A</td><td>—</td><td>50</td><td>50</td><td>89</td><td>97</td><td>117</td><td>100</td><td>120</td><td>140</td><td>160</td></tr>
+      <tr><td>(+/−) Var. NWC</td><td>—</td><td class="pos">+8</td><td class="neg">−46</td><td class="neg">−61</td><td class="neg">−98</td><td class="neg">−162</td><td class="neg">−186</td><td class="neg">−236</td><td class="neg">−250</td><td class="neg">−207</td></tr>
+      <tr><td>(−) CAPEX</td><td class="neg">−600</td><td>—</td><td class="neg">−38</td><td class="neg">−81</td><td class="neg">−132</td><td class="neg">−227</td><td class="neg">−298</td><td class="neg">−418</td><td class="neg">−476</td><td class="neg">−569</td></tr>
+      <tr class="tot"><td>(=) FCFF</td><td class="neg">−600</td><td class="neg">−340</td><td class="neg">−329</td><td class="neg">−251</td><td class="neg">−234</td><td class="neg">−168</td><td class="neg">−51</td><td class="pos">183</td><td class="pos">504</td><td class="pos">841</td></tr>
+      <tr class="sub"><td>Fator Desconto (WACC 17%)</td><td>1,000</td><td>0,855</td><td>0,731</td><td>0,624</td><td>0,534</td><td>0,456</td><td>0,390</td><td>0,333</td><td>0,285</td><td>0,243</td></tr>
+      <tr class="sub"><td>FCL Descontado</td><td class="neg">−600</td><td class="neg">−291</td><td class="neg">−241</td><td class="neg">−157</td><td class="neg">−125</td><td class="neg">−77</td><td class="neg">−20</td><td class="pos">61</td><td class="pos">144</td><td class="pos">204</td></tr>
+    </tbody>
+  </table></div></div>
+  <p class="st">CAPEX — Estrutura Rodada Seed (R$ 600.000)</p>
+  <div class="g2">
+    <div class="tc"><div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Item</th><th>Valor (R$)</th><th>%</th><th>Vida Útil</th></tr></thead>
+      <tbody>
+        <tr><td>Plataforma digital (MVP + evolução)</td><td>120.000</td><td>20%</td><td>5 anos</td></tr>
+        <tr><td>Integrações LEGALCERT + escrow</td><td>45.000</td><td>7,5%</td><td>5 anos</td></tr>
+        <tr><td>Infraestrutura cloud + segurança</td><td>25.000</td><td>4,2%</td><td>3 anos</td></tr>
+        <tr><td>Identidade de marca + UX/UI</td><td>20.000</td><td>3,3%</td><td>5 anos</td></tr>
+        <tr><td>Certificações jurídicas + registros</td><td>15.000</td><td>2,5%</td><td>3 anos</td></tr>
+        <tr class="sub"><td>CAPEX Total Ativos Fixos</td><td>225.000</td><td>37,5%</td><td>—</td></tr>
+        <tr><td>Capital de Giro Inicial (6 meses OPEX)</td><td>231.000</td><td>38,5%</td><td>—</td></tr>
+        <tr><td>Reserva Contingência Operacional</td><td>144.000</td><td>24%</td><td>—</td></tr>
+        <tr class="tot"><td>Rodada Seed Total</td><td>600.000</td><td>100%</td><td>—</td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Burn Rate & Caixa Acumulado (R$ k)</div><div class="cs">Seed dura ~15 meses · Série A recomendada em Y2</div></div><span class="ctag au">Line</span></div><div class="cw"><canvas id="cCaixa"></canvas></div></div>
+  </div>
+  <div class="nb gray"><strong>Runway e Burn:</strong> Burn mensal Y1: R$32k/mês · Y2: R$24k/mês · Y3: R$16k/mês (break-even Q3 Y3). Caixa seed (~R$600k) cobre 15,6 meses. <strong>Captação Série A recomendada em Y2</strong> (1.200+ listings e success fee iniciada como traction demonstrável). Valuation implícito Série A: R$3–5MM pré-money.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- WACC -->
+<div id="tab-wacc" class="tab-panel">
+  <p class="st f">WACC — Custo Médio Ponderado de Capital</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Decomposição WACC — CAPM</div><div class="cs">Ke = 20,4% = WACC (100% equity) · DCF usa 17%</div></div><span class="ctag au">Bar Horizontal</span></div><div class="cw"><canvas id="cWacc"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">ROIC vs WACC</div><div class="cs">Spread positivo a partir de Y6 (2032)</div></div><span class="ctag gy">Dupla Linha</span></div><div class="cw"><canvas id="cRoic"></canvas></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><ul class="pl">
+      <li><span class="plk">Taxa Livre de Risco (Selic longa / NTN-B)</span><span class="plv">15,00%</span></li>
+      <li><span class="plk">Prêmio de Risco de Mercado (ERP Brasil)</span><span class="plv">3,50%</span></li>
+      <li><span class="plk">Beta Alavancado (mediana comparáveis)</span><span class="plv">1,13</span></li>
+      <li><span class="plk">Risco Brasil (CDS 5Y)</span><span class="plv">1,45%</span></li>
+      <li class="plh"><span class="plk">Ke = WACC (100% equity · D=0)</span><span class="plv">20,4%</span></li>
+      <li><span class="plk">Custo da Dívida (Kd bruto — Selic+spread)</span><span class="plv">15,5%</span></li>
+      <li><span class="plk">Kd líquido [15,5% × (1−34%)]</span><span class="plv">10,23%</span></li>
+      <li><span class="plk">Estrutura projetada High (85% E / 15% D)</span><span class="plv">WACC 18,88%</span></li>
+      <li class="plh"><span class="plk">WACC Utilizado no DCF (conservador)</span><span class="plv">17,0%</span></li>
+    </ul></div>
+    <div>
+      <div class="tc"><div class="th2"><span class="tt">Peers — Beta Legaltech / Marketplace B2B</span></div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>Região</th><th>D/E</th><th>β Alav.</th><th>β Desalav.</th></tr></thead>
+        <tbody>
+          <tr><td>TOTVS S.A.</td><td>Brasil</td><td>0,12</td><td>0,72</td><td>0,66</td></tr>
+          <tr><td>LGPD Comply</td><td>Brasil</td><td>0,00</td><td>1,10</td><td>1,10</td></tr>
+          <tr><td>Proptech/Marketplace B2B</td><td>BR/LatAm</td><td>0,05</td><td>1,25</td><td>1,20</td></tr>
+          <tr><td>LegalZoom (adj. BR)</td><td>EUA→BR</td><td>0,08</td><td>1,40</td><td>1,32</td></tr>
+          <tr><td>Tribunal Marketplace</td><td>Global</td><td>0,02</td><td>1,15</td><td>1,13</td></tr>
+          <tr class="sub"><td>Média / Mediana</td><td>—</td><td>—</td><td>1,12 / 1,15</td><td>1,08 / 1,13</td></tr>
+          <tr class="tot"><td>Beta Scan Ativos</td><td colspan="4">1,13 — mediana desalavancada (D/E = 0 em Y0–Y2)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- SENSIBILIDADE -->
+<div id="tab-sensibilidade" class="tab-panel">
+  <p class="st f">Análise de Sensibilidade — 2 Matrizes</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">EV por WACC (g fixo 2%)</div><div class="cs">Enterprise Value (R$ mil)</div></div><span class="ctag au">Bar</span></div><div class="cw"><canvas id="cSensW"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">EV por Múltiplo EBITDA (WACC 17%)</div><div class="cs">Enterprise Value (R$ mil)</div></div><span class="ctag gy">Bar</span></div><div class="cw"><canvas id="cSensM"></canvas></div></div>
+  </div>
+  <p class="st">Matriz 1 — Enterprise Value (R$ mil): WACC × Taxa de Crescimento Terminal (g)</p>
+  <div class="tc"><div style="overflow-x:auto"><table class="stbl">
+    <thead><tr><th>g ↓ / WACC →</th><th>14%</th><th>15%</th><th>16%</th><th>17% ★</th><th>18%</th><th>19%</th><th>20%</th></tr></thead>
+    <tbody>
+      <tr><th>0,5%</th><td class="hh">23.787</td><td class="hh">21.030</td><td class="hm2">18.691</td><td class="hm2">16.688</td><td class="hl2">14.962</td><td class="hl2">13.463</td><td class="hl2">12.155</td></tr>
+      <tr><th>1,0%</th><td class="hh">24.494</td><td class="hh">21.601</td><td class="hm2">19.156</td><td class="hm2">17.071</td><td class="hl2">15.278</td><td class="hl2">13.727</td><td class="hl2">12.377</td></tr>
+      <tr><th>2,0% ★</th><td class="hh">26.087</td><td class="hh">22.874</td><td class="hm2">20.185</td><td class="hbase">★ 17.912</td><td class="hm2">15.972</td><td class="hl2">14.303</td><td class="hl2">12.859</td></tr>
+      <tr><th>2,5%</th><td class="hh">26.987</td><td class="hh">23.587</td><td class="hm2">20.757</td><td class="hm2">18.376</td><td class="hm2">16.352</td><td class="hl2">14.618</td><td class="hl2">13.121</td></tr>
+      <tr><th>3,0%</th><td class="hh">27.969</td><td class="hh">24.359</td><td class="hm2">21.373</td><td class="hm2">18.873</td><td class="hm2">16.757</td><td class="hl2">14.951</td><td class="hl2">13.398</td></tr>
+      <tr><th>3,5%</th><td class="hh">29.045</td><td class="hh">25.199</td><td class="hm2">22.038</td><td class="hm2">19.407</td><td class="hm2">17.191</td><td class="hm2">15.307</td><td class="hl2">13.691</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nb" style="margin:10px 14px 14px">★ Célula base: WACC 17% · g 2% · EV R$ 17.912 mil = R$ 17,9 MM</div></div>
+
+  <p class="st">Matriz 2 — Enterprise Value (R$ mil): WACC × Múltiplo EV/EBITDA</p>
+  <div class="tc"><div style="overflow-x:auto"><table class="stbl">
+    <thead><tr><th>WACC \ Múlt →</th><th>4×</th><th>5×</th><th>6× ★</th><th>7×</th><th>8×</th><th>9×</th><th>10×</th></tr></thead>
+    <tbody>
+      <tr><th>14%</th><td class="hh">12.356</td><td class="hh">13.554</td><td class="hh">14.752</td><td class="hh">15.951</td><td class="hh">17.149</td><td class="hh">18.347</td><td class="hh">19.546</td></tr>
+      <tr><th>15%</th><td class="hh">11.498</td><td class="hh">12.606</td><td class="hh">13.713</td><td class="hh">14.821</td><td class="hh">15.929</td><td class="hh">17.037</td><td class="hh">18.144</td></tr>
+      <tr><th>16%</th><td class="hm2">10.706</td><td class="hm2">11.731</td><td class="hm2">12.756</td><td class="hm2">13.780</td><td class="hm2">14.805</td><td class="hm2">15.830</td><td class="hm2">16.855</td></tr>
+      <tr><th>17% ★</th><td class="hm2">9.975</td><td class="hm2">10.924</td><td class="hbase">★ 11.872</td><td class="hm2">12.821</td><td class="hm2">13.769</td><td class="hm2">14.718</td><td class="hm2">15.667</td></tr>
+      <tr><th>18%</th><td class="hl2">9.300</td><td class="hm2">10.178</td><td class="hm2">11.057</td><td class="hm2">11.935</td><td class="hm2">12.814</td><td class="hm2">13.693</td><td class="hm2">14.571</td></tr>
+      <tr><th>19%</th><td class="hl2">8.675</td><td class="hl2">9.489</td><td class="hl2">10.303</td><td class="hm2">11.118</td><td class="hm2">11.932</td><td class="hm2">12.747</td><td class="hm2">13.561</td></tr>
+      <tr><th>20%</th><td class="hl2">8.096</td><td class="hl2">8.852</td><td class="hl2">9.607</td><td class="hl2">10.362</td><td class="hm2">11.118</td><td class="hm2">11.873</td><td class="hm2">12.628</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nb" style="margin:10px 14px 14px">★ Célula base: WACC 17% · Múltiplo 6× · EV R$ 11.872 mil = R$ 11,9 MM</div></div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- PREMISSAS -->
+<div id="tab-premissas" class="tab-panel">
+  <p class="st f">Premissas Macroeconômicas & Operacionais</p>
+  <div class="cc"><div class="ch"><div><div class="ct">IPCA, Selic & PIB Brasil</div><div class="cs">% | 2026–2035 · horizonte de 9 anos operacionais</div></div><span class="ctag au">Tripla Linha</span></div><div class="cw"><canvas id="cMacro"></canvas></div></div>
+  <div class="g2">
+    <div class="tc"><div class="th2"><span class="tt">Premissas Macroeconômicas</span></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Variável</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030–35</th></tr></thead>
+      <tbody>
+        <tr><td>IPCA</td><td>4,17%</td><td>3,80%</td><td>3,52%</td><td>3,50%</td><td>3,50%</td></tr>
+        <tr><td>Selic Nominal</td><td>12,50%</td><td>10,50%</td><td>10,00%</td><td>10,00%</td><td>10,00%</td></tr>
+        <tr><td>PIB Real</td><td>1,84%</td><td>1,80%</td><td>2,00%</td><td>2,00%</td><td>2,00%</td></tr>
+        <tr class="tot"><td>Câmbio R$/USD</td><td>5,40</td><td>5,45</td><td>5,50</td><td>5,50</td><td>5,50</td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="tc"><div class="th2"><span class="tt">Premissas Operacionais — Drivers</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>Anúncios/ano (Y1→Y9)</td><td style="text-align:right;font-weight:700">500 → 22.932</td></tr>
+      <tr><td>Ticket publicação (R$/anúncio)</td><td style="text-align:right;font-weight:700">R$197 → R$233</td></tr>
+      <tr><td>Transações/mês (Y2→Y9)</td><td style="text-align:right;font-weight:700">20 → 163</td></tr>
+      <tr><td>Success Fee (% valor negociado)</td><td style="text-align:right;font-weight:700">0,5%–1,5%</td></tr>
+      <tr><td>Assinantes Premium (Y3→Y9)</td><td style="text-align:right;font-weight:700">10 → 95</td></tr>
+      <tr><td>Licenças de Dados (Y4→Y9)</td><td style="text-align:right;font-weight:700">4 → 31</td></tr>
+      <tr><td>Taxa recompra publicante</td><td style="text-align:right;font-weight:700" class="pos">35% → 65%</td></tr>
+      <tr><td>CAC médio publicante</td><td style="text-align:right;font-weight:700" class="pos">R$80 → R$45</td></tr>
+      <tr><td>LTV médio publicante</td><td style="text-align:right;font-weight:700">R$ 590</td></tr>
+      <tr class="sub"><td>LTV/CAC</td><td style="text-align:right;font-weight:700" class="pos">7,4× → 13,1×</td></tr>
+      <tr class="tot"><td>Break-even por publicante</td><td style="text-align:right;font-weight:700">1,5 anúncios</td></tr>
+    </tbody></table></div>
+  </div>
+  <p class="st">Análise de Cenários — Comparativo</p>
+  <div class="scg">
+    <div class="scc cons"><div class="sch">⚠ Conservador</div>
+      <div class="sci"><span class="scl">Receita Y9</span><span class="scv neg">R$ 9,3 MM (base)</span></div>
+      <div class="sci"><span class="scl">EBITDA Y9</span><span class="scv">R$3,9MM (48%)</span></div>
+      <div class="sci"><span class="scl">EV Perpetuidade</span><span class="scv neg">R$ 17,9 MM</span></div>
+      <div class="sci"><span class="scl">TIR 5 anos</span><span class="scv">27,4%</span></div>
+      <div class="sci"><span class="scl">WACC</span><span class="scv">17%</span></div>
+    </div>
+    <div class="scc base"><div class="sch">★ Base (com Série A)</div>
+      <div class="sci"><span class="scl">Receita Y5</span><span class="scv pos">R$ 2,89 MM</span></div>
+      <div class="sci"><span class="scl">EBITDA Y5</span><span class="scv pos">R$608k (24%)</span></div>
+      <div class="sci"><span class="scl">Valuation 6× EBITDA Y5</span><span class="scv pos">R$ 8,36 MM</span></div>
+      <div class="sci"><span class="scl">TIR Exit M&A Y5</span><span class="scv pos">41,0% a.a.</span></div>
+      <div class="sci"><span class="scl">ROI 5 anos</span><span class="scv pos">231%</span></div>
+    </div>
+    <div class="scc opt"><div class="sch">▲ Otimista (+10% CAGR)</div>
+      <div class="sci"><span class="scl">Receita Y5</span><span class="scv pos">R$ 3,18 MM</span></div>
+      <div class="sci"><span class="scl">EBITDA Y5 (ajustado)</span><span class="scv pos">R$1,39MM (44%)</span></div>
+      <div class="sci"><span class="scl">WACC</span><span class="scv">15%</span></div>
+      <div class="sci"><span class="scl">EV Perp.</span><span class="scv pos">> R$25 MM</span></div>
+      <div class="sci"><span class="scl">TIR c/ M&A antecipado</span><span class="scv pos">> 50% a.a.</span></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+<!-- TESE -->
+<div id="tab-tese" class="tab-panel">
+  <p class="st f">Tese de Investimento — Scan Ativos</p>
+  <div class="dc">
+    <h3>⚖️ Company Overview — Único Marketplace Certificado de Ativos Judiciais do Brasil</h3>
+    <p>A Scan Ativos é o único marketplace brasileiro especializado na compra, venda e negociação de ativos judiciais — precatórios federais, estaduais e municipais, títulos da dívida agrária e direitos creditórios — e na intermediação de M&A de PMEs. Opera em parceria exclusiva com a LEGALCERT, que garante pagamento via escrow, formalização jurídica e monitoramento contratual de todas as transações. Mercado endereçável: R$300Bi em estoque de precatórios; R$80–120Bi/ano em M&A mid-cap; digitalização atual inferior a 5%. Rodada Seed: R$600k.</p>
+  </div>
+  <div class="kstrip">
+    <div class="kc"><div class="kl">Enterprise Value</div><div class="kv">R$ 17,9 MM</div><div class="ks">WACC 17% · g 2%</div></div>
+    <div class="kc"><div class="kl">TIR Exit M&A Y5</div><div class="kv">41,0% a.a.</div><div class="ks">Payback 38 meses</div></div>
+    <div class="kc"><div class="kl">ROI 5 anos</div><div class="kv">231%</div><div class="ks">Sobre Seed R$600k</div></div>
+    <div class="kc"><div class="kl">Mercado Endereçável</div><div class="kv">R$ 300 Bi</div><div class="ks">Estoque precatórios BR</div></div>
+    <div class="kc"><div class="kl">EBITDA Y9</div><div class="kv">48%</div><div class="ks">R$ 3,9 MM absoluto</div></div>
+  </div>
+  <p class="st">Análise SWOT</p>
+  <div class="swg">
+    <div class="swc"><div class="swt gn">▲ Forças</div>
+      <div class="swi">Certificação LEGALCERT — barreira de entrada operacional e jurídica intransponível</div>
+      <div class="swi">Mercado subdigitalizado (&lt;5%) de alto ticket — precatórios R$300Bi em estoque</div>
+      <div class="swi">Modelo asset-light de baixo CAPEX: R$225k para MVP completo + escrow integrado</div>
+      <div class="swi">Unit economics LTV/CAC de 7,4×→13,1× — excelentes para marketplace B2B</div>
+      <div class="swi">4 fases de monetização escalonadas reduzem dependência de volume único de receita</div>
+      <div class="swi">Efeito de rede bilateral: mais vendedores → mais compradores → mais transações → mais dados</div>
+    </div>
+    <div class="swc"><div class="swt rd">▼ Fraquezas</div>
+      <div class="swi">Dependência operacional da LEGALCERT — risco de concentração de parceiro estratégico</div>
+      <div class="swi">EBITDA negativo Y1–Y3 — burn acumulado de até R$1,2MM exige disciplina de runway</div>
+      <div class="swi">Ciclo de vendas B2B mais longo (escritórios jurídicos com adoção mais lenta)</div>
+      <div class="swi">Concentração de receita em poucos publicantes no early-stage (top 20% = 80% RB)</div>
+    </div>
+    <div class="swc"><div class="swt au">◆ Oportunidades</div>
+      <div class="swi">&lt;5% de digitalização — mercado virgem com demanda estrutural (não cíclica)</div>
+      <div class="swi">Mercado secundário de precatórios: R$30–50Bi/ano em transações potenciais</div>
+      <div class="swi">Regulamentação BACEN sobre cessão de crédito pode formalizar e ampliar mercado</div>
+      <div class="swi">Expansão para direitos creditórios não judiciais, debêntures PME e ativos alternativos</div>
+      <div class="swi">Licenciamento de dados de precificação (Fase 4) — margem mais alta, escalabilidade máxima</div>
+    </div>
+    <div class="swc"><div class="swt gy">⚠ Riscos / Ameaças</div>
+      <div class="swi">Mudança legislativa sobre precatórios (EC 109/2021 e derivações futuras)</div>
+      <div class="swi">Entrada de banco digital ou fintech capitalizados com capacidade de escrow próprio</div>
+      <div class="swi">Fraude em anúncios comprometendo reputação antes da escala crítica de listings</div>
+      <div class="swi">Concentração excessiva no ativo precatório — mitigada pelo M&A digital e expansão</div>
+    </div>
+  </div>
+  <div class="cc"><h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--au-deep);margin-bottom:12px;">🎯 Tese de Investimento</h3>
+    <p style="font-size:13px;color:var(--textm);line-height:1.75">A Scan Ativos é infraestrutura de mercado para uma classe de ativos de R$300Bi com menos de 5% de digitalização. Modelo asset-light, marketplace com efeito de rede bilateral e alavancagem operacional acima de 40% de margem EBITDA em regime (Y9 = 48%). Candidata natural a exit estratégico via aquisição por banco digital, fintech de crédito, plataforma de investimentos alternativa ou fundo de PE com tese jurídico-financeira no horizonte Y5. TIR de 41% a.a. em cenário M&A e valuation de R$8,36–17,9MM confirmam atratividade para investidor seed. Série A recomendada em Y2 (1.200+ listings): R$3–5MM pré-money como round de tração.</p>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Scan Ativos</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores, Fundos de Legaltech e Family Offices</span></div>
+</div>
+
+</div>
+<script>
+function switchTab(n){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');event.currentTarget.classList.add('active');}
+const AU='#c8a000',AUD='#a07800',AUDK='#7a5800',AUBR='#f0cc20',AUPD='#fef5b0',
+  G0='#1a1a18',G2='#444440',G3='#606058',G4='#888880',G5='#b0b0a8',G6='#d0d0c8',
+  GRN='#2a7a2a',RED='#c03030',TEAL='#207070',MU='#706858';
+const anos=['2026','2027','2028','2029','2030','2031','2032','2033','2034','2035'];
+const a9=['2027','2028','2029','2030','2031','2032','2033','2034','2035'];
+function gBar(i,n){const t=(i)/(n-1);return `rgba(${Math.round(26+182*t)},${Math.round(26+154*t)},${Math.round(24+32*t)},0.9)`;}
+function gAu(i,n){const t=i/(n-1);const r=Math.round(120+136*t),g=Math.round(88+112*t);return `rgba(${r},${g},0,0.88)`;}
+
+document.addEventListener('DOMContentLoaded',function(){
+  const rb=[0,98500,440400,925000,1674900,2890800,4268820,5993600,7799880,9313836];
+  const ebitda=[0,-380356,-276964,-163290,92282,608131,1246318,2139984,3117173,3897007];
+  const fcff=[-600000,-339658,-329256,-251332,-233525,-167642,-51036,182681,503655,841130];
+  const fclD=[0,-290.3,-240.7,-156.9,-124.7,-76.5,-19.9,60.8,143.5,204.3];
+  const publ=[0,98500,236400,505000,931500,1590000,2278500,3263400,4357080,5343156];
+  const sfee=[0,0,204000,324000,513000,816000,1197000,1636800,2042400,2309880];
+  const prem=[0,0,0,96000,182400,364800,582120,777600,979200,1140000];
+  const dados=[0,0,0,0,48000,120000,211200,316800,421200,520800];
+  const listings=[0,500,1200,2500,4500,7500,10500,14700,19110,22932];
+  const transM=[0,0,20,30,45,68,95,124,148,163];
+  const caixa=[600,272,-51,-289,-367,-222,164,932,2159,3560];
+  const roic=[0,-66.4,-49.2,-33.0,-16.8,17.4,55.4,119.5,181.6,242.9];
+  const waccL=Array(10).fill(17);
+  const ipca=[4.17,3.80,3.52,3.50,3.50,3.50,3.50,3.50,3.50,3.50];
+  const selic=[12.5,10.5,10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0];
+  const pib=[1.84,1.80,2.0,2.0,2.0,2.0,2.0,2.0,2.0,2.0];
+
+  // EV Donut
+  new Chart(document.getElementById('cEvComp'),{type:'doughnut',
+    data:{labels:['NPV Fluxos — R$6,2MM','TV Gordon — R$11,7MM'],
+      datasets:[{data:[6181039,11730484],backgroundColor:[AU,G0],borderColor:'#fef5b0',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{font:{family:'Montserrat',size:11},color:'#30302a',padding:14}},
+        tooltip:{callbacks:{label:ctx=>' R$ '+(ctx.raw/1e6).toFixed(1)+' MM'}}}}});
+
+  // FCL Descontado
+  new Chart(document.getElementById('cFclD'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCL Desc. (R$ k)',data:fclD,backgroundColor:fclD.map(v=>v>=0?AU:RED),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Receita Anual
+  new Chart(document.getElementById('cRecAnual'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'Receita Bruta (R$ k)',data:rb.map(v=>v/1000),backgroundColor:rb.map((_,i)=>gAu(i,10)),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Mix Receita
+  new Chart(document.getElementById('cRecMix'),{type:'bar',
+    data:{labels:anos,datasets:[
+      {label:'Publicação',data:publ.map(v=>v/1000),backgroundColor:AUBR,stack:'r'},
+      {label:'Success Fee',data:sfee.map(v=>v/1000),backgroundColor:AU,stack:'r'},
+      {label:'Premium',data:prem.map(v=>v/1000),backgroundColor:AUD,stack:'r'},
+      {label:'Dados',data:dados.map(v=>v/1000),backgroundColor:G3,stack:'r'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:10},color:'#30302a'}}},
+      scales:{x:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MU}},
+        y:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+  // Listings + Transações
+  new Chart(document.getElementById('cListings'),{type:'bar',
+    data:{labels:anos,datasets:[
+      {type:'bar',label:'Listings/ano',data:listings,backgroundColor:'rgba(200,160,0,0.45)',yAxisID:'y'},
+      {type:'line',label:'Trans./mês',data:transM,borderColor:G2,backgroundColor:'transparent',tension:0.4,pointRadius:5,yAxisID:'y2',pointBackgroundColor:AUBR}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#30302a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v+' lst'},grid:{color:'rgba(0,0,0,0.05)'}},
+        y2:{position:'right',ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v+'/m'},grid:{display:false}},
+        x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // EBITDA
+  new Chart(document.getElementById('cEbitda'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'EBITDA (R$ k)',data:ebitda.map(v=>v/1000),backgroundColor:ebitda.map((v,i)=>v>=0?gAu(i,10):RED),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Margens
+  const mB=[0,95,95,95,95,95,95,95,95,95];
+  const mE=[0,0,-72.1,-20.2,6.3,24.1,33.5,40.9,45.8,48.0];
+  const mL=[0,0,0,0,-6.3,5.1,10.3,15.4,17.9,19.9];
+  new Chart(document.getElementById('cMargens'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'Margem Bruta (%)',data:mB,borderColor:G5,backgroundColor:'transparent',tension:0.3,pointRadius:4,borderDash:[2,2],spanGaps:true},
+      {label:'Margem EBITDA (%)',data:mE,borderColor:AU,backgroundColor:'transparent',tension:0.3,pointRadius:5,spanGaps:true},
+      {label:'Margem Líquida (%)',data:mL,borderColor:G3,backgroundColor:'transparent',tension:0.3,pointRadius:4,borderDash:[5,3],spanGaps:true}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#30302a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // FCFF Bar
+  new Chart(document.getElementById('cFcffBar'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCFF (R$ k)',data:fcff.map(v=>v/1000),backgroundColor:fcff.map((v,i)=>v>=0?gAu(i,10):RED),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // FCFF Acumulado
+  let ac=0;const fcffAcum=fcff.map(v=>{ac+=v/1000;return+ac.toFixed(0);});
+  new Chart(document.getElementById('cFcffAcum'),{type:'line',
+    data:{labels:anos,datasets:[{label:'FCFF Acumulado (R$ k)',data:fcffAcum,borderColor:AU,backgroundColor:'rgba(200,160,0,0.07)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:fcffAcum.map(v=>v>=0?GRN:RED)}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Caixa
+  new Chart(document.getElementById('cCaixa'),{type:'line',
+    data:{labels:anos,datasets:[{label:'Caixa Acumulado (R$ k)',data:caixa,borderColor:G4,backgroundColor:'rgba(144,144,128,0.07)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:caixa.map(v=>v>=0?GRN:RED)}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // WACC Decomp
+  new Chart(document.getElementById('cWacc'),{type:'bar',
+    data:{labels:['Selic Longa (Rf)','ERP × Beta (1,13)','Risco Brasil (CDS)','Ke = 20,4% = WACC','Kd pós-IR (10,23%)','WACC DCF (17%)'],
+      datasets:[{data:[15.0,3.955,1.45,20.405,10.23,17.0],backgroundColor:[G0,G2,G4,AU,TEAL,G3],borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.raw.toFixed(3)+'%'}}},
+      scales:{x:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'}},y:{ticks:{font:{family:'Montserrat',size:10},color:'#30302a'}}}}});
+
+  // ROIC vs WACC
+  new Chart(document.getElementById('cRoic'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'ROIC (%)',data:roic,borderColor:AU,backgroundColor:'transparent',tension:0.3,pointRadius:5,pointBackgroundColor:roic.map(v=>v>17?GRN:RED),spanGaps:true},
+      {label:'WACC (17%)',data:waccL,borderColor:G5,backgroundColor:'transparent',borderDash:[6,3],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#30302a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Sens WACC
+  const wL=['14%','15%','16%','17% ★','18%','19%','20%'];
+  const evW=[20185,17912,15972,17912,15972,14303,12859];
+  // use actual values from table (g=2.0%)
+  const evW2=[26087,22874,20185,17912,15972,14303,12859];
+  new Chart(document.getElementById('cSensW'),{type:'bar',
+    data:{labels:wL,datasets:[{data:evW2,backgroundColor:wL.map((_,i)=>i===3?AU:`rgba(200,160,0,${0.22+i*0.05})`),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw.toLocaleString('pt-BR')+' k'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>(v/1000).toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Sens Múltiplo
+  const mLb=['4×','5×','6× ★','7×','8×','9×','10×'];
+  const evM=[9975,10924,11872,12821,13769,14718,15667];
+  new Chart(document.getElementById('cSensM'),{type:'bar',
+    data:{labels:mLb,datasets:[{data:evM,backgroundColor:mLb.map((_,i)=>i===2?G2:`rgba(96,96,88,${0.3+i*0.08})`),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw.toLocaleString('pt-BR')+' k'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>(v/1000).toFixed(0)+'k'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Macro
+  new Chart(document.getElementById('cMacro'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'IPCA (%)',data:ipca,borderColor:AUBR,backgroundColor:'transparent',tension:0.4,pointRadius:4},
+      {label:'Selic Nominal (%)',data:selic,borderColor:G3,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[8,4]},
+      {label:'PIB Real (%)',data:pib,borderColor:TEAL,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[4,3]}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#30302a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(2)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+});
+</script>
+</body>
+</html>

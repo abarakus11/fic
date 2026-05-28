@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Creators — DCF Institucional 2025</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root {
+  --bg-global: #0a0a0a;
+  --header-bg: #0a0a0a;
+  --header-bg-2: #120808;
+  --red-deep: #7a0a0a;
+  --red-mid: #b81818;
+  --red: #e02020;
+  --red-light: #f05050;
+  --red-bright: #ff7070;
+  --red-pale: #ffe0e0;
+  --bg: #f0f0f0;
+  --card-bg: #ffffff;
+  --card-border: #e8d8d8;
+  --card-border-strong: #d0a8a8;
+  --text-dark: #0a0a0a;
+  --text-mid: #2a1010;
+  --text-muted: #806060;
+  --text-on-dark: #f8e8e8;
+  --text-on-dark-mid: #e09090;
+  --text-on-dark-muted: #805858;
+  --green: #228822;
+  --green-bright: #44bb44;
+  --amber: #cc7722;
+  --teal: #227788;
+  --gray: #606060;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: var(--bg); color: var(--text-dark); font-family: 'Montserrat', sans-serif; min-height: 100vh; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+header { background: linear-gradient(180deg, var(--header-bg) 0%, var(--header-bg-2) 100%); position: sticky; top: 0; z-index: 100; border-bottom: 3px solid var(--red); }
+.header-inner { padding: 0 56px; }
+.header-top { display: flex; align-items: center; justify-content: space-between; padding: 36px 0 40px; min-height: 134px; }
+.brand h1 { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.1; }
+.brand h1 .em { color: var(--red-light); font-weight: 600; font-size: 15px; letter-spacing: 0.14em; }
+.brand h1 .rev { color: var(--text-on-dark-muted); font-size: 13px; font-weight: 400; margin-left: 8px; }
+.brand p { font-size: 11px; color: var(--text-on-dark-muted); letter-spacing: 0.22em; text-transform: uppercase; margin-top: 8px; font-weight: 500; }
+.header-kpis { display: flex; gap: 44px; align-items: center; }
+.kpi-item .label { font-size: 10px; color: var(--text-on-dark-muted); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 6px; }
+.kpi-item .value { font-size: 22px; font-weight: 700; color: var(--red-light); line-height: 1; }
+.kpi-item .value.bright { color: var(--red-bright); }
+.kpi-item .value.pale { color: #ffd0d0; }
+.kpi-item .value.white { color: #fff; }
+.header-meta { display: flex; gap: 32px; padding: 14px 0 18px; border-top: 1px solid rgba(224,32,32,0.2); font-size: 12px; color: var(--text-on-dark-muted); font-weight: 500; flex-wrap: wrap; }
+.header-meta .meta-item .lbl { color: var(--text-on-dark-muted); }
+.header-meta .meta-item .val { color: var(--red-light); font-weight: 600; margin-left: 4px; }
+.nav-tabs { display: flex; overflow-x: auto; scrollbar-width: none; background: var(--text-dark); border-bottom: 1px solid var(--red-deep); position: sticky; top: 134px; z-index: 90; }
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tabs-inner { padding: 0 56px; display: flex; width: 100%; }
+.tab-btn { padding: 18px 24px 16px; background: none; border: none; border-bottom: 2px solid transparent; color: #808080; font-family: 'Montserrat', sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.tab-btn:hover { color: #cccccc; }
+.tab-btn.active { color: var(--red-light); border-bottom-color: var(--red); font-weight: 700; }
+.content { padding: 40px 56px 100px; }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.section-title { font-size: 18px; font-weight: 500; color: var(--text-mid); margin: 32px 0 20px; }
+.section-title.first { margin-top: 0; }
+.hero-banner { background: linear-gradient(135deg, var(--header-bg) 0%, #1a0404 50%, var(--red-deep) 100%); border-radius: 14px; padding: 28px 36px; margin-bottom: 28px; display: flex; align-items: center; gap: 28px; box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 40px rgba(224,32,32,0.08); position: relative; overflow: hidden; }
+.hero-banner::before { content: ''; position: absolute; top: -40%; right: -8%; width: 380px; height: 380px; background: radial-gradient(circle, rgba(224,32,32,0.1), transparent 70%); pointer-events: none; }
+.hero-icon { width: 58px; height: 58px; border-radius: 50%; background: rgba(224,32,32,0.12); border: 1px solid rgba(224,32,32,0.3); display: flex; align-items: center; justify-content: center; font-size: 28px; flex-shrink: 0; z-index: 1; position: relative; }
+.hero-content { display: flex; gap: 48px; align-items: center; flex: 1; position: relative; z-index: 1; flex-wrap: wrap; }
+.hero-item .hero-label { font-size: 10px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 600; margin-bottom: 8px; }
+.hero-item .hero-value { font-size: 30px; font-weight: 700; color: #fff; line-height: 1; }
+.hero-item .hero-value.red { color: var(--red-bright); }
+.hero-item .hero-value.green { color: #88ff88; }
+.hero-item .hero-note { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 6px; font-weight: 500; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; margin-bottom: 28px; }
+.metric-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 22px 24px; position: relative; transition: all 0.2s; }
+.metric-card:hover { border-color: var(--red); box-shadow: 0 4px 16px rgba(224,32,32,0.1); }
+.metric-card::before { content: ''; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; background: var(--red); border-radius: 2px; }
+.metric-card.green::before { background: var(--green); }
+.metric-card.amber::before { background: var(--amber); }
+.metric-card.teal::before { background: var(--teal); }
+.metric-card.gray::before { background: var(--gray); }
+.metric-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.13em; margin-bottom: 12px; font-weight: 600; }
+.metric-value { font-size: 28px; font-weight: 700; color: var(--red-mid); line-height: 1; }
+.metric-value.green { color: var(--green); }
+.metric-value.amber { color: var(--amber); }
+.metric-value.teal { color: var(--teal); }
+.metric-value.dark { color: var(--text-dark); }
+.metric-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; font-weight: 500; }
+.chart-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 26px; margin-bottom: 22px; }
+.chart-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
+.chart-title { font-weight: 700; font-size: 13px; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.08em; }
+.chart-subtitle { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+.chart-tag { font-size: 10px; padding: 4px 12px; border-radius: 20px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.chart-tag.red { background: rgba(224,32,32,0.1); color: var(--red-deep); border: 1px solid rgba(224,32,32,0.25); }
+.chart-tag.green { background: rgba(34,136,34,0.1); color: #115511; border: 1px solid rgba(34,136,34,0.25); }
+.chart-tag.amber { background: rgba(204,119,34,0.1); color: #664400; border: 1px solid rgba(204,119,34,0.25); }
+.chart-wrap { position: relative; height: 280px; }
+.chart-wrap.tall { height: 340px; }
+.table-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; margin-bottom: 22px; }
+.table-header { padding: 18px 26px; border-bottom: 1px solid var(--card-border); display: flex; align-items: center; justify-content: space-between; }
+.table-title { font-weight: 700; font-size: 13px; color: var(--text-dark); text-transform: uppercase; letter-spacing: 0.08em; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
+.tbl thead th { background: var(--header-bg); color: var(--red-light); padding: 12px 14px; text-align: right; font-size: 10.5px; font-weight: 600; letter-spacing: 0.05em; border: none; white-space: nowrap; }
+.tbl thead th:first-child { text-align: left; }
+.tbl tbody tr { border-bottom: 1px solid var(--card-border); transition: background 0.15s; }
+.tbl tbody tr:nth-child(even) { background: rgba(240,220,220,0.2); }
+.tbl tbody tr:hover { background: rgba(224,32,32,0.04); }
+.tbl tbody td { padding: 10px 14px; text-align: right; color: var(--text-dark); font-size: 12px; font-weight: 500; white-space: nowrap; }
+.tbl tbody td:first-child { text-align: left; }
+.tbl tbody tr.subtotal td { background: rgba(224,32,32,0.06); font-style: italic; color: var(--red-deep); }
+.tbl tbody tr.total td { background: rgba(224,32,32,0.1); font-weight: 700; color: var(--header-bg); border-top: 2px solid var(--red); }
+.neg { color: #c03030 !important; }
+.pos { color: var(--green) !important; }
+.muted-cell { color: var(--text-muted) !important; font-size: 11px !important; }
+.val-bridge { display: flex; align-items: stretch; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; overflow: hidden; margin-bottom: 24px; }
+.val-step { flex: 1; padding: 24px; border-right: 1px solid var(--card-border); position: relative; }
+.val-step:last-child { border-right: none; }
+.val-step::after { content: '→'; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); color: var(--red); font-size: 18px; z-index: 2; background: var(--card-bg); width: 18px; text-align: center; }
+.val-step:last-child::after { display: none; }
+.val-step .step-label { font-size: 10px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.13em; font-weight: 600; margin-bottom: 10px; }
+.val-step .step-value { font-weight: 700; font-size: 21px; color: var(--text-dark); }
+.val-step .step-value.red { color: var(--red-mid); }
+.val-step .step-value.green { color: var(--green); }
+.val-step .step-note { font-size: 11px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+.sensitivity-table { width: 100%; border-collapse: collapse; }
+.sensitivity-table th, .sensitivity-table td { padding: 9px 12px; text-align: center; border: 1px solid var(--card-border); font-size: 11px; font-weight: 500; }
+.sensitivity-table thead th { background: var(--header-bg); color: var(--red-light); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; border-color: var(--header-bg); }
+.sensitivity-table tbody th { background: rgba(224,32,32,0.07); color: var(--red-deep); font-size: 10px; text-align: left; padding-left: 14px; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.heat-h { background: rgba(34,136,34,0.15) !important; color: #115511 !important; font-weight: 600; }
+.heat-m { background: rgba(204,119,34,0.12) !important; color: #664400 !important; }
+.heat-l { background: rgba(192,48,48,0.1) !important; color: var(--red-mid) !important; }
+.heat-base { background: var(--red) !important; color: #fff !important; font-weight: 700; border: 1px solid var(--red-deep) !important; }
+.param-list { list-style: none; }
+.param-list li { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--card-border); font-size: 13px; }
+.param-list li:last-child { border-bottom: none; }
+.param-list .p-label { color: var(--text-mid); font-weight: 500; }
+.param-list .p-val { color: var(--red-deep); font-weight: 700; }
+.param-list .highlight { border-top: 2px solid var(--red); margin-top: 4px; padding-top: 14px; }
+.param-list .highlight .p-label { color: var(--red-deep); font-weight: 700; text-transform: uppercase; font-size: 12px; }
+.param-list .highlight .p-val { color: var(--red); font-size: 18px; }
+.scenario-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-bottom: 24px; }
+.scenario-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; }
+.scenario-card.base { border-color: var(--red); box-shadow: 0 4px 20px rgba(224,32,32,0.12); }
+.scenario-card.base .sc-header { color: var(--red-deep); }
+.scenario-card.cons .sc-header { color: var(--text-muted); }
+.scenario-card.opt .sc-header { color: var(--green); }
+.sc-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 16px; }
+.sc-item { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--card-border); font-size: 12.5px; }
+.sc-item:last-child { border-bottom: none; }
+.sc-label { color: var(--text-mid); }
+.sc-val { font-weight: 700; color: var(--text-dark); }
+.note-box { background: rgba(224,32,32,0.05); border: 1px solid var(--card-border-strong); border-left: 3px solid var(--red); border-radius: 8px; padding: 14px 18px; margin: 16px 0; font-size: 12px; color: var(--text-mid); line-height: 1.6; }
+.note-box strong { color: var(--red-deep); }
+.note-box.dark-note { background: #f5f5f5; border-left-color: var(--text-dark); }
+.note-box.dark-note strong { color: var(--text-dark); }
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 24px; }
+.swot-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 24px; }
+.swot-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 14px; }
+.swot-title.green { color: var(--green); }
+.swot-title.red { color: var(--red-mid); }
+.swot-title.amber { color: var(--amber); }
+.swot-title.dark { color: var(--text-dark); }
+.swot-item { font-size: 12.5px; color: var(--text-mid); padding: 7px 0; border-bottom: 1px dashed var(--card-border); line-height: 1.5; }
+.swot-item:last-child { border-bottom: none; }
+.thesis-card { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 12px; padding: 30px; margin-bottom: 22px; }
+.thesis-card h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red-deep); margin-bottom: 14px; }
+.thesis-card p { font-size: 13px; color: var(--text-mid); line-height: 1.75; }
+.dark-card { background: var(--header-bg); border: 1px solid var(--red-deep); border-radius: 12px; padding: 28px; margin-bottom: 22px; color: var(--text-on-dark); }
+.dark-card h3 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--red-light); margin-bottom: 14px; }
+.dark-card p { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.75; }
+.kpi-strip { display: grid; grid-template-columns: repeat(5,1fr); gap: 16px; margin-bottom: 24px; }
+.kpi-chip { background: var(--header-bg); border: 1px solid var(--red-deep); border-radius: 12px; padding: 20px; }
+.kpi-chip .kc-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-on-dark-muted); margin-bottom: 8px; font-weight: 600; }
+.kpi-chip .kc-val { font-size: 22px; font-weight: 700; color: var(--red-bright); margin-bottom: 4px; }
+.kpi-chip .kc-sub { font-size: 10.5px; color: var(--text-on-dark-muted); }
+.roadmap-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.roadmap-card { background: var(--header-bg); border: 1px solid var(--red-deep); border-radius: 12px; padding: 22px; border-top: 3px solid var(--red); }
+.roadmap-card .rm-fase { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--red-light); margin-bottom: 6px; }
+.roadmap-card .rm-periodo { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 14px; }
+.roadmap-card .rm-item { font-size: 12px; color: rgba(255,255,255,0.75); padding: 5px 0; border-bottom: 1px dashed rgba(224,32,32,0.2); line-height: 1.5; }
+.roadmap-card .rm-item:last-child { border-bottom: none; }
+.roadmap-card .rm-marco { margin-top: 12px; font-size: 11px; font-weight: 700; color: var(--red-bright); text-transform: uppercase; letter-spacing: 0.08em; }
+.footer-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 200; background: var(--header-bg); color: var(--text-on-dark-muted); font-size: 10.5px; font-weight: 500; letter-spacing: 0.07em; padding: 10px 56px; border-top: 1px solid var(--red-deep); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.footer-bar span.sep { color: var(--red-deep); }
+@media (max-width: 768px) {
+  .header-inner, .nav-tabs-inner { padding: 0 20px; }
+  .content { padding: 24px 20px 100px; }
+  .header-kpis { display: none; }
+  .grid-2, .grid-3, .grid-4, .scenario-grid, .swot-grid, .kpi-strip, .roadmap-grid { grid-template-columns: 1fr; }
+  .val-bridge { flex-direction: column; }
+  .val-step::after { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <h1>DEEP CREATORS <span class="em">· SOFTWARE HOUSE</span> <span class="rev">DCF 2025</span></h1>
+        <p>White Label SaaS · 5 Verticais · MRR Recorrente · Série Seed</p>
+      </div>
+      <div class="header-kpis">
+        <div class="kpi-item"><div class="label">Enterprise Value</div><div class="value">R$ 63,2 MM</div></div>
+        <div class="kpi-item"><div class="label">WACC Base</div><div class="value pale">13,51%</div></div>
+        <div class="kpi-item"><div class="label">TIR Estimada</div><div class="value bright">~187% a.a.</div></div>
+        <div class="kpi-item"><div class="label">ARR Ano 5</div><div class="value white">R$ 23,5 MM</div></div>
+      </div>
+    </div>
+    <div class="header-meta">
+      <div class="meta-item"><span class="lbl">Data Base</span><span class="val">01/01/2025</span></div>
+      <div class="meta-item"><span class="lbl">Segmento</span><span class="val">SaaS / Software House / White Label</span></div>
+      <div class="meta-item"><span class="lbl">Tributação</span><span class="val">Lucro Presumido</span></div>
+      <div class="meta-item"><span class="lbl">Moeda</span><span class="val">Real Constante (R$/IPCA)</span></div>
+      <div class="meta-item"><span class="lbl">Captação</span><span class="val">R$ 1,2 MM (Série Seed)</span></div>
+      <div class="meta-item"><span class="lbl">Breakeven</span><span class="val">Mês 9 (27 clientes)</span></div>
+    </div>
+  </div>
+</header>
+<nav class="nav-tabs">
+  <div class="nav-tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('valuation')">Valuation</button>
+    <button class="tab-btn" onclick="switchTab('receita')">Receita / MRR</button>
+    <button class="tab-btn" onclick="switchTab('ebitda')">EBITDA / DRE</button>
+    <button class="tab-btn" onclick="switchTab('fcl')">Fluxo de Caixa Livre</button>
+    <button class="tab-btn" onclick="switchTab('wacc')">WACC / Beta</button>
+    <button class="tab-btn" onclick="switchTab('sensibilidade')">Sensibilidade</button>
+    <button class="tab-btn" onclick="switchTab('premissas')">Premissas SaaS</button>
+    <button class="tab-btn" onclick="switchTab('tese')">Tese de Investimento</button>
+  </div>
+</nav>
+<div class="content">
+
+<!-- ===== VALUATION ===== -->
+<div id="tab-valuation" class="tab-panel active">
+  <div class="hero-banner">
+    <div class="hero-icon">⚡</div>
+    <div class="hero-content">
+      <div class="hero-item"><div class="hero-label">Enterprise Value (Gordon g=4%)</div><div class="hero-value">R$ 63,2 MM</div><div class="hero-note">NPV R$9,3MM + TV R$53,9MM</div></div>
+      <div class="hero-item"><div class="hero-label">EV (12,5× EBITDA Ano 5)</div><div class="hero-value red">R$ 106,3 MM</div><div class="hero-note">12,5× EBITDA R$14,6MM</div></div>
+      <div class="hero-item"><div class="hero-label">TIR Estimada</div><div class="hero-value green">~187% a.a.</div><div class="hero-note">Payback: 14 meses</div></div>
+      <div class="hero-item"><div class="hero-label">ARR 2029</div><div class="hero-value">R$ 23,5 MM</div><div class="hero-note">360 clientes · MRR R$1,96MM</div></div>
+    </div>
+  </div>
+
+  <div class="val-bridge">
+    <div class="val-step"><div class="step-label">Captação Seed</div><div class="step-value green">R$ 1,2 MM</div><div class="step-note">Investimento inicial 2025</div></div>
+    <div class="val-step"><div class="step-label">NPV Fluxos (Y1–Y5)</div><div class="step-value red">R$ 9,3 MM</div><div class="step-note">FCL descontado @ WACC 13,51%</div></div>
+    <div class="val-step"><div class="step-label">Terminal Value (g=4%)</div><div class="step-value red">R$ 53,9 MM</div><div class="step-note">Gordon Growth · 85% do EV</div></div>
+    <div class="val-step"><div class="step-label">Enterprise Value</div><div class="step-value" style="color:var(--red-mid)">R$ 63,2 MM</div><div class="step-note">Método perpetuidade</div></div>
+    <div class="val-step"><div class="step-label">Equity Value</div><div class="step-value green">R$ 63,2 MM</div><div class="step-note">Sem dívida líquida deduzida</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Composição Enterprise Value</div><div class="chart-subtitle">NPV Fluxos vs Terminal Value (Gordon g=4%)</div></div><span class="chart-tag red">Donut</span></div>
+      <div class="chart-wrap"><canvas id="chartEvComp"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">FCL Descontado por Ano</div><div class="chart-subtitle">2025–2029 | WACC 13,51%</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap"><canvas id="chartFclDesc"></canvas></div>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="metric-card"><div class="metric-label">EV — Perpetuidade (g=4%)</div><div class="metric-value">R$ 63,2 MM</div><div class="metric-sub">WACC 13,51%</div></div>
+    <div class="metric-card green"><div class="metric-label">EV — 12,5× EBITDA Ano 5</div><div class="metric-value green">R$ 106,3 MM</div><div class="metric-sub">EBITDA 2029: R$ 14,6 MM</div></div>
+    <div class="metric-card amber"><div class="metric-label">TIR Estimada</div><div class="metric-value amber">~187% a.a.</div><div class="metric-sub">Payback: 14 meses</div></div>
+    <div class="metric-card teal"><div class="metric-label">ROIC Médio (5 anos)</div><div class="metric-value teal">298%</div><div class="metric-sub">Spread ROIC−WACC: +285pp</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">DCF — Perpetuidade Gordon Growth (g=4%)</span></div>
+      <table class="tbl"><tbody>
+        <tr><td>VPL — Fluxos de Caixa (Y1–Y5)</td><td class="pos">R$ 9.289.441</td></tr>
+        <tr><td>Terminal Value (Gordon g=4%)</td><td>R$ 101.518.171 (TV bruto)</td></tr>
+        <tr><td>VPL — Valor Terminal</td><td class="pos">R$ 53.873.249</td></tr>
+        <tr class="total"><td>Enterprise Value</td><td>R$ 63.162.689</td></tr>
+        <tr><td>(−) Dívida Líquida</td><td class="muted-cell">R$ 0 (caixa &gt; dívida)</td></tr>
+        <tr class="total"><td>Equity Value</td><td class="pos">R$ 63.162.689</td></tr>
+        <tr><td>WACC</td><td class="muted-cell">13,51%</td></tr>
+        <tr><td>Taxa de Crescimento Terminal (g)</td><td class="muted-cell">4,00%</td></tr>
+        <tr><td>TV como % do EV</td><td class="muted-cell">85,3%</td></tr>
+      </tbody></table>
+    </div>
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">DCF — Múltiplo 12,5× EV/EBITDA</span></div>
+      <table class="tbl"><tbody>
+        <tr><td>VPL — Fluxos de Caixa (Y1–Y5)</td><td class="pos">R$ 9.289.441</td></tr>
+        <tr><td>Terminal Value (12,5× EBITDA Ano 5)</td><td>R$ 182.827.800 (TV bruto)</td></tr>
+        <tr><td>VPL — Valor Terminal</td><td class="pos">R$ 97.022.311</td></tr>
+        <tr class="total"><td>Enterprise Value</td><td>R$ 106.311.752</td></tr>
+        <tr><td>(−) Dívida Líquida</td><td class="muted-cell">R$ 0</td></tr>
+        <tr class="total"><td>Equity Value</td><td class="pos">R$ 106.311.752</td></tr>
+        <tr><td>WACC</td><td class="muted-cell">13,51%</td></tr>
+        <tr><td>Múltiplo EV/EBITDA</td><td class="muted-cell">12,5×</td></tr>
+        <tr><td>EBITDA Ano 5 (base TV)</td><td class="muted-cell">R$ 14.626.224</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div class="note-box"><strong>Retorno sobre R$ 1,2 MM captados:</strong> EV de R$ 63,2 MM (perpetuidade) representa múltiplo de <strong>52×</strong> sobre investimento inicial. No cenário 12,5× EBITDA: <strong>88×</strong>. Cenário conservador: R$ 8 MM (6×). Cenário otimista: R$ 95 MM (79×). Target de exit via M&A ou Série A: R$ 50–80 MM em 2027–2029.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== RECEITA / MRR ===== -->
+<div id="tab-receita" class="tab-panel">
+  <p class="section-title first">Schedule de Receita — MRR, ARR e Mix (2025–2029)</p>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Receita Bruta Total por Ano</div><div class="chart-subtitle">CAGR 92%: R$2,0MM → R$26,8MM</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap"><canvas id="chartRecAnual"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Evolução MRR & Clientes Ativos</div><div class="chart-subtitle">36 → 360 clientes | MRR R$144k → R$1,96MM</div></div><span class="chart-tag amber">Dupla Escala</span></div>
+      <div class="chart-wrap"><canvas id="chartMrrClientes"></canvas></div>
+    </div>
+  </div>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Mix Receita por Tipo</div><div class="chart-subtitle">Licenças Recorrentes (ARR) ganham dominância: 83% → 90%</div></div><span class="chart-tag red">Stacked Bar</span></div>
+    <div class="chart-wrap"><canvas id="chartRecMix"></canvas></div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">Receita por Linha — 2025 a 2029 (R$)</span></div>
+    <div style="overflow-x:auto;"><table class="tbl">
+      <thead><tr><th>Linha de Receita</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>CAGR</th></tr></thead>
+      <tbody>
+        <tr><td>Licenças Recorrentes (ARR)</td><td>1.632.000</td><td>3.778.000</td><td>7.811.500</td><td>14.662.500</td><td>24.192.000</td><td class="pos">96,2%</td></tr>
+        <tr><td>  ↳ Plano Starter</td><td>408.000</td><td>907.000</td><td>1.874.000</td><td>3.519.000</td><td>5.806.000</td><td>—</td></tr>
+        <tr><td>  ↳ Plano Growth</td><td>816.000</td><td>1.890.000</td><td>3.906.000</td><td>7.331.000</td><td>12.096.000</td><td>—</td></tr>
+        <tr><td>  ↳ Plano Scale</td><td>326.000</td><td>756.000</td><td>1.564.000</td><td>2.933.000</td><td>4.838.000</td><td>—</td></tr>
+        <tr><td>  ↳ Plano Enterprise</td><td>82.000</td><td>225.000</td><td>467.500</td><td>879.500</td><td>1.452.000</td><td>—</td></tr>
+        <tr><td>Taxa de Setup (não recorrente)</td><td>216.000</td><td>378.000</td><td>571.500</td><td>742.500</td><td>972.000</td><td class="pos">45,6%</td></tr>
+        <tr><td>Customizações e Integrações</td><td>120.000</td><td>280.000</td><td>580.000</td><td>960.000</td><td>1.620.000</td><td class="pos">91,7%</td></tr>
+        <tr class="total"><td>Receita Bruta Total</td><td>1.968.000</td><td>4.436.000</td><td>8.963.000</td><td>16.365.000</td><td>26.784.000</td><td class="pos">92,1%</td></tr>
+        <tr class="subtotal"><td>% Receita Recorrente (ARR)</td><td>82,9%</td><td>85,2%</td><td>87,2%</td><td>89,6%</td><td>90,3%</td><td>—</td></tr>
+        <tr class="subtotal"><td>Crescimento YoY</td><td>—</td><td class="pos">+125,4%</td><td class="pos">+102,1%</td><td class="pos">+82,6%</td><td class="pos">+63,7%</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="note-box dark-note"><strong>NRR (Net Revenue Retention):</strong> 108% (2025) → 115% (2029) — cada coorte de clientes gera mais receita no período seguinte via upsell de 8% a.a. + redução de churn (8% → 1,8% a.m.). LTV/CAC evolui de 7,6× para 15,1×, indicando eficiência comercial crescente e modelo econômico saudável.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== EBITDA / DRE ===== -->
+<div id="tab-ebitda" class="tab-panel">
+  <p class="section-title first">DRE Consolidado — 2025 a 2029</p>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">EBITDA por Ano</div><div class="chart-subtitle">R$ MM | Margem 15% → 55% — alavancagem SaaS</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap tall"><canvas id="chartEbitdaAnual"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Margens — Bruta, EBITDA & Líquida</div><div class="chart-subtitle">% Receita Bruta | 2025–2029</div></div><span class="chart-tag amber">Tripla Linha</span></div>
+      <div class="chart-wrap tall"><canvas id="chartMargens"></canvas></div>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">DRE Consolidado — 2025 a 2029 (R$)</span></div>
+    <div style="overflow-x:auto;"><table class="tbl">
+      <thead><tr><th>Linha P&L</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr></thead>
+      <tbody>
+        <tr><td>(=) Receita Bruta</td><td>1.968.000</td><td>4.436.000</td><td>8.963.000</td><td>16.365.000</td><td>26.784.000</td></tr>
+        <tr><td>(−) Deduções (ISS/PIS/COFINS)</td><td class="neg">−170.412</td><td class="neg">−383.914</td><td class="neg">−775.624</td><td class="neg">−1.415.572</td><td class="neg">−2.317.776</td></tr>
+        <tr class="subtotal"><td>(=) Receita Líquida</td><td>1.797.588</td><td>4.052.086</td><td>8.187.376</td><td>14.949.428</td><td>24.466.224</td></tr>
+        <tr><td>(−) COGS (Cloud + Suporte + APIs)</td><td class="neg">−254.400</td><td class="neg">−552.000</td><td class="neg">−1.024.000</td><td class="neg">−1.656.000</td><td class="neg">−2.544.000</td></tr>
+        <tr class="subtotal"><td>(=) Resultado Bruto</td><td class="pos">1.543.188</td><td class="pos">3.500.086</td><td class="pos">7.163.376</td><td class="pos">13.293.428</td><td class="pos">21.922.224</td></tr>
+        <tr class="subtotal"><td>Margem Bruta</td><td class="pos">85,8%</td><td class="pos">86,4%</td><td class="pos">87,5%</td><td class="pos">88,9%</td><td class="pos">89,6%</td></tr>
+        <tr><td>(−) SG&A Total</td><td class="neg">−1.242.000</td><td class="neg">−2.064.000</td><td class="neg">−3.372.000</td><td class="neg">−5.076.000</td><td class="neg">−7.296.000</td></tr>
+        <tr class="total"><td>(=) EBITDA</td><td class="pos">301.188</td><td class="pos">1.436.086</td><td class="pos">3.791.376</td><td class="pos">8.217.428</td><td class="pos">14.626.224</td></tr>
+        <tr class="subtotal"><td>Margem EBITDA</td><td class="pos">15,3%</td><td class="pos">32,4%</td><td class="pos">42,3%</td><td class="pos">50,2%</td><td class="pos">54,6%</td></tr>
+        <tr><td>(−) D&A</td><td class="neg">−60.000</td><td class="neg">−120.000</td><td class="neg">−240.000</td><td class="neg">−360.000</td><td class="neg">−480.000</td></tr>
+        <tr class="subtotal"><td>(=) EBIT</td><td>241.188</td><td>1.316.086</td><td>3.551.376</td><td>7.857.428</td><td>14.146.224</td></tr>
+        <tr><td>(+/−) Resultado Financeiro</td><td class="neg">−18.700</td><td class="neg">−18.700</td><td class="neg">−21.000</td><td class="neg">−18.000</td><td class="neg">−16.000</td></tr>
+        <tr><td>(=) EBT</td><td>222.488</td><td>1.297.386</td><td>3.530.376</td><td>7.839.428</td><td>14.130.224</td></tr>
+        <tr><td>(−) IRPJ/CSLL</td><td class="neg">−53.397</td><td class="neg">−311.373</td><td class="neg">−847.290</td><td class="neg">−1.881.463</td><td class="neg">−3.391.254</td></tr>
+        <tr class="total"><td>(=) Resultado Líquido</td><td class="pos">169.091</td><td class="pos">986.013</td><td class="pos">2.683.086</td><td class="pos">5.957.965</td><td class="pos">10.738.970</td></tr>
+        <tr class="subtotal"><td>Margem Líquida</td><td class="pos">8,6%</td><td class="pos">22,2%</td><td class="pos">29,9%</td><td class="pos">36,4%</td><td class="pos">40,1%</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <div class="note-box"><strong>Alavancagem Operacional SaaS:</strong> A margem EBITDA evolui de 15,3% (2025) para 54,6% (2029) — comprovando a tese central do modelo white label escalável. A margem bruta superior a 85% e custo marginal de ~R$800/mês por cliente tornam o modelo altamente eficiente em escala.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== FCL ===== -->
+<div id="tab-fcl" class="tab-panel">
+  <p class="section-title first">Free Cash Flow to Firm (FCFF) — 2025 a 2029</p>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">FCFF por Ano</div><div class="chart-subtitle">Negativo em 2025 (CAPEX R$750k) | Positivo a partir de 2026</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap tall"><canvas id="chartFcffBar"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">FCFF Acumulado</div><div class="chart-subtitle">Breakeven ~14 meses | Saldo final 2029: R$9,3MM</div></div><span class="chart-tag green">Line</span></div>
+      <div class="chart-wrap tall"><canvas id="chartFcffAcum"></canvas></div>
+    </div>
+  </div>
+  <div class="table-card">
+    <div class="table-header"><span class="table-title">FCFF — Método NOPAT (R$)</span></div>
+    <div style="overflow-x:auto;"><table class="tbl">
+      <thead><tr><th>Linha</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr></thead>
+      <tbody>
+        <tr><td>(=) EBIT</td><td>241.188</td><td>1.316.086</td><td>3.551.376</td><td>7.857.428</td><td>14.146.224</td></tr>
+        <tr><td>(−) Impostos s/ EBIT (34%)</td><td class="neg">−82.004</td><td class="neg">−447.469</td><td class="neg">−1.207.468</td><td class="neg">−2.671.526</td><td class="neg">−4.809.716</td></tr>
+        <tr class="subtotal"><td>(=) NOPAT</td><td>159.184</td><td>868.617</td><td>2.343.908</td><td>5.185.902</td><td>9.336.508</td></tr>
+        <tr><td>(+) Depreciação</td><td>60.000</td><td>120.000</td><td>240.000</td><td>360.000</td><td>480.000</td></tr>
+        <tr><td>(+/−) Variação Capital de Giro</td><td class="neg">−122.992</td><td class="neg">−92.022</td><td class="neg">−146.301</td><td class="neg">−192.000</td><td class="neg">−255.452</td></tr>
+        <tr><td>(−) CAPEX</td><td class="neg">−750.000</td><td class="neg">−362.000</td><td class="neg">−297.000</td><td class="neg">−273.000</td><td class="neg">−278.000</td></tr>
+        <tr class="total"><td>(=) FCFF</td><td class="neg">−653.808</td><td class="pos">534.595</td><td class="pos">2.140.607</td><td class="pos">5.080.902</td><td class="pos">9.283.056</td></tr>
+        <tr class="subtotal"><td>Fator de Desconto (WACC 13,51%)</td><td>0,881</td><td>0,776</td><td>0,684</td><td>0,602</td><td>0,531</td></tr>
+        <tr class="subtotal"><td>FCL Descontado</td><td class="neg">−575.991</td><td class="pos">414.912</td><td class="pos">1.463.641</td><td class="pos">3.060.584</td><td class="pos">4.926.294</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <p class="section-title">CAPEX — Cronograma por Categoria (R$)</p>
+  <div class="grid-2">
+    <div class="table-card">
+      <div style="overflow-x:auto;"><table class="tbl">
+        <thead><tr><th>Item CAPEX</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>Total</th></tr></thead>
+        <tbody>
+          <tr><td>Desenvolvimento de Produtos (Software)</td><td>420.000</td><td>180.000</td><td>120.000</td><td>80.000</td><td>60.000</td><td>860.000</td></tr>
+          <tr><td>Infraestrutura Cloud — Setup</td><td>180.000</td><td>60.000</td><td>30.000</td><td>20.000</td><td>20.000</td><td>310.000</td></tr>
+          <tr><td>Equipamentos (HW e Workstations)</td><td>30.000</td><td>20.000</td><td>15.000</td><td>15.000</td><td>10.000</td><td>90.000</td></tr>
+          <tr><td>Licenças Perpétuas e Ferramentas</td><td>24.000</td><td>12.000</td><td>12.000</td><td>8.000</td><td>8.000</td><td>64.000</td></tr>
+          <tr><td>Mobiliário e Instalações</td><td>36.000</td><td>—</td><td>—</td><td>—</td><td>—</td><td>36.000</td></tr>
+          <tr><td>P&D Capitalizado</td><td>60.000</td><td>90.000</td><td>120.000</td><td>150.000</td><td>180.000</td><td>600.000</td></tr>
+          <tr class="total"><td>CAPEX Total</td><td>750.000</td><td>362.000</td><td>297.000</td><td>273.000</td><td>278.000</td><td>1.960.000</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">FCL por Cenário (R$ MM)</div><div class="chart-subtitle">Conservador vs Base vs Otimista — 2029</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap"><canvas id="chartFcffCenarios"></canvas></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== WACC / BETA ===== -->
+<div id="tab-wacc" class="tab-panel">
+  <p class="section-title first">WACC — Custo Médio Ponderado de Capital</p>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">Decomposição WACC — CAPM</div><div class="chart-subtitle">Ke = 14,9% | Kd = 7,92% | WACC = 13,51%</div></div><span class="chart-tag red">Bar Horizontal</span></div>
+      <div class="chart-wrap"><canvas id="chartWaccDecomp"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">ROIC vs WACC por Ano</div><div class="chart-subtitle">Spread crescente — value creation acceleration</div></div><span class="chart-tag amber">Dupla Linha</span></div>
+      <div class="chart-wrap"><canvas id="chartRoicWacc"></canvas></div>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div class="chart-card">
+      <ul class="param-list">
+        <li><span class="p-label">Taxa Livre de Risco (Selic Real)</span><span class="p-val">8,00%</span></li>
+        <li><span class="p-label">Prêmio pelo Risco de Mercado (ERP Brasil)</span><span class="p-val">5,50%</span></li>
+        <li><span class="p-label">Beta Reavalancado (SaaS BR)</span><span class="p-val">0,80</span></li>
+        <li><span class="p-label">Risco Brasil (EMBI+)</span><span class="p-val">2,00%</span></li>
+        <li><span class="p-label">Risco Específico (Early-Stage)</span><span class="p-val">3,00%</span></li>
+        <li class="highlight"><span class="p-label">Ke — Custo Capital Próprio</span><span class="p-val">14,90%</span></li>
+        <li><span class="p-label">Custo Médio da Dívida (Kd bruto)</span><span class="p-val">12,00%</span></li>
+        <li><span class="p-label">Benefício Fiscal IRPJ/CSLL (34%)</span><span class="p-val">34%</span></li>
+        <li><span class="p-label">Kd líquido [Kd × (1−IR)]</span><span class="p-val">7,92%</span></li>
+        <li><span class="p-label">Equity / Capital Total (E/V)</span><span class="p-val">80%</span></li>
+        <li><span class="p-label">Dívida / Capital Total (D/V)</span><span class="p-val">20%</span></li>
+        <li class="highlight"><span class="p-label">WACC = 80% × 14,9% + 20% × 7,92%</span><span class="p-val">13,51%</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="table-card">
+        <div class="table-header"><span class="table-title">Empresas Comparáveis — Beta SaaS</span></div>
+        <table class="tbl">
+          <thead><tr><th>Empresa</th><th>Região</th><th>D/E</th><th>β Alav.</th><th>β Desalav.</th></tr></thead>
+          <tbody>
+            <tr><td>TOTVS SA</td><td>Brasil</td><td>0,15</td><td>1,05</td><td>0,96</td></tr>
+            <tr><td>Locaweb</td><td>Brasil</td><td>0,22</td><td>1,35</td><td>1,15</td></tr>
+            <tr><td>Sankhya (Priv.)</td><td>Brasil</td><td>0,10</td><td>0,90</td><td>0,84</td></tr>
+            <tr><td>HubSpot Inc.</td><td>USA</td><td>0,05</td><td>1,65</td><td>1,60</td></tr>
+            <tr><td>Salesforce Inc.</td><td>USA</td><td>0,12</td><td>1,30</td><td>1,20</td></tr>
+            <tr><td>Freshworks</td><td>USA/India</td><td>0,08</td><td>1,45</td><td>1,37</td></tr>
+            <tr><td>LINX (B3)</td><td>Brasil</td><td>0,18</td><td>0,98</td><td>0,88</td></tr>
+            <tr class="subtotal"><td>Mediana</td><td>—</td><td>0,12</td><td>1,30</td><td>1,20</td></tr>
+            <tr class="total"><td>Beta adotado (WACC)</td><td colspan="4">0,80 — média desalavancada BR, reavalancada com D/E Deep Creators</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box"><strong>Beta = 0,80 — Justificativa:</strong> Média desalavancada dos peers SaaS Brasil (TOTVS, Locaweb, Sankhya, LINX) e internacionais, reavalancada com a estrutura de capital D/V=20% da Deep Creators. O prêmio de risco específico de 3% captura o early-stage e a ausência de track-record auditado.</div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== SENSIBILIDADE ===== -->
+<div id="tab-sensibilidade" class="tab-panel">
+  <p class="section-title first">Análise de Sensibilidade — 3 Matrizes</p>
+  <div class="grid-2">
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">EV por WACC (g fixo 4%)</div><div class="chart-subtitle">Enterprise Value (R$ MM)</div></div><span class="chart-tag red">Bar</span></div>
+      <div class="chart-wrap"><canvas id="chartSensWacc"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header"><div><div class="chart-title">EV por Margem EBITDA (Rec. R$27MM)</div><div class="chart-subtitle">Enterprise Value (R$ MM)</div></div><span class="chart-tag amber">Bar</span></div>
+      <div class="chart-wrap"><canvas id="chartSensEbitda"></canvas></div>
+    </div>
+  </div>
+
+  <p class="section-title">Matriz 1 — Enterprise Value (R$ MM): WACC × Taxa de Crescimento Terminal (g)</p>
+  <div class="table-card"><div style="overflow-x:auto;"><table class="sensitivity-table">
+    <thead><tr><th>WACC \ g →</th><th>2%</th><th>3%</th><th>4% ★</th><th>5%</th><th>6%</th></tr></thead>
+    <tbody>
+      <tr><th>10,00%</th><td class="heat-h">84,2</td><td class="heat-h">95,5</td><td class="heat-h">110,6</td><td class="heat-h">131,7</td><td class="heat-h">163,4</td></tr>
+      <tr><th>12,00%</th><td class="heat-h">63,6</td><td class="heat-h">70,1</td><td class="heat-h">78,3</td><td class="heat-h">88,9</td><td class="heat-h">102,9</td></tr>
+      <tr><th>13,51% ★</th><td class="heat-m">53,0</td><td class="heat-m">57,6</td><td class="heat-base">★ 63,2</td><td class="heat-m">70,2</td><td class="heat-m">78,9</td></tr>
+      <tr><th>15,00%</th><td class="heat-m">45,0</td><td class="heat-m">48,4</td><td class="heat-m">52,4</td><td class="heat-m">57,2</td><td class="heat-m">63,1</td></tr>
+      <tr><th>16,00%</th><td class="heat-l">40,6</td><td class="heat-l">43,4</td><td class="heat-l">46,7</td><td class="heat-l">50,6</td><td class="heat-l">55,3</td></tr>
+      <tr><th>18,00%</th><td class="heat-l">33,7</td><td class="heat-l">35,7</td><td class="heat-l">38,0</td><td class="heat-l">40,6</td><td class="heat-l">43,7</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note-box" style="margin:12px 16px 16px;">★ Célula base: WACC 13,51% · g 4,0% · EV R$ 63,2 MM</div></div>
+
+  <p class="section-title">Matriz 2 — Enterprise Value (R$ MM): Margem EBITDA × Receita 2029</p>
+  <div class="table-card"><div style="overflow-x:auto;"><table class="sensitivity-table">
+    <thead><tr><th>Margem \ Receita →</th><th>R$15MM</th><th>R$20MM</th><th>R$27MM ★</th><th>R$35MM</th><th>R$45MM</th></tr></thead>
+    <tbody>
+      <tr><th>35%</th><td class="heat-l">44,1</td><td class="heat-l">55,7</td><td class="heat-m">71,5</td><td class="heat-m">90,5</td><td class="heat-h">113,8</td></tr>
+      <tr><th>45%</th><td class="heat-m">54,1</td><td class="heat-m">69,0</td><td class="heat-m">89,2</td><td class="heat-h">113,8</td><td class="heat-h">143,6</td></tr>
+      <tr><th>55%</th><td class="heat-m">64,0</td><td class="heat-m">82,3</td><td class="heat-h">107,0</td><td class="heat-h">137,0</td><td class="heat-h">173,5</td></tr>
+      <tr><th>62% ★</th><td class="heat-m">71,0</td><td class="heat-h">91,5</td><td class="heat-base">★ 119,4</td><td class="heat-h">153,2</td><td class="heat-h">194,4</td></tr>
+      <tr><th>70%</th><td class="heat-h">78,9</td><td class="heat-h">102,2</td><td class="heat-h">133,7</td><td class="heat-h">171,8</td><td class="heat-h">218,2</td></tr>
+      <tr><th>75%</th><td class="heat-h">83,9</td><td class="heat-h">108,8</td><td class="heat-h">142,5</td><td class="heat-h">183,4</td><td class="heat-h">233,2</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note-box" style="margin:12px 16px 16px;">★ Célula base: Margem EBITDA 62% · Receita R$ 27 MM · EV R$ 119,4 MM (EV/EBITDA 7,2×)</div></div>
+
+  <p class="section-title">Matriz 3 — Equity Value (R$ MM): Múltiplo EBITDA Exit × WACC</p>
+  <div class="table-card"><div style="overflow-x:auto;"><table class="sensitivity-table">
+    <thead><tr><th>Múltiplo \ WACC →</th><th>10%</th><th>12%</th><th>14%</th><th>15%</th><th>18%</th></tr></thead>
+    <tbody>
+      <tr><th>8,0×</th><td class="heat-m">83,3</td><td class="heat-m">76,3</td><td class="heat-l">71,4</td><td class="heat-l">66,9</td><td class="heat-l">59,0</td></tr>
+      <tr><th>10,0×</th><td class="heat-h">101,5</td><td class="heat-m">92,9</td><td class="heat-m">86,9</td><td class="heat-m">81,5</td><td class="heat-l">71,7</td></tr>
+      <tr><th>12,5× ★</th><td class="heat-h">124,2</td><td class="heat-h">113,6</td><td class="heat-h">106,4</td><td class="heat-base">★ 99,7</td><td class="heat-m">87,7</td></tr>
+      <tr><th>15,0×</th><td class="heat-h">146,9</td><td class="heat-h">134,4</td><td class="heat-h">125,8</td><td class="heat-h">117,8</td><td class="heat-h">103,7</td></tr>
+      <tr><th>18,0×</th><td class="heat-h">174,2</td><td class="heat-h">159,3</td><td class="heat-h">149,1</td><td class="heat-h">139,7</td><td class="heat-h">122,9</td></tr>
+      <tr><th>20,0×</th><td class="heat-h">192,3</td><td class="heat-h">175,8</td><td class="heat-h">164,6</td><td class="heat-h">154,2</td><td class="heat-h">135,7</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note-box" style="margin:12px 16px 16px;">★ Célula base: Múltiplo 12,5× · WACC 15% · Equity Value R$ 99,7 MM</div></div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== PREMISSAS ===== -->
+<div id="tab-premissas" class="tab-panel">
+  <p class="section-title first">Premissas SaaS & Macroeconômicas</p>
+  <div class="chart-card">
+    <div class="chart-header"><div><div class="chart-title">Macro — IPCA, Selic & PIB Real</div><div class="chart-subtitle">% | 2025–2029</div></div><span class="chart-tag red">Tripla Linha</span></div>
+    <div class="chart-wrap"><canvas id="chartMacro"></canvas></div>
+  </div>
+  <div class="grid-2">
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">Premissas Macroeconômicas</span></div>
+      <div style="overflow-x:auto;"><table class="tbl">
+        <thead><tr><th>Variável</th><th>2025</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th></tr></thead>
+        <tbody>
+          <tr><td>IPCA</td><td>4,50%</td><td>4,17%</td><td>3,80%</td><td>3,52%</td><td>3,52%</td></tr>
+          <tr><td>Selic Nominal</td><td>13,50%</td><td>12,50%</td><td>10,50%</td><td>10,00%</td><td>10,00%</td></tr>
+          <tr><td>PIB Real</td><td>3,40%</td><td>1,84%</td><td>1,80%</td><td>2,00%</td><td>2,00%</td></tr>
+          <tr class="total"><td>Câmbio R$/USD</td><td>4,97</td><td>5,40</td><td>5,45</td><td>5,50</td><td>5,50</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <div class="table-card">
+      <div class="table-header"><span class="table-title">Métricas SaaS — Unidade Econômica</span></div>
+      <table class="tbl"><tbody>
+        <tr><td>Clientes Novos/Mês (2025→2029)</td><td style="text-align:right;font-weight:700;">3 → 9</td></tr>
+        <tr><td>Churn Mensal (2025→2029)</td><td style="text-align:right;font-weight:700;" class="pos">8% → 1,8%</td></tr>
+        <tr><td>Clientes Ativos (2025→2029)</td><td style="text-align:right;font-weight:700;">36 → 360</td></tr>
+        <tr><td>MRR Ticket Médio (2025→2029)</td><td style="text-align:right;font-weight:700;">R$ 4.000 → R$ 5.441</td></tr>
+        <tr><td>CAC Médio Ponderado</td><td style="text-align:right;font-weight:700;">R$ 7.200</td></tr>
+        <tr><td>Payback CAC (meses)</td><td style="text-align:right;font-weight:700;" class="pos">2,0 → 1,6</td></tr>
+        <tr><td>LTV — 24 meses (2025→2029)</td><td style="text-align:right;font-weight:700;">R$55k → R$109k</td></tr>
+        <tr class="subtotal"><td>LTV / CAC</td><td style="text-align:right;font-weight:700;" class="pos">7,6× → 15,1×</td></tr>
+        <tr><td>NRR (Net Revenue Retention)</td><td style="text-align:right;font-weight:700;" class="pos">108% → 115%</td></tr>
+        <tr><td>Custo Infra por Cliente/mês</td><td style="text-align:right;font-weight:700;">R$ 800 (fixo)</td></tr>
+        <tr class="total"><td>Margem Bruta por Contrato</td><td style="text-align:right;font-weight:700;" class="pos">72% → 78%</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+  <p class="section-title">Análise de Cenários — KPIs 2029</p>
+  <div class="scenario-grid">
+    <div class="scenario-card cons"><div class="sc-header">⚠ Conservador</div>
+      <div class="sc-item"><span class="sc-label">Clientes Ativos 2029</span><span class="sc-val">180</span></div>
+      <div class="sc-item"><span class="sc-label">MRR Final 2029</span><span class="sc-val">R$ 800k</span></div>
+      <div class="sc-item"><span class="sc-label">Receita Total 2029</span><span class="sc-val neg">R$ 12,0 MM</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA 2029</span><span class="sc-val">R$ 4,8 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val">40%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val neg">R$ 8 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Equity Value</span><span class="sc-val neg">R$ 6 MM</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">16%</span></div>
+    </div>
+    <div class="scenario-card base"><div class="sc-header">★ Base</div>
+      <div class="sc-item"><span class="sc-label">Clientes Ativos 2029</span><span class="sc-val pos">360</span></div>
+      <div class="sc-item"><span class="sc-label">MRR Final 2029</span><span class="sc-val pos">R$ 1,96 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Receita Total 2029</span><span class="sc-val pos">R$ 26,8 MM</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA 2029</span><span class="sc-val pos">R$ 16,6 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val pos">62,1%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val pos">R$ 50 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Equity Value</span><span class="sc-val pos">R$ 47 MM</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">13,51%</span></div>
+    </div>
+    <div class="scenario-card opt"><div class="sc-header">▲ Otimista</div>
+      <div class="sc-item"><span class="sc-label">Clientes Ativos 2029</span><span class="sc-val pos">540</span></div>
+      <div class="sc-item"><span class="sc-label">MRR Final 2029</span><span class="sc-val pos">R$ 4,0 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Receita Total 2029</span><span class="sc-val pos">R$ 48,0 MM</span></div>
+      <div class="sc-item"><span class="sc-label">EBITDA 2029</span><span class="sc-val pos">R$ 34,6 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Margem EBITDA</span><span class="sc-val pos">72%</span></div>
+      <div class="sc-item"><span class="sc-label">Enterprise Value</span><span class="sc-val pos">R$ 95 MM</span></div>
+      <div class="sc-item"><span class="sc-label">Equity Value</span><span class="sc-val pos">R$ 92 MM</span></div>
+      <div class="sc-item"><span class="sc-label">WACC</span><span class="sc-val">11%</span></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+<!-- ===== TESE ===== -->
+<div id="tab-tese" class="tab-panel">
+  <p class="section-title first">Tese de Investimento — Deep Creators</p>
+  <div class="dark-card">
+    <h3>⚡ Company Overview</h3>
+    <p>A Deep Creators é uma software house brasileira especializada em desenvolvimento e comercialização de produtos digitais sob modelo white label. Clientes (PMEs, startups, scale-ups) licenciam soluções prontas e as reposicionam sob sua própria marca — indo ao mercado em 2 a 6 semanas contra 6 a 18 meses de desenvolvimento próprio. A empresa opera em 5 verticais: Saúde, Educação, Fintech, E-commerce e Gestão Operacional. Mercado endereçável: R$ 3,2 bilhões em 2025 com CAGR de 22% até 2029. Modelo de receita estruturado em MRR (licenças), Setup Fee e Customizações.</p>
+  </div>
+  <div class="kpi-strip">
+    <div class="kpi-chip"><div class="kc-label">Enterprise Value</div><div class="kc-val">R$ 63,2 MM</div><div class="kc-sub">Gordon Growth, WACC 13,51%</div></div>
+    <div class="kpi-chip"><div class="kc-label">TIR Estimada</div><div class="kc-val">~187% a.a.</div><div class="kc-sub">Payback 14 meses</div></div>
+    <div class="kpi-chip"><div class="kc-label">ARR 2029</div><div class="kc-val">R$ 23,5 MM</div><div class="kc-sub">360 clientes</div></div>
+    <div class="kpi-chip"><div class="kc-label">Margem EBITDA 2029</div><div class="kc-val">54,6%</div><div class="kc-sub">vs 15,3% em 2025</div></div>
+    <div class="kpi-chip"><div class="kc-label">LTV/CAC (2029)</div><div class="kc-val">15,1×</div><div class="kc-sub">NRR 115%</div></div>
+  </div>
+  <p class="section-title">Análise SWOT Financeira</p>
+  <div class="swot-grid">
+    <div class="swot-card">
+      <div class="swot-title green">▲ Forças</div>
+      <div class="swot-item">Modelo recorrente (MRR) — previsibilidade e valuation por múltiplo ARR</div>
+      <div class="swot-item">Alta margem bruta: 85,8% → 89,6% — melhor do que a maioria dos SaaS brasileiros</div>
+      <div class="swot-item">Baixo custo marginal: ~R$800/mês de infra por cliente adicional</div>
+      <div class="swot-item">Switching cost técnico relevante: migração estimada em R$50k–200k/cliente</div>
+      <div class="swot-item">LTV/CAC > 10× a partir de 2027 — modelo econômico classe global</div>
+      <div class="swot-item">5 verticais distintas — diversificação de risco setorial</div>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title red">▼ Fraquezas</div>
+      <div class="swot-item">Early-stage — ausência de histórico financeiro auditado</div>
+      <div class="swot-item">Concentração em poucas verticais no curto prazo (fase 1)</div>
+      <div class="swot-item">Dependência de equipe técnica reduzida (risco de saída de talentos)</div>
+      <div class="swot-item">Captação inicial de R$ 1,2MM com FCFF negativo em 2025</div>
+      <div class="swot-item">Precificação e posicionamento ainda em validação de mercado</div>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title amber">◆ Oportunidades</div>
+      <div class="swot-item">Mercado SaaS Brasil crescendo 28% a.a. — janela de expansão favorável</div>
+      <div class="swot-item">Digitalização acelerada de PMEs — demanda estrutural por white label</div>
+      <div class="swot-item">Escassez de players white label nacionais especializados</div>
+      <div class="swot-item">Expansão LATAM (México, Colômbia, Chile) — fase 3 do roadmap</div>
+      <div class="swot-item">Marketplace de integrações — receita adicional sem custo marginal</div>
+      <div class="swot-item">Exit estratégico: TOTVS, Movidesk, Salesforce BR</div>
+    </div>
+    <div class="swot-card">
+      <div class="swot-title dark">⚠ Ameaças</div>
+      <div class="swot-item">Concorrência de SaaS internacionais (Shopify, HubSpot, Salesforce)</div>
+      <div class="swot-item">Guerra por talentos tech — pressão de folha e turnover</div>
+      <div class="swot-item">Risco regulatório em Saúde (LGPD, CFM) e Fintech (BACEN)</div>
+      <div class="swot-item">Churn acima do projetado em segmento SMB (mitigado por CS proativo)</div>
+      <div class="swot-item">Concentração de receita: política de teto máximo de 15% por cliente</div>
+    </div>
+  </div>
+  <div class="thesis-card">
+    <h3>🎯 Tese Central</h3>
+    <p>A Deep Creators representa uma oportunidade de investimento em SaaS recorrente com alta alavancagem operacional, baixo churn estrutural e mercado endereçável em forte expansão (CAGR 22%). O modelo white label cria barreiras de saída (switching cost R$50–200k/cliente), NRR > 110% e receita previsível — três atributos de alto valor para investidores institucionais. A margem EBITDA evolui de 15,3% (2025) para 54,6% (2029), comprovando a alavancagem do modelo. Breakeven operacional no mês 9 (27 clientes).</p>
+  </div>
+  <div class="thesis-card">
+    <h3>📊 Estrutura de Retorno</h3>
+    <p>Investimento de R$ 1,2 MM com TIR estimada de ~187% a.a. e payback de 14 meses. Enterprise Value de R$ 63,2 MM (Gordon, WACC 13,51%, g=4%) ou R$ 106,3 MM (12,5× EBITDA) — múltiplo de 52× ou 88× sobre capital inicial. Cenário base projeta ARR de R$ 23,5 MM em 2029, 360 clientes e Equity Value de R$ 47–63 MM. O ROIC médio de 298% ao longo de 5 anos confirma a eficiência excepcional do modelo.</p>
+  </div>
+  <p class="section-title">Roadmap Estratégico</p>
+  <div class="roadmap-grid">
+    <div class="roadmap-card">
+      <div class="rm-fase">Fase 1 — Implantação</div>
+      <div class="rm-periodo">2025 · Meses 1–8</div>
+      <div class="rm-item">Finalizar 2 produtos white label</div>
+      <div class="rm-item">Contratar equipe core</div>
+      <div class="rm-item">Atingir 25 clientes ativos</div>
+      <div class="rm-item">Estruturar funil comercial e CS</div>
+      <div class="rm-marco">Marco: Breakeven (27 clientes)</div>
+    </div>
+    <div class="roadmap-card">
+      <div class="rm-fase">Fase 2 — Crescimento</div>
+      <div class="rm-periodo">2026 · Meses 9–20</div>
+      <div class="rm-item">Lançar 3 verticais adicionais</div>
+      <div class="rm-item">Programa de parceiros: 20 integradores</div>
+      <div class="rm-item">Rodada Seed R$ 2–3 MM</div>
+      <div class="rm-item">80 clientes / ARR R$ 4 MM</div>
+      <div class="rm-marco">Marco: 80 clientes / ARR R$4MM</div>
+    </div>
+    <div class="roadmap-card">
+      <div class="rm-fase">Fase 3 — Expansão</div>
+      <div class="rm-periodo">2027–2029</div>
+      <div class="rm-item">145+ clientes · Expansão LATAM</div>
+      <div class="rm-item">Marketplace de integrações</div>
+      <div class="rm-item">Preparação Série A ou M&A</div>
+      <div class="rm-item">Valuation-alvo R$ 50–80 MM</div>
+      <div class="rm-marco">Marco: Exit Estratégico</div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional Deep Creators</span><span class="sep">|</span><span>2025</span><span class="sep">|</span><span>Para Investidores, Fundos de Venture Capital e Growth Equity</span></div>
+</div>
+
+</div><!-- /content -->
+<script>
+function switchTab(n){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');event.currentTarget.classList.add('active');}
+const RED='#e02020',REDD='#7a0a0a',REDL='#f05050',REDB='#ff7070',
+  BLACK='#0a0a0a',GREEN='#228822',GREENB='#44bb44',AMBER='#cc7722',TEAL='#227788',MUTED='#806060';
+const anos=['2025','2026','2027','2028','2029'];
+document.addEventListener('DOMContentLoaded',function(){
+
+  // EV Donut
+  new Chart(document.getElementById('chartEvComp'),{type:'doughnut',
+    data:{labels:['NPV Fluxos Y1–Y5 — R$9,3MM','Terminal Value Gordon — R$53,9MM'],
+      datasets:[{data:[9289441,53873249],backgroundColor:[RED,BLACK],borderColor:'#fff',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{font:{family:'Montserrat',size:11},color:'#2a1010',padding:16}},
+        tooltip:{callbacks:{label:ctx=>' R$ '+(ctx.raw/1e6).toFixed(1)+' MM'}}}}
+  });
+
+  // FCL Descontado
+  const fclD=[-575991,414912,1463641,3060584,4926294];
+  new Chart(document.getElementById('chartFclDesc'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCL Descontado (R$)',data:fclD.map(v=>+(v/1e6).toFixed(3)),backgroundColor:fclD.map(v=>v>=0?RED:'#c03030'),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(2)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Receita Anual
+  const rec=[1.968,4.436,8.963,16.365,26.784];
+  new Chart(document.getElementById('chartRecAnual'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'Receita Bruta (R$ MM)',data:rec,backgroundColor:rec.map((_,i)=>i%2===0?RED:REDD),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>'R$ '+v.toFixed(1)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // MRR + Clientes
+  const mrr=[144,336.96,677,1179,1958.8];
+  const clientes=[36,78,145,234,360];
+  new Chart(document.getElementById('chartMrrClientes'),{type:'bar',
+    data:{labels:anos,datasets:[
+      {type:'bar',label:'MRR (R$ K)',data:mrr,backgroundColor:'rgba(224,32,32,0.5)',yAxisID:'y'},
+      {type:'line',label:'Clientes Ativos',data:clientes,borderColor:AMBER,backgroundColor:'transparent',tension:0.4,pointRadius:5,yAxisID:'y2'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#2a1010'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>'R$ '+v+'k'},grid:{color:'rgba(0,0,0,0.05)'}},
+        y2:{position:'right',ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v+' cli'},grid:{display:false}},
+        x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Mix Receita Stacked
+  const arr=[1.632,3.778,7.8115,14.6625,24.192];
+  const setup=[0.216,0.378,0.5715,0.7425,0.972];
+  const custom=[0.12,0.28,0.58,0.96,1.62];
+  new Chart(document.getElementById('chartRecMix'),{type:'bar',
+    data:{labels:anos,datasets:[
+      {label:'Licenças Recorrentes (ARR)',data:arr,backgroundColor:REDD,stack:'r'},
+      {label:'Setup Fee',data:setup,backgroundColor:RED,stack:'r'},
+      {label:'Customizações',data:custom,backgroundColor:REDL,stack:'r'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#2a1010'}}},
+      scales:{x:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MUTED}},
+        y:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}}}}
+  });
+
+  // EBITDA Anual
+  const ebitda=[0.301,1.436,3.791,8.217,14.626];
+  new Chart(document.getElementById('chartEbitdaAnual'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'EBITDA (R$ MM)',data:ebitda,backgroundColor:RED,borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(1)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Margens
+  const mBruta=[85.8,86.4,87.5,88.9,89.6];
+  const mEbitda=[15.3,32.4,42.3,50.2,54.6];
+  const mLiq=[8.6,22.2,29.9,36.4,40.1];
+  new Chart(document.getElementById('chartMargens'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'Margem Bruta (%)',data:mBruta,borderColor:REDD,backgroundColor:'transparent',tension:0.3,pointRadius:5,borderDash:[2,2]},
+      {label:'Margem EBITDA (%)',data:mEbitda,borderColor:RED,backgroundColor:'transparent',tension:0.3,pointRadius:5},
+      {label:'Margem Líquida (%)',data:mLiq,borderColor:AMBER,backgroundColor:'transparent',tension:0.3,pointRadius:5,borderDash:[4,3]}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#2a1010'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'},min:0,max:95},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // FCFF Bar
+  const fcff=[-0.654,0.535,2.141,5.081,9.283];
+  new Chart(document.getElementById('chartFcffBar'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCFF (R$ MM)',data:fcff,backgroundColor:fcff.map(v=>v>=0?RED:'#c03030'),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(2)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // FCFF Acumulado
+  let ac=0;const fcffAcum=fcff.map(v=>{ac+=v;return+ac.toFixed(3);});
+  new Chart(document.getElementById('chartFcffAcum'),{type:'line',
+    data:{labels:anos,datasets:[{label:'FCFF Acumulado (R$ MM)',data:fcffAcum,
+      borderColor:RED,backgroundColor:'rgba(224,32,32,0.1)',fill:true,tension:0.4,pointRadius:5,
+      pointBackgroundColor:fcffAcum.map(v=>v>=0?GREEN:'#c03030')}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(2)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // FCL Cenários
+  new Chart(document.getElementById('chartFcffCenarios'),{type:'bar',
+    data:{labels:['Conservador','Base','Otimista'],
+      datasets:[{label:'FCL 2029 (R$ MM)',data:[0.2,9.0,26.0],backgroundColor:['#606060',RED,GREENB],borderRadius:6}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw+' MM'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>'R$ '+v+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:11},color:MUTED}}}}
+  });
+
+  // WACC Decomposição
+  new Chart(document.getElementById('chartWaccDecomp'),{type:'bar',
+    data:{labels:['Selic Real (Rf)','ERP × Beta (0,80)','Risco Brasil (EMBI+)','Risco Early-Stage','Ke = 14,90%'],
+      datasets:[{data:[8.00,4.40,2.00,3.00,14.90],backgroundColor:[BLACK,RED,REDD,REDL,AMBER],borderRadius:6}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.raw.toFixed(2)+'%'}}},
+      scales:{x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'}},
+        y:{ticks:{font:{family:'Montserrat',size:11},color:'#2a1010'}}}}
+  });
+
+  // ROIC vs WACC
+  const roic=[13.27,72.38,195.33,432.16,778.04];
+  const wacc=[13.51,13.51,13.51,13.51,13.51];
+  new Chart(document.getElementById('chartRoicWacc'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'ROIC (%)',data:roic,borderColor:RED,backgroundColor:'transparent',tension:0.3,pointRadius:5,pointBackgroundColor:roic.map(v=>v>13.51?GREEN:'#c03030')},
+      {label:'WACC (13,51%)',data:wacc,borderColor:MUTED,backgroundColor:'transparent',borderDash:[6,3],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#2a1010'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Sens WACC
+  const wLabs=['10%','12%','13,51% ★','15%','16%','18%'];
+  const evWacc=[110.6,78.3,63.2,52.4,46.7,38.0];
+  new Chart(document.getElementById('chartSensWacc'),{type:'bar',
+    data:{labels:wLabs,datasets:[{data:evWacc,backgroundColor:wLabs.map((_,i)=>i===2?RED:'rgba(224,32,32,0.4)'),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw+' MM'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>'R$ '+v+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Sens EBITDA Margem
+  const mLabs=['35%','45%','55%','62% ★','70%','75%'];
+  const evMarg=[71.5,89.2,107.0,119.4,133.7,142.5];
+  new Chart(document.getElementById('chartSensEbitda'),{type:'bar',
+    data:{labels:mLabs,datasets:[{data:evMarg,backgroundColor:mLabs.map((_,i)=>i===3?RED:'rgba(204,119,34,0.5)'),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw+' MM'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>'R$ '+v+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+  // Macro
+  const ipca=[4.5,4.17,3.80,3.52,3.52];
+  const selic=[13.5,12.5,10.5,10.0,10.0];
+  const pib=[3.4,1.84,1.80,2.0,2.0];
+  new Chart(document.getElementById('chartMacro'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'IPCA (%)',data:ipca,borderColor:RED,backgroundColor:'transparent',tension:0.4,pointRadius:4},
+      {label:'Selic Nominal (%)',data:selic,borderColor:REDD,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[8,4]},
+      {label:'PIB Real (%)',data:pib,borderColor:AMBER,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[4,3]}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#2a1010'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MUTED,callback:v=>v.toFixed(2)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MUTED}}}}
+  });
+
+});
+</script>
+</body>
+</html>

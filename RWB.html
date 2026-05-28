@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>RWB Rural Wealth Brazil — DCF Institucional 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{
+  --forest:#083008;--forest2:#0e420e;--forest3:#165416;--forest4:#1e6a1e;
+  --green:#2a8a2a;--green-mid:#3aaa3a;--green-br:#4ec44e;--green-lt:#88dd88;
+  --green-pl:#c0f0c0;--cream:#f0f8f0;
+  --bg:#edf6ed;--card:#ffffff;--bord:#c0dcc0;--bord-s:#8ab88a;
+  --text:#081408;--textm:#1a3a1a;--textmu:#4a7a4a;
+  --todk:#b8eab8;--todkm:#6ab86a;--todkmu:#3a6a3a;
+  --gold:#c8a000;--red:#c03030;--amber:#a07020;--teal:#108888;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:var(--bg);color:var(--text);font-family:'Montserrat',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+
+header{background:linear-gradient(160deg,var(--forest) 0%,var(--forest2) 55%,#0c380c 100%);position:sticky;top:0;z-index:100;
+  border-bottom:3px solid transparent;
+  border-image:linear-gradient(90deg,var(--forest4),var(--green),var(--green-br),var(--green-lt),var(--green-br),var(--green),var(--forest4)) 1;}
+.hi{padding:0 56px;}
+.ht{display:flex;align-items:center;justify-content:space-between;padding:34px 0 38px;min-height:130px;}
+.brand h1{font-size:28px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;line-height:1.1;
+  background:linear-gradient(135deg,var(--green-pl) 0%,var(--green-lt) 35%,var(--green-br) 65%,var(--green-lt) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand h1 .sub{display:block;font-size:12px;font-weight:400;letter-spacing:.22em;margin-top:5px;
+  background:linear-gradient(90deg,var(--todkmu),var(--green-mid));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand p{font-size:11px;color:var(--todkmu);letter-spacing:.2em;text-transform:uppercase;margin-top:8px;font-weight:400;}
+.hkpis{display:flex;gap:44px;align-items:center;}
+.ki .lbl{font-size:10px;color:var(--todkmu);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-bottom:5px;}
+.ki .val{font-size:22px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--green-pl),var(--green-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ki .val.g{background:none;-webkit-text-fill-color:#aaffa0;}
+.ki .val.w{background:linear-gradient(135deg,#fff,var(--green-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hm{display:flex;gap:28px;padding:12px 0 15px;border-top:1px solid rgba(46,170,46,.15);font-size:11.5px;color:var(--todkmu);flex-wrap:wrap;}
+.hm .mi .l{color:var(--todkmu);}
+.hm .mi .v{color:var(--green-lt);font-weight:600;margin-left:4px;}
+
+.nav-tabs{display:flex;overflow-x:auto;scrollbar-width:none;background:var(--forest2);border-bottom:1px solid rgba(46,170,46,.1);position:sticky;top:130px;z-index:90;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nti{padding:0 56px;display:flex;width:100%;}
+.tb{padding:17px 22px 15px;background:none;border:none;border-bottom:2px solid transparent;color:var(--todkmu);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.tb:hover{color:var(--green-lt);}
+.tb.active{color:var(--green-br);border-bottom-color:var(--green);font-weight:700;}
+
+.content{padding:38px 56px 100px;}
+.tab-panel{display:none;}
+.tab-panel.active{display:block;animation:fi .3s ease;}
+@keyframes fi{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.st{font-size:17px;font-weight:500;color:var(--textm);margin:30px 0 18px;}
+.st.f{margin-top:0;}
+
+.hero{background:linear-gradient(135deg,var(--forest) 0%,var(--forest2) 50%,#143814 100%);border-radius:14px;padding:26px 34px;margin-bottom:26px;display:flex;align-items:center;gap:26px;border:1px solid rgba(58,170,58,.12);box-shadow:0 8px 36px rgba(0,0,0,.4),0 0 60px rgba(42,138,42,.04);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--forest4),var(--green-br),var(--green-lt),var(--green-br),var(--forest4),transparent);}
+.hero::after{content:'';position:absolute;bottom:-50%;right:-5%;width:360px;height:360px;background:radial-gradient(circle,rgba(42,138,42,.06),transparent 65%);pointer-events:none;}
+.hero-icon{width:56px;height:56px;border-radius:50%;background:rgba(42,138,42,.1);border:1px solid rgba(42,138,42,.25);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;z-index:1;}
+.hc{display:flex;gap:44px;align-items:center;flex:1;flex-wrap:wrap;z-index:1;}
+.hi2 .hl{font-size:10px;color:rgba(255,255,255,.34);text-transform:uppercase;letter-spacing:.15em;font-weight:600;margin-bottom:7px;}
+.hi2 .hv{font-size:28px;font-weight:700;line-height:1;background:linear-gradient(135deg,var(--green-pl),var(--green-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hi2 .hv.g{background:none;-webkit-text-fill-color:#aaffa0;}
+.hi2 .hn{font-size:11px;color:rgba(255,255,255,.3);margin-top:5px;}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:22px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:22px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:26px;}
+.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+
+.mc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:20px 22px;position:relative;transition:all .2s;}
+.mc:hover{border-color:var(--green);box-shadow:0 4px 16px rgba(42,138,42,.09);}
+.mc::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--green-lt),var(--green));}
+.mc.gold::before{background:var(--gold);}
+.mc.teal::before{background:var(--teal);}
+.mc.amber::before{background:var(--amber);}
+.mc.gm::before{background:linear-gradient(180deg,var(--green-br),var(--forest3));}
+.ml{font-size:10px;color:var(--textmu);text-transform:uppercase;letter-spacing:.13em;margin-bottom:10px;font-weight:600;}
+.mv{font-size:26px;font-weight:700;color:var(--forest3);line-height:1;}
+.mv.gold{color:var(--gold);}
+.mv.teal{color:var(--teal);}
+.mv.amber{color:var(--amber);}
+.ms{font-size:11px;color:var(--textmu);margin-top:7px;font-weight:500;}
+
+.cc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:24px;margin-bottom:20px;}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+.ct{font-weight:700;font-size:12.5px;color:var(--text);text-transform:uppercase;letter-spacing:.08em;}
+.cs{font-size:11px;color:var(--textmu);margin-top:5px;}
+.ctag{font-size:10px;padding:4px 11px;border-radius:20px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;}
+.ctag.gn{background:linear-gradient(135deg,rgba(42,138,42,.13),rgba(10,46,10,.05));color:var(--forest3);border:1px solid rgba(42,138,42,.3);}
+.ctag.gy{background:rgba(74,122,74,.1);color:var(--textm);border:1px solid rgba(74,122,74,.25);}
+.ctag.gl{background:rgba(200,160,0,.1);color:var(--amber);border:1px solid rgba(200,160,0,.25);}
+.cw{position:relative;height:270px;}
+.cw.t{height:330px;}
+
+.tc{background:var(--card);border:1px solid var(--bord);border-radius:12px;overflow:hidden;margin-bottom:20px;}
+.th2{padding:16px 24px;border-bottom:1px solid var(--bord);display:flex;align-items:center;justify-content:space-between;}
+.tt{font-weight:700;font-size:12.5px;color:var(--text);text-transform:uppercase;letter-spacing:.08em;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl thead th{background:linear-gradient(180deg,var(--forest),var(--forest2));color:var(--green-lt);padding:11px 13px;text-align:right;font-size:10px;font-weight:600;letter-spacing:.05em;border:none;white-space:nowrap;}
+.tbl thead th:first-child{text-align:left;}
+.tbl tbody tr{border-bottom:1px solid var(--bord);transition:background .15s;}
+.tbl tbody tr:nth-child(even){background:rgba(42,138,42,.03);}
+.tbl tbody tr:hover{background:rgba(42,138,42,.06);}
+.tbl tbody td{padding:9px 13px;text-align:right;color:var(--text);font-size:11.5px;font-weight:500;white-space:nowrap;}
+.tbl tbody td:first-child{text-align:left;}
+.tbl tbody tr.sub td{background:rgba(42,138,42,.07);font-style:italic;color:var(--forest3);}
+.tbl tbody tr.tot td{background:linear-gradient(90deg,var(--forest),var(--forest2));color:var(--green-lt);font-weight:700;border-top:none;}
+.neg{color:var(--red)!important;}
+.pos{color:var(--green)!important;}
+.mu{color:var(--textmu)!important;font-size:11px!important;}
+
+.vb{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--bord);border-radius:12px;overflow:hidden;margin-bottom:22px;}
+.vs{flex:1;padding:22px;border-right:1px solid var(--bord);position:relative;}
+.vs:last-child{border-right:none;}
+.vs::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--green);font-size:16px;z-index:2;background:var(--card);width:20px;text-align:center;}
+.vs:last-child::after{display:none;}
+.vsl{font-size:10px;color:var(--textmu);text-transform:uppercase;letter-spacing:.13em;font-weight:600;margin-bottom:9px;}
+.vsv{font-weight:700;font-size:20px;color:var(--text);}
+.vsv.gn{color:var(--forest3);}
+.vsv.g{color:var(--green);}
+.vsn{font-size:11px;color:var(--textmu);margin-top:5px;}
+
+.stbl{width:100%;border-collapse:collapse;}
+.stbl th,.stbl td{padding:9px 11px;text-align:center;border:1px solid var(--bord);font-size:11px;font-weight:500;}
+.stbl thead th{background:linear-gradient(180deg,var(--forest),var(--forest2));color:var(--green-lt);font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;border-color:var(--forest2);}
+.stbl tbody th{background:rgba(42,138,42,.07);color:var(--forest3);font-size:10px;text-align:left;padding-left:13px;font-weight:700;white-space:nowrap;}
+.hh{background:rgba(42,122,42,.15)!important;color:#114411!important;font-weight:600;}
+.hm2{background:rgba(42,138,42,.1)!important;color:var(--forest3)!important;}
+.hl2{background:rgba(192,48,48,.09)!important;color:var(--red)!important;}
+.hbase{background:linear-gradient(135deg,var(--forest3),var(--green-br))!important;color:#fff!important;font-weight:800;border:1px solid var(--green)!important;}
+
+.pl{list-style:none;}
+.pl li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--bord);font-size:13px;}
+.pl li:last-child{border-bottom:none;}
+.plk{color:var(--textm);font-weight:500;}
+.plv{color:var(--forest3);font-weight:700;}
+.plh{border-top:2px solid var(--green);margin-top:4px;padding-top:13px;}
+.plh .plk{color:var(--forest3);font-weight:700;text-transform:uppercase;font-size:12px;}
+.plh .plv{font-size:18px;background:linear-gradient(90deg,var(--forest3),var(--green-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+.scg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px;}
+.scc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:22px;}
+.scc.base{border-color:var(--green);box-shadow:0 4px 20px rgba(42,138,42,.1);}
+.scc.base .sch{color:var(--forest3);}
+.scc.cons .sch{color:var(--textmu);}
+.scc.opt .sch{color:var(--teal);}
+.sch{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px;}
+.sci{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--bord);font-size:12px;}
+.sci:last-child{border-bottom:none;}
+.scl{color:var(--textm);}
+.scv{font-weight:700;color:var(--text);}
+
+.nb{background:rgba(42,138,42,.06);border:1px solid var(--bord-s);border-left:3px solid var(--green);border-radius:8px;padding:13px 16px;margin:14px 0;font-size:12px;color:var(--textm);line-height:1.6;}
+.nb strong{color:var(--forest3);}
+.nb.gray{border-left-color:var(--bord-s);background:rgba(140,180,140,.06);}
+
+.swg{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;}
+.swc{background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:22px;}
+.swt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;}
+.swt.gn{color:var(--green);}
+.swt.rd{color:var(--red);}
+.swt.au{color:var(--amber);}
+.swt.tl{color:var(--teal);}
+.swi{font-size:12px;color:var(--textm);padding:6px 0;border-bottom:1px dashed var(--bord);line-height:1.5;}
+.swi:last-child{border-bottom:none;}
+
+.dc{background:linear-gradient(135deg,var(--forest) 0%,var(--forest2) 55%,#103010 100%);border:1px solid rgba(42,138,42,.14);border-radius:13px;padding:26px;margin-bottom:22px;box-shadow:inset 0 1px 0 rgba(136,221,136,.05);position:relative;overflow:hidden;}
+.dc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--forest4),var(--green-br),var(--green-lt),var(--green-br),var(--forest4),transparent);}
+.dc h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;background:linear-gradient(90deg,var(--green-pl),var(--green-br),var(--green-lt));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.dc p{font-size:13px;color:var(--todkmu);line-height:1.8;}
+
+.kstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+.kc{background:linear-gradient(135deg,var(--forest),var(--forest2));border:1px solid rgba(42,138,42,.14);border-radius:12px;padding:18px;position:relative;overflow:hidden;}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--forest4),var(--green),var(--green-br),var(--green-lt),var(--green-br),var(--green),var(--forest4));}
+.kc .kl{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:var(--todkmu);margin-bottom:7px;font-weight:600;}
+.kc .kv{font-size:20px;font-weight:700;margin-bottom:4px;background:linear-gradient(135deg,var(--green-pl),var(--green-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.kc .ks{font-size:10.5px;color:var(--todkmu);}
+
+.vertgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+.vcard{background:linear-gradient(135deg,var(--forest),var(--forest2));border:1px solid rgba(42,138,42,.12);border-radius:12px;padding:20px;position:relative;}
+.vcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:2px 0 0 2px;background:linear-gradient(180deg,var(--green-br),var(--forest4));}
+.vcard .vn{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--todkmu);margin-bottom:6px;}
+.vcard .vt{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;background:linear-gradient(135deg,var(--green-pl),var(--green-br));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.vcard .vv{font-size:20px;font-weight:700;color:#fff;margin-bottom:3px;}
+.vcard .vs2{font-size:10px;color:var(--todkmu);}
+
+.footer-bar{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--forest);color:var(--todkmu);font-size:10px;font-weight:500;letter-spacing:.07em;padding:9px 56px;border-top:1px solid rgba(42,138,42,.1);display:flex;align-items:center;justify-content:center;gap:8px;}
+.footer-bar span.sep{color:rgba(42,138,42,.18);}
+
+@media(max-width:768px){
+  .hi,.nti{padding:0 20px;}
+  .content{padding:22px 20px 100px;}
+  .hkpis{display:none;}
+  .g2,.g3,.g4,.g5,.scg,.swg,.kstrip,.vertgrid{grid-template-columns:1fr;}
+  .vb{flex-direction:column;}
+  .vs::after{display:none;}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hi">
+    <div class="ht">
+      <div class="brand">
+        <h1>RWB <span class="sub">Rural Wealth Brazil — Agropecuária Industrial 6.0</span></h1>
+        <p>Plataforma Agroindustrial · JAV + RAAS + COGA · FVH · Project Finance · SCP B3 · IFRS</p>
+      </div>
+      <div class="hkpis">
+        <div class="ki"><div class="lbl">Enterprise Value</div><div class="val">R$ 1.333 MM</div></div>
+        <div class="ki"><div class="lbl">TIR Equity</div><div class="val g">49,2% a.a.</div></div>
+        <div class="ki"><div class="lbl">WACC</div><div class="val w">11,71%</div></div>
+        <div class="ki"><div class="lbl">EBITDA Y9</div><div class="val">R$ 311,7 MM</div></div>
+      </div>
+    </div>
+    <div class="hm">
+      <div class="mi"><span class="l">Caso Referência</span><span class="v">10.000 ha / 10.000 cabeças</span></div>
+      <div class="mi"><span class="l">CAPEX Total</span><span class="v">R$ 270 MM (PF 60% · CPR 15% · Equity 25%)</span></div>
+      <div class="mi"><span class="l">Estrutura</span><span class="v">Tripartite — Project Finance Internacional</span></div>
+      <div class="mi"><span class="l">Cenário</span><span class="v">Conservador · 2026–2035</span></div>
+      <div class="mi"><span class="l">Break-even</span><span class="v">Mês 8 (operacional)</span></div>
+    </div>
+  </div>
+</header>
+<nav class="nav-tabs">
+  <div class="nti">
+    <button class="tb active" onclick="switchTab('valuation')">Valuation</button>
+    <button class="tb" onclick="switchTab('receita')">Receita</button>
+    <button class="tb" onclick="switchTab('ebitda')">EBITDA / DRE</button>
+    <button class="tb" onclick="switchTab('fcl')">Fluxo de Caixa</button>
+    <button class="tb" onclick="switchTab('wacc')">WACC / Beta</button>
+    <button class="tb" onclick="switchTab('sensibilidade')">Sensibilidade</button>
+    <button class="tb" onclick="switchTab('premissas')">Premissas</button>
+    <button class="tb" onclick="switchTab('tese')">Tese de Investimento</button>
+  </div>
+</nav>
+<div class="content">
+
+<!-- VALUATION -->
+<div id="tab-valuation" class="tab-panel active">
+  <div class="hero">
+    <div class="hero-icon">🌿</div>
+    <div class="hc">
+      <div class="hi2"><div class="hl">EV — Perpetuidade (WACC 11,71%, g=4%)</div><div class="hv">R$ 1.333,4 MM</div><div class="hn">NPV R$357,6MM + TV R$975,8MM</div></div>
+      <div class="hi2"><div class="hl">EV — 8× EBITDA Y9</div><div class="hv">R$ 1.227,8 MM</div><div class="hn">EBITDA 2035: R$311,7MM</div></div>
+      <div class="hi2"><div class="hl">TIR Projeto / TIR Equity</div><div class="hv g">42,6% / 49,2% a.a.</div><div class="hn">VPL (TMA 12%): R$384,6MM</div></div>
+      <div class="hi2"><div class="hl">Equity Value / CAPEX Equity</div><div class="hv">R$ 1.131 MM / R$67,5MM</div><div class="hn">ROI Equity Ano 5: 5,82×</div></div>
+    </div>
+  </div>
+
+  <div class="vb">
+    <div class="vs"><div class="vsl">CAPEX Total</div><div class="vsv" style="color:var(--red)">−R$ 270 MM</div><div class="vsn">60% PF · 15% CPR · 25% Equity</div></div>
+    <div class="vs"><div class="vsl">NPV Fluxos (Y0–Y9)</div><div class="vsv gn">R$ 357,6 MM</div><div class="vsn">FCL descontado @ WACC 11,71%</div></div>
+    <div class="vs"><div class="vsl">Terminal Value (g=4%)</div><div class="vsv gn">R$ 975,8 MM</div><div class="vsn">Gordon Growth — 73,2% do EV</div></div>
+    <div class="vs"><div class="vsl">Enterprise Value</div><div class="vsv gn">R$ 1.333,4 MM</div><div class="vsn">Perpetuidade WACC 11,71%</div></div>
+    <div class="vs"><div class="vsl">Equity Value</div><div class="vsv g">R$ 1.130,9 MM</div><div class="vsn">EV − Dívida Líquida R$202,5MM</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Composição EV — Perpetuidade</div><div class="cs">NPV Fluxos vs Terminal Value @ WACC 11,71%</div></div><span class="ctag gn">Donut</span></div><div class="cw"><canvas id="cEvComp"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">FCL Descontado por Ano (R$ MM)</div><div class="cs">Y0 negativo (CAPEX R$270MM) | Sólido a partir de Y1</div></div><span class="ctag gn">Bar</span></div><div class="cw"><canvas id="cFclD"></canvas></div></div>
+  </div>
+
+  <div class="g4">
+    <div class="mc"><div class="ml">EV — Perpetuidade</div><div class="mv">R$ 1.333 MM</div><div class="ms">WACC 11,71% · g 4%</div></div>
+    <div class="mc gold"><div class="ml">EV — 8× EBITDA Y9</div><div class="mv gold">R$ 1.228 MM</div><div class="ms">EBITDA Y9: R$311,7MM</div></div>
+    <div class="mc teal"><div class="ml">TIR Projeto / Equity</div><div class="mv teal">42,6% / 49,2%</div><div class="ms">VPL R$384,6MM (TMA 12%)</div></div>
+    <div class="mc amber"><div class="ml">ROI Equity Ano 5 / ROIC</div><div class="mv amber">5,82× / 48%</div><div class="ms">Sobre equity R$67,5MM</div></div>
+  </div>
+
+  <div class="g2">
+    <div class="tc"><div class="th2"><span class="tt">DCF — Perpetuidade Gordon (g=4%, WACC=11,71%)</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>NPV — Fluxos de Caixa (Y0–Y9)</td><td class="pos">R$ 357,6 MM</td></tr>
+      <tr><td>NPV — Terminal Value (Gordon g=4%)</td><td class="pos">R$ 975,8 MM</td></tr>
+      <tr class="tot"><td>Enterprise Value</td><td>R$ 1.333,4 MM</td></tr>
+      <tr><td>(−) Dívida Líquida (PF + CPR)</td><td class="neg">−R$ 202,5 MM</td></tr>
+      <tr class="tot"><td>Equity Value</td><td class="pos">R$ 1.130,9 MM</td></tr>
+      <tr><td>WACC</td><td class="mu">11,71% (estrutura 60% PF / 25% Equity / 15% CPR)</td></tr>
+      <tr><td>Terminal Growth Rate (g)</td><td class="mu">4,0%</td></tr>
+      <tr><td>TV como % do EV</td><td class="mu">73,2%</td></tr>
+    </tbody></table></div>
+
+    <div class="tc"><div class="th2"><span class="tt">Estrutura de Capital Tripartite (R$ MM)</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>Project Finance Internacional</td><td>R$ 162,0 MM</td><td style="text-align:right">60%</td><td class="mu">6%–15% a.a.</td></tr>
+      <tr><td>CPR do Produtor (B3)</td><td>R$ 40,5 MM</td><td style="text-align:right">15%</td><td class="mu">Colateral real registrado</td></tr>
+      <tr><td>Equity Privado FIP / JAV</td><td>R$ 67,5 MM</td><td style="text-align:right">25%</td><td class="mu">Participação na SCP</td></tr>
+      <tr class="tot"><td>CAPEX Total</td><td>R$ 270,0 MM</td><td style="text-align:right">100%</td><td></td></tr>
+      <tr><td>TIR do Projeto (FCL + saída)</td><td class="pos">42,6% a.a.</td><td></td><td></td></tr>
+      <tr><td>TIR do Investidor Equity</td><td class="pos">49,2% a.a.</td><td></td><td></td></tr>
+      <tr class="tot"><td>ROI Equity (Ano 5 acumulado)</td><td class="pos">5,82×</td><td></td><td></td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="nb"><strong>Valuation por Múltiplo (Ano 3):</strong> EV estimado R$1,2 Bi no Ano 3 com EBITDA de R$152,6MM × múltiplo 8×. Candidata a exit via CRA institucional (B3) ou FIP público com portfólio acima de R$500MM de EBITDA consolidado no horizonte Y3–Y5. Economia estrutural FVH vs. ração convencional: R$28–59MM/ano (Y1→Y9).</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- RECEITA -->
+<div id="tab-receita" class="tab-panel">
+  <p class="st f">Schedule de Receita — 5 Verticais · Modelo Trimodal JAV + RAAS + COGA (2026–2035)</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Receita Bruta Total (R$ MM)</div><div class="cs">R$208MM → R$516MM | CAGR ~13% | 5 verticais descorrelacionadas</div></div><span class="ctag gn">Bar</span></div><div class="cw"><canvas id="cRecAnual"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Mix por Vertical</div><div class="cs">Agricultura dominante (56–71%) com JAV crescendo (4→16%)</div></div><span class="ctag gn">Stacked Bar</span></div><div class="cw"><canvas id="cRecMix"></canvas></div></div>
+  </div>
+
+  <div class="vertgrid">
+    <div class="vcard"><div class="vn">Vertical 1 · FVH</div><div class="vt">Pecuária Intensiva</div><div class="vv">R$ 74,2 MM</div><div class="vs2">Y9 · 14.750 cab · 1,05 ciclo/ano</div></div>
+    <div class="vcard"><div class="vn">Vertical 2 · Precisão</div><div class="vt">Agricultura</div><div class="vv">R$ 288,8 MM</div><div class="vs2">Y9 · 11.400 ha · 3 safras</div></div>
+    <div class="vcard"><div class="vn">Vertical 3 · TechLease</div><div class="vt">RAAS</div><div class="vv">R$ 42,8 MM</div><div class="vs2">Y9 · 15 contratos</div></div>
+    <div class="vcard"><div class="vn">Vertical 4 · Carbono</div><div class="vt">COGA</div><div class="vv">R$ 27,1 MM</div><div class="vs2">Y9 · 58k tCO2 · PMFS+CPRVerde</div></div>
+    <div class="vcard"><div class="vn">Vertical 5 · SCPs</div><div class="vt">JAV</div><div class="vv">R$ 83,2 MM</div><div class="vs2">Y9 · 11 SCPs · 20% participação</div></div>
+  </div>
+
+  <div class="tc"><div class="th2"><span class="tt">Receita por Vertical — 2027 a 2035 (R$ MM)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Vertical</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>Pecuária Intensiva (FVH)</td><td>38,2</td><td>41,5</td><td>45,2</td><td>49,2</td><td>53,3</td><td>57,9</td><td>63,0</td><td>68,3</td><td>74,2</td></tr>
+      <tr><td>Agricultura de Precisão (3 safras)</td><td>148,0</td><td>163,0</td><td>179,2</td><td>194,9</td><td>213,6</td><td>230,7</td><td>248,9</td><td>268,2</td><td>288,8</td></tr>
+      <tr><td>RAAS — Locação Tecnológica</td><td>9,6</td><td>12,4</td><td>15,6</td><td>19,5</td><td>24,4</td><td>29,2</td><td>33,7</td><td>38,2</td><td>42,8</td></tr>
+      <tr><td>COGA — Carbono + PMFS + CPR Verde</td><td>4,2</td><td>6,8</td><td>9,4</td><td>12,1</td><td>15,6</td><td>18,4</td><td>21,2</td><td>24,1</td><td>27,1</td></tr>
+      <tr><td>JAV — Participação em SCPs</td><td>8,0</td><td>14,0</td><td>22,1</td><td>32,0</td><td>46,0</td><td>53,8</td><td>63,0</td><td>72,8</td><td>83,2</td></tr>
+      <tr class="tot"><td>Receita Bruta Total</td><td>208,0</td><td>237,8</td><td>271,5</td><td>307,7</td><td>352,9</td><td>389,9</td><td>429,7</td><td>471,7</td><td>516,1</td></tr>
+      <tr class="sub"><td>Crescimento YoY</td><td>—</td><td class="pos">+14,3%</td><td class="pos">+14,2%</td><td class="pos">+13,3%</td><td class="pos">+14,7%</td><td class="pos">+10,5%</td><td class="pos">+10,2%</td><td class="pos">+9,8%</td><td class="pos">+9,4%</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="nb"><strong>Descorrelação de Receitas:</strong> As 5 verticais têm drivers independentes — arroba, saca milho/soja, contratos RAAS, crédito de carbono (USD) e EBITDA de SCPs parceiras. A correlação baixa reduz a volatilidade consolidada em ~40% vs. a agropecuária convencional. JAV cresce de 3,8% (Y1) para 16,1% (Y9) da receita total.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- EBITDA / DRE -->
+<div id="tab-ebitda" class="tab-panel">
+  <p class="st f">DRE Consolidado — 2026 a 2035</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">EBITDA por Ano (R$ MM)</div><div class="cs">R$109,7MM → R$311,7MM | Margem 53,1% → 60,7%</div></div><span class="ctag gn">Bar</span></div><div class="cw t"><canvas id="cEbitda"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Margens — Bruta, EBITDA, EBIT & Líquida</div><div class="cs">% Receita Bruta | 2027–2035</div></div><span class="ctag gy">4 Linhas</span></div><div class="cw t"><canvas id="cMargens"></canvas></div></div>
+  </div>
+  <div class="tc"><div class="th2"><span class="tt">DRE Consolidado — 2026 a 2035 (R$ MM)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Linha P&L</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>(=) Receita Bruta</td><td>—</td><td>208,0</td><td>237,8</td><td>271,5</td><td>307,7</td><td>352,9</td><td>389,9</td><td>429,7</td><td>471,7</td><td>516,1</td></tr>
+      <tr><td>(−) PIS/COFINS (0,56%)</td><td>—</td><td class="neg">−1,2</td><td class="neg">−1,3</td><td class="neg">−1,5</td><td class="neg">−1,7</td><td class="neg">−2,0</td><td class="neg">−2,2</td><td class="neg">−2,4</td><td class="neg">−2,6</td><td class="neg">−2,9</td></tr>
+      <tr class="sub"><td>(=) Receita Líquida</td><td>—</td><td>206,8</td><td>236,5</td><td>270,0</td><td>305,9</td><td>350,9</td><td>387,7</td><td>427,3</td><td>469,0</td><td>513,2</td></tr>
+      <tr><td>(−) CPV Total (Insumos FVH + MO)</td><td>—</td><td class="neg">−60,4</td><td class="neg">−66,4</td><td class="neg">−73,0</td><td class="neg">−80,4</td><td class="neg">−88,4</td><td class="neg">−96,3</td><td class="neg">−104,8</td><td class="neg">−114,2</td><td class="neg">−124,3</td></tr>
+      <tr class="sub"><td>(=) Margem Bruta</td><td>—</td><td class="pos">146,4 (70,8%)</td><td class="pos">170,1 (71,9%)</td><td class="pos">197,0 (73,0%)</td><td class="pos">225,5 (73,7%)</td><td class="pos">262,5 (74,8%)</td><td class="pos">291,5 (75,2%)</td><td class="pos">322,5 (75,5%)</td><td class="pos">354,9 (75,7%)</td><td class="pos">388,9 (75,8%)</td></tr>
+      <tr><td>(−) SG&A Operacional</td><td>—</td><td class="neg">−36,7</td><td class="neg">−40,4</td><td class="neg">−44,4</td><td class="neg">−48,9</td><td class="neg">−53,7</td><td class="neg">−58,8</td><td class="neg">−64,4</td><td class="neg">−70,5</td><td class="neg">−77,2</td></tr>
+      <tr class="tot"><td>(=) EBITDA</td><td>—</td><td class="pos">109,7 (53,1%)</td><td class="pos">129,7 (54,8%)</td><td class="pos">152,6 (56,5%)</td><td class="pos">176,6 (57,7%)</td><td class="pos">208,8 (59,5%)</td><td class="pos">232,7 (60,0%)</td><td class="pos">258,1 (60,4%)</td><td class="pos">284,4 (60,6%)</td><td class="pos">311,7 (60,7%)</td></tr>
+      <tr><td>(−) D&A</td><td>—</td><td class="neg">−18,2</td><td class="neg">−18,2</td><td class="neg">−21,2</td><td class="neg">−23,4</td><td class="neg">−23,4</td><td class="neg">−23,4</td><td class="neg">−23,4</td><td class="neg">−23,4</td><td class="neg">−23,4</td></tr>
+      <tr><td>(−) Despesa Financeira (PF)</td><td>—</td><td class="neg">−21,3</td><td class="neg">−21,4</td><td class="neg">−21,5</td><td class="neg">−21,6</td><td class="neg">−21,8</td><td class="neg">−21,9</td><td class="neg">−22,1</td><td class="neg">−22,3</td><td class="neg">−22,5</td></tr>
+      <tr><td>(−) IRPJ/CSLL (~34%)</td><td>—</td><td class="neg">−23,9</td><td class="neg">−30,6</td><td class="neg">−37,3</td><td class="neg">−44,7</td><td class="neg">−55,6</td><td class="neg">−63,7</td><td class="neg">−72,3</td><td class="neg">−81,1</td><td class="neg">−90,3</td></tr>
+      <tr class="tot"><td>(=) Lucro Líquido</td><td>—</td><td class="pos">46,4 (22,4%)</td><td class="pos">59,5 (25,1%)</td><td class="pos">72,5 (26,9%)</td><td class="pos">86,9 (28,4%)</td><td class="pos">108,0 (30,8%)</td><td class="pos">123,7 (31,9%)</td><td class="pos">140,3 (32,8%)</td><td class="pos">157,5 (33,6%)</td><td class="pos">175,4 (34,2%)</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="nb"><strong>Benefício Estrutural FVH:</strong> A substituição de ração industrial por Forragem Verde Hidropônica on-farm reduz o item insumos alimentares em ~40% vs. modelo pecuário convencional equivalente. Economia acumulada: R$28MM (Y1) → R$59MM (Y9) = R$345MM no horizonte de 9 anos. Principal driver da margem bruta superior a 70%.</div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- FCL -->
+<div id="tab-fcl" class="tab-panel">
+  <p class="st f">Fluxo de Caixa Livre (FCFF) — 2026 a 2035</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">FCFF por Ano (R$ MM)</div><div class="cs">Y0 negativo (CAPEX R$270MM) | Sólido e crescente Y1→Y9</div></div><span class="ctag gn">Bar</span></div><div class="cw t"><canvas id="cFcffBar"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">FCFF Acumulado (R$ MM)</div><div class="cs">Break-even ~8 meses | R$1.319MM acumulado Y0–Y9</div></div><span class="ctag gn">Line</span></div><div class="cw t"><canvas id="cFcffAcum"></canvas></div></div>
+  </div>
+  <div class="tc"><div class="th2"><span class="tt">FCFF — Método NOPAT (R$ MM)</span></div>
+  <div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>Linha</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030</th><th>2031</th><th>2032</th><th>2033</th><th>2034</th><th>2035</th></tr></thead>
+    <tbody>
+      <tr><td>(=) NOPAT</td><td>—</td><td>67,6</td><td>80,8</td><td>94,0</td><td>108,5</td><td>129,8</td><td>145,6</td><td>162,4</td><td>179,8</td><td>197,9</td></tr>
+      <tr><td>(+) D&A</td><td>—</td><td>18,2</td><td>18,2</td><td>21,2</td><td>23,4</td><td>23,4</td><td>23,4</td><td>23,4</td><td>23,4</td><td>23,4</td></tr>
+      <tr><td>(+/−) Var. Capital de Giro</td><td>—</td><td class="neg">−26,4</td><td class="neg">−3,8</td><td class="neg">−4,3</td><td class="neg">−4,6</td><td class="neg">−5,7</td><td class="neg">−4,7</td><td class="neg">−5,1</td><td class="neg">−5,4</td><td class="neg">−5,7</td></tr>
+      <tr><td>(−) CAPEX</td><td class="neg">−270</td><td>—</td><td>—</td><td class="neg">−35</td><td class="neg">−25</td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr class="tot"><td>(=) FCFF</td><td class="neg">−270,0</td><td class="pos">59,5</td><td class="pos">95,3</td><td class="pos">76,0</td><td class="pos">102,4</td><td class="pos">147,5</td><td class="pos">164,3</td><td class="pos">180,7</td><td class="pos">197,9</td><td class="pos">215,6</td></tr>
+      <tr class="sub"><td>Fator Desconto (WACC 11,71%)</td><td>1,000</td><td>0,895</td><td>0,801</td><td>0,717</td><td>0,641</td><td>0,574</td><td>0,513</td><td>0,459</td><td>0,411</td><td>0,368</td></tr>
+      <tr class="sub"><td>FCL Descontado</td><td class="neg">—</td><td class="pos">53,3</td><td class="pos">76,4</td><td class="pos">54,5</td><td class="pos">65,6</td><td class="pos">84,7</td><td class="pos">84,3</td><td class="pos">83,0</td><td class="pos">81,3</td><td class="pos">79,3</td></tr>
+    </tbody>
+  </table></div></div>
+
+  <p class="st">CAPEX — Estrutura do Investimento (R$ MM)</p>
+  <div class="g2">
+    <div class="tc"><div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Ativo</th><th>Y0 (2026)</th><th>Y3</th><th>Y4</th><th>Taxa Dep.</th></tr></thead>
+      <tbody>
+        <tr><td>Estufas FVH e hidroponia</td><td>38</td><td>15</td><td>10</td><td>6,67%/ano</td></tr>
+        <tr><td>Confinamento inteligente</td><td>55</td><td>—</td><td>—</td><td>5%/ano</td></tr>
+        <tr><td>Infraestrutura hídrica</td><td>28</td><td>—</td><td>—</td><td>5%/ano</td></tr>
+        <tr><td>Energia solar + biodigestor</td><td>22</td><td>—</td><td>—</td><td>4%/ano</td></tr>
+        <tr><td>Armazenagem</td><td>30</td><td>—</td><td>—</td><td>5%/ano</td></tr>
+        <tr><td>Frota e implementos</td><td>42</td><td>20</td><td>15</td><td>10%/ano</td></tr>
+        <tr><td>LTE / IoT / telemetria</td><td>18</td><td>—</td><td>—</td><td>14,29%/ano</td></tr>
+        <tr><td>Certificações e governança (MBP)</td><td>12</td><td>—</td><td>—</td><td>20%/ano</td></tr>
+        <tr><td>Capital de giro inicial (2 ciclos)</td><td>25</td><td>—</td><td>—</td><td>—</td></tr>
+        <tr class="tot"><td>CAPEX Total</td><td>270</td><td>35</td><td>25</td><td>—</td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">Fluxo do Equity (Distribuições SCP)</div><div class="cs">R$ MM | Distribuições anuais à SCP do investidor equity</div></div><span class="ctag gn">Bar</span></div><div class="cw"><canvas id="cEquity"></canvas></div></div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- WACC -->
+<div id="tab-wacc" class="tab-panel">
+  <p class="st f">WACC — Custo Médio Ponderado de Capital</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">Decomposição WACC — CAPM + Project Finance</div><div class="cs">Ke 21,6% · Kd 6,93% · WACC 11,71% (estrutura tripartite)</div></div><span class="ctag gn">Bar Horizontal</span></div><div class="cw"><canvas id="cWacc"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">ROIC vs WACC</div><div class="cs">Spread crescente · Criação de valor a partir de Y1</div></div><span class="ctag gl">Dupla Linha</span></div><div class="cw"><canvas id="cRoic"></canvas></div></div>
+  </div>
+  <div class="g2">
+    <div class="cc"><ul class="pl">
+      <li><span class="plk">Taxa Livre de Risco (Selic longa)</span><span class="plv">15,00%</span></li>
+      <li><span class="plk">Prêmio de Risco de Mercado (ERP)</span><span class="plv">3,50%</span></li>
+      <li><span class="plk">Beta Realavancado (estrutura RWB 75% D)</span><span class="plv">1,4846</span></li>
+      <li><span class="plk">Risco Brasil (CDS 5Y)</span><span class="plv">1,45%</span></li>
+      <li class="plh"><span class="plk">Ke — Custo Capital Próprio (CAPM)</span><span class="plv">21,65%</span></li>
+      <li><span class="plk">Custo Project Finance (Kd bruto)</span><span class="plv">10,50%</span></li>
+      <li><span class="plk">Kd líquido [10,5% × (1−34%)]</span><span class="plv">6,93%</span></li>
+      <li><span class="plk">Estrutura Low: 40% Equity / 60% Dívida</span><span class="plv">WACC 12,82%</span></li>
+      <li><span class="plk">Estrutura High: 25% Equity / 75% Dívida</span><span class="plv">WACC 10,61%</span></li>
+      <li class="plh"><span class="plk">WACC Mid Utilizado no DCF</span><span class="plv">11,71%</span></li>
+    </ul></div>
+    <div>
+      <div class="tc"><div class="th2"><span class="tt">Peers — Beta Agro Brasil (Comparáveis)</span></div>
+      <table class="tbl">
+        <thead><tr><th>Empresa</th><th>D/E</th><th>β Alav.</th><th>β Desalav.</th></tr></thead>
+        <tbody>
+          <tr><td>SLC Agrícola</td><td>0,344</td><td>1,05</td><td>0,856</td></tr>
+          <tr><td>BrasilAgro</td><td>0,221</td><td>0,92</td><td>0,803</td></tr>
+          <tr><td>Boa Safra Sementes</td><td>0,190</td><td>0,78</td><td>0,693</td></tr>
+          <tr><td>Agrogalaxy</td><td>1,452</td><td>1,25</td><td>0,638</td></tr>
+          <tr><td>Lavoro Agro</td><td>0,735</td><td>1,10</td><td>0,741</td></tr>
+          <tr class="sub"><td>Média / Mediana</td><td>—</td><td>1,02 / 1,05</td><td>0,746 / 0,741</td></tr>
+          <tr class="tot"><td>Beta RWB</td><td colspan="3">1,485 — realavancado à estrutura RWB (D/E = 3,0)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- SENSIBILIDADE -->
+<div id="tab-sensibilidade" class="tab-panel">
+  <p class="st f">Análise de Sensibilidade — 2 Matrizes</p>
+  <div class="g2">
+    <div class="cc"><div class="ch"><div><div class="ct">EV por WACC (g fixo 4%)</div><div class="cs">Enterprise Value (R$ MM)</div></div><span class="ctag gn">Bar</span></div><div class="cw"><canvas id="cSensW"></canvas></div></div>
+    <div class="cc"><div class="ch"><div><div class="ct">EV por Múltiplo EBITDA (WACC 11,71%)</div><div class="cs">Enterprise Value (R$ MM)</div></div><span class="ctag gy">Bar</span></div><div class="cw"><canvas id="cSensM"></canvas></div></div>
+  </div>
+  <p class="st">Matriz 1 — Enterprise Value (R$ MM): WACC × Taxa de Crescimento Terminal (g)</p>
+  <div class="tc"><div style="overflow-x:auto"><table class="stbl">
+    <thead><tr><th>g ↓ / WACC →</th><th>10,0%</th><th>11,0%</th><th>11,5%</th><th>11,71% ★</th><th>12,0%</th><th>13,0%</th></tr></thead>
+    <tbody>
+      <tr><th>2,0%</th><td class="hh">1.560</td><td class="hh">1.318</td><td class="hm2">1.217</td><td class="hm2">1.171</td><td class="hm2">1.126</td><td class="hl2">970</td></tr>
+      <tr><th>3,0%</th><td class="hh">1.723</td><td class="hh">1.435</td><td class="hm2">1.317</td><td class="hm2">1.264</td><td class="hm2">1.212</td><td class="hl2">1.035</td></tr>
+      <tr><th>4,0% ★</th><td class="hh">1.941</td><td class="hh">1.586</td><td class="hm2">1.444</td><td class="hbase">★ 1.333</td><td class="hm2">1.320</td><td class="hl2">1.115</td></tr>
+      <tr><th>5,0%</th><td class="hh">2.246</td><td class="hh">1.786</td><td class="hm2">1.610</td><td class="hm2">1.534</td><td class="hm2">1.459</td><td class="hm2">1.215</td></tr>
+      <tr><th>6,0%</th><td class="hh">2.703</td><td class="hh">2.067</td><td class="hm2">1.837</td><td class="hm2">1.741</td><td class="hm2">1.644</td><td class="hm2">1.343</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nb" style="margin:10px 14px 14px">★ Célula base: WACC 11,71% · g 4% · EV R$ 1.333 MM</div></div>
+
+  <p class="st">Matriz 2 — Enterprise Value (R$ MM): WACC × Múltiplo EV/EBITDA</p>
+  <div class="tc"><div style="overflow-x:auto"><table class="stbl">
+    <thead><tr><th>Mult \ WACC →</th><th>10,0%</th><th>11,0%</th><th>11,5%</th><th>11,71% ★</th><th>12,0%</th><th>13,0%</th></tr></thead>
+    <tbody>
+      <tr><th>8× ★</th><td class="hh">1.474</td><td class="hh">1.356</td><td class="hm2">1.301</td><td class="hbase">★ 1.228</td><td class="hm2">1.247</td><td class="hl2">1.148</td></tr>
+      <tr><th>9×</th><td class="hh">1.607</td><td class="hh">1.478</td><td class="hm2">1.418</td><td class="hm2">1.340</td><td class="hm2">1.360</td><td class="hm2">1.251</td></tr>
+      <tr><th>10×</th><td class="hh">1.739</td><td class="hh">1.600</td><td class="hm2">1.535</td><td class="hm2">1.453</td><td class="hm2">1.472</td><td class="hm2">1.355</td></tr>
+      <tr><th>11×</th><td class="hh">1.871</td><td class="hh">1.722</td><td class="hm2">1.652</td><td class="hm2">1.565</td><td class="hm2">1.585</td><td class="hm2">1.459</td></tr>
+      <tr><th>12×</th><td class="hh">2.003</td><td class="hh">1.844</td><td class="hm2">1.769</td><td class="hm2">1.677</td><td class="hm2">1.697</td><td class="hm2">1.563</td></tr>
+    </tbody>
+  </table></div>
+  <div class="nb" style="margin:10px 14px 14px">★ Célula base: WACC 11,71% · Múltiplo 8× · EV R$ 1.228 MM</div></div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- PREMISSAS -->
+<div id="tab-premissas" class="tab-panel">
+  <p class="st f">Premissas Macroeconômicas & Operacionais</p>
+  <div class="cc"><div class="ch"><div><div class="ct">IPCA, Selic & PIB Agronegócio</div><div class="cs">% | 2026–2035 · horizonte 10 anos</div></div><span class="ctag gn">Tripla Linha</span></div><div class="cw"><canvas id="cMacro"></canvas></div></div>
+  <div class="g2">
+    <div class="tc"><div class="th2"><span class="tt">Premissas Macroeconômicas</span></div>
+    <div style="overflow-x:auto"><table class="tbl">
+      <thead><tr><th>Variável</th><th>2026</th><th>2027</th><th>2028</th><th>2029</th><th>2030–35</th></tr></thead>
+      <tbody>
+        <tr><td>IPCA</td><td>4,17%</td><td>3,80%</td><td>3,52%</td><td>3,50%</td><td>3,50%</td></tr>
+        <tr><td>Selic Nominal</td><td>12,50%</td><td>11,50%</td><td>10,50%</td><td>10,00%</td><td>10,00%</td></tr>
+        <tr><td>Project Finance CAPEX</td><td>10,50%</td><td>10,50%</td><td>10,50%</td><td>10,50%</td><td>10,50%</td></tr>
+        <tr><td>PIB Brasil</td><td>1,84%</td><td>1,80%</td><td>2,00%</td><td>2,00%</td><td>2,00%</td></tr>
+        <tr><td>Crescimento PIB Agro</td><td>8,00%</td><td>7,00%</td><td>6,00%</td><td>5,00%</td><td>4,00%</td></tr>
+        <tr class="tot"><td>Câmbio R$/USD (carbono)</td><td>5,40</td><td>5,45</td><td>5,50</td><td>5,50</td><td>5,50</td></tr>
+      </tbody>
+    </table></div></div>
+    <div class="tc"><div class="th2"><span class="tt">Premissas Operacionais — Drivers</span></div>
+    <table class="tbl"><tbody>
+      <tr><td>Cabeças em confinamento (Y1→Y9)</td><td style="text-align:right;font-weight:700">10.000 → 14.750</td></tr>
+      <tr><td>Ciclos de abate por ano</td><td style="text-align:right;font-weight:700">1,05 (constante)</td></tr>
+      <tr><td>Área cultivada (ha, Y1→Y9)</td><td style="text-align:right;font-weight:700">9.000 → 11.400 ha</td></tr>
+      <tr><td>Safras por ano</td><td style="text-align:right;font-weight:700">3 safras (verão+2ª+3ª)</td></tr>
+      <tr><td>Contratos RAAS (Y1→Y9)</td><td style="text-align:right;font-weight:700">1 → 15</td></tr>
+      <tr><td>tCO2 certificada/ano (Y1→Y9)</td><td style="text-align:right;font-weight:700">8.000 → 58.000</td></tr>
+      <tr><td>Preço carbono (USD/tCO2)</td><td style="text-align:right;font-weight:700">$15 → $22 (Y1→Y9)</td></tr>
+      <tr><td>SCPs JAV ativas (Y1→Y9)</td><td style="text-align:right;font-weight:700">1 → 11</td></tr>
+      <tr><td>% participação RWB nas SCPs</td><td style="text-align:right;font-weight:700">20% → 14%</td></tr>
+      <tr class="sub"><td>Benefício FVH vs. ração convencional</td><td style="text-align:right;font-weight:700" class="pos">−40% custo alimentar</td></tr>
+      <tr class="tot"><td>Crescimento terminal (g)</td><td style="text-align:right;font-weight:700">4,0%</td></tr>
+    </tbody></table></div>
+  </div>
+  <p class="st">Análise de Cenários</p>
+  <div class="scg">
+    <div class="scc cons"><div class="sch">⚠ Conservador (Ativo)</div>
+      <div class="sci"><span class="scl">Receita Y9</span><span class="scv">R$ 516 MM</span></div>
+      <div class="sci"><span class="scl">EBITDA Y9</span><span class="scv pos">R$311,7MM (60,7%)</span></div>
+      <div class="sci"><span class="scl">Enterprise Value</span><span class="scv">R$ 1.333 MM</span></div>
+      <div class="sci"><span class="scl">TIR Equity</span><span class="scv pos">49,2% a.a.</span></div>
+      <div class="sci"><span class="scl">WACC</span><span class="scv">11,71%</span></div>
+    </div>
+    <div class="scc base"><div class="sch">★ Moderado (+5–8% CAGR)</div>
+      <div class="sci"><span class="scl">Receita Y5</span><span class="scv pos">R$ 381 MM</span></div>
+      <div class="sci"><span class="scl">EBITDA Y5</span><span class="scv pos">~R$240MM (63%)</span></div>
+      <div class="sci"><span class="scl">Enterprise Value</span><span class="scv pos">R$ 1.500–1.700 MM</span></div>
+      <div class="sci"><span class="scl">TIR Equity</span><span class="scv pos">> 55% a.a.</span></div>
+      <div class="sci"><span class="scl">WACC</span><span class="scv">11,0%</span></div>
+    </div>
+    <div class="scc opt"><div class="sch">▲ Otimista (+12–16% CAGR)</div>
+      <div class="sci"><span class="scl">Receita Y5</span><span class="scv pos">R$ 402 MM</span></div>
+      <div class="sci"><span class="scl">EBITDA Y5</span><span class="scv pos">>R$260MM (65%+)</span></div>
+      <div class="sci"><span class="scl">Enterprise Value</span><span class="scv pos">R$ 1.941–2.246 MM</span></div>
+      <div class="sci"><span class="scl">TIR Equity</span><span class="scv pos">> 65% a.a.</span></div>
+      <div class="sci"><span class="scl">WACC</span><span class="scv">10,0%</span></div>
+    </div>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+<!-- TESE -->
+<div id="tab-tese" class="tab-panel">
+  <p class="st f">Tese de Investimento — RWB Rural Wealth Brazil</p>
+  <div class="dc">
+    <h3>🌿 Company Overview — Plataforma Agroindustrial 6.0</h3>
+    <p>Plataforma privada de investimento e transformação produtiva do agronegócio brasileiro. O Programa Agropecuária Industrial 6.0 converte fazendas em plataformas agroindustriais via modelo trivertical JAV + RAAS + COGA, tendo a Forragem Verde Hidropônica (FVH) como núcleo tecnológico que elimina a dependência de commodity para nutrição animal. Caso de referência: fazenda de 10.000 ha / 10.000 cabeças. Governança IFRS com CPR registrada na B3. Mercado endereçável: R$980Bi (pecuária intensificável) + R$340Bi (agricultura precisão) + US$22Bi global (créditos carbono). Ausência de concorrente direto com arquitetura equivalente no Brasil.</p>
+  </div>
+  <div class="kstrip">
+    <div class="kc"><div class="kl">Enterprise Value</div><div class="kv">R$ 1.333 MM</div><div class="ks">WACC 11,71% · g 4%</div></div>
+    <div class="kc"><div class="kl">TIR Equity</div><div class="kv">49,2% a.a.</div><div class="ks">TIR Projeto 42,6%</div></div>
+    <div class="kc"><div class="kl">Margem EBITDA Y9</div><div class="kv">60,7%</div><div class="ks">R$ 311,7 MM absoluto</div></div>
+    <div class="kc"><div class="kl">CAPEX / Estrutura</div><div class="kv">R$ 270 MM</div><div class="ks">PF 60% · CPR 15% · Equity 25%</div></div>
+    <div class="kc"><div class="kl">ROI Equity Ano 5</div><div class="kv">5,82×</div><div class="ks">Sobre equity R$67,5MM</div></div>
+  </div>
+  <p class="st">Análise SWOT</p>
+  <div class="swg">
+    <div class="swc"><div class="swt gn">▲ Forças</div>
+      <div class="swi">Margem EBITDA estrutural 53%–60%+ eliminando dependência de commodity via FVH on-farm</div>
+      <div class="swi">Modelo trivertical descorrelacionado (JAV + RAAS + COGA) reduz volatilidade em ~40%</div>
+      <div class="swi">Ausência de concorrente com arquitetura equivalente — integração única no Brasil</div>
+      <div class="swi">TIR equity de 49,2% a.a. com governança IFRS habilitando capital internacional</div>
+      <div class="swi">CPR registrada na B3 como colateral e barreira de saída estrutural</div>
+      <div class="swi">Economia FVH: R$28–59MM/ano de economia em insumos alimentares vs. convencional</div>
+    </div>
+    <div class="swc"><div class="swt rd">▼ Fraquezas</div>
+      <div class="swi">CAPEX intensivo de R$270MM por fazenda com ciclo de implantação de 18 meses</div>
+      <div class="swi">Dependência de aprovação de Project Finance para escalabilidade do modelo</div>
+      <div class="swi">Complexidade jurídica dos instrumentos: CPR Verde, PMFS, SCP, CRA, FIP</div>
+      <div class="swi">Concentração geográfica inicial — modelo validado em 1 fazenda antes de replicar</div>
+    </div>
+    <div class="swc"><div class="swt au">◆ Oportunidades</div>
+      <div class="swi">27% do PIB brasileiro em agronegócio com produtividade pecuária 10× abaixo do potencial técnico</div>
+      <div class="swi">Crescimento do mercado voluntário de carbono — US$22Bi global endereçável</div>
+      <div class="swi">Selic elevada criando janela competitiva para Project Finance a 6%–15%</div>
+      <div class="swi">Demanda internacional por alimentos sustentáveis rastreáveis com certificação ambiental</div>
+      <div class="swi">CRA/FIP lastreado no portfólio convertendo equity em renda fixa com liquidez B3</div>
+    </div>
+    <div class="swc"><div class="swt tl">⚠ Riscos / Ameaças</div>
+      <div class="swi">Volatilidade da arroba e das commodities (mitigada pela descorrelação trivertical)</div>
+      <div class="swi">Risco climático apesar da proteção off-grid e do sistema hídrico próprio</div>
+      <div class="swi">Mudança regulatória no mercado de carbono (EC 109/2021 e derivações)</div>
+      <div class="swi">Inadimplência do produtor parceiro (mitigada por CPR registrada na B3 como colateral real)</div>
+    </div>
+  </div>
+  <div class="cc"><h3 style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--forest3);margin-bottom:12px;">🎯 Tese de Investimento e Instrumentos de Saída</h3>
+    <p style="font-size:13px;color:var(--textm);line-height:1.75">Convergência rara de tecnologia agropecuária validada (FVH), instrumentos financeiros registrados (CPR, CRA, FIP, SCP B3), governança IFRS auditável e parceria com alinhamento real de interesses. EBITDA 53%–60%+ estrutural, TIR equity de 49,2% a.a., valuation de R$1,2Bi no Ano 3 e candidata a exit via: (1) Venda da participação na SCP no Ano 3+ por múltiplo de EBITDA; (2) Emissão de CRA lastreado no portfólio convertendo equity em renda fixa com liquidez B3; (3) IPO ou FIP público com portfólio acima de R$500MM de EBITDA consolidado no horizonte Y3–Y5.</p>
+  </div>
+  <div class="footer-bar"><span>Documento Confidencial</span><span class="sep">|</span><span>FIC Equity</span><span class="sep">|</span><span>DCF Institucional RWB Rural Wealth Brazil</span><span class="sep">|</span><span>2026</span><span class="sep">|</span><span>Para Investidores Institucionais, FIPs, Family Offices e Fundos de Agro</span></div>
+</div>
+
+</div>
+<script>
+function switchTab(n){document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+n).classList.add('active');event.currentTarget.classList.add('active');}
+const F='#083008',F2='#0e420e',F3='#165416',F4='#1e6a1e',
+  G='#2a8a2a',GM='#3aaa3a',GB='#4ec44e',GL='#88dd88',GP='#c0f0c0',
+  GOLD='#c8a000',RED='#c03030',TEAL='#108888',AMB='#a07020',MU='#4a7a4a';
+const anos=['2026','2027','2028','2029','2030','2031','2032','2033','2034','2035'];
+const a9=['2027','2028','2029','2030','2031','2032','2033','2034','2035'];
+function gGn(i,n){const t=i/(n-1);const r=Math.round(8+36*t),g=Math.round(48+100*t);return `rgb(${r},${g},${r})`;}
+function gGnV(i,n){const t=i/(n-1);return `rgba(${Math.round(14+36*t)},${Math.round(84+100*t)},${Math.round(14+36*t)},0.88)`;}
+
+document.addEventListener('DOMContentLoaded',function(){
+  const rb=[0,208.0,237.8,271.5,307.7,352.9,389.9,429.7,471.7,516.1];
+  const ebitda=[0,109.73,129.65,152.60,176.64,208.82,232.66,258.08,284.35,311.67];
+  const fcff=[-270,59.49,95.30,76.01,102.36,147.49,164.27,180.74,197.86,215.64];
+  const fclD=[0,53.3,76.4,54.5,65.6,84.7,84.3,83.0,81.3,79.3];
+  const pec=[0,38.22,41.54,45.25,49.16,53.30,57.89,62.97,68.33,74.25];
+  const agri=[0,148.0,163.0,179.2,194.9,213.6,230.7,248.9,268.2,288.8];
+  const raas=[0,9.6,12.4,15.6,19.5,24.4,29.2,33.7,38.2,42.8];
+  const coga=[0,4.21,6.82,9.39,12.10,15.56,18.41,21.22,24.10,27.06];
+  const jav=[0,8.0,14.0,22.1,32.0,46.0,53.8,63.0,72.8,83.2];
+  const equity=[0,21.9,25.9,30.5,35.3,41.8,46.5,51.6,56.9,62.3];
+  const roic=[0,25.1,29.9,34.8,40.2,48.1,53.9,60.2,66.6,73.3];
+  const waccL=Array(10).fill(11.71);
+  const ipca=[4.17,3.80,3.52,3.50,3.50,3.50,3.50,3.50,3.50,3.50];
+  const selic=[12.5,11.5,10.5,10.0,10.0,10.0,10.0,10.0,10.0,10.0];
+  const pibAgro=[8.0,7.0,6.0,5.0,5.0,4.0,4.0,4.0,4.0,4.0];
+
+  // EV Donut
+  new Chart(document.getElementById('cEvComp'),{type:'doughnut',
+    data:{labels:['NPV Fluxos — R$357,6MM','TV Gordon — R$975,8MM'],
+      datasets:[{data:[357.6,975.8],backgroundColor:[G,F],borderColor:'#c0f0c0',borderWidth:3}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',
+      plugins:{legend:{position:'bottom',labels:{font:{family:'Montserrat',size:11},color:'#1a3a1a',padding:14}},
+        tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw.toFixed(1)+' MM'}}}}});
+
+  // FCL Descontado
+  new Chart(document.getElementById('cFclD'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCL Desc. (R$ MM)',data:fclD,backgroundColor:fclD.map(v=>v>=0?G:RED),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Receita Anual
+  new Chart(document.getElementById('cRecAnual'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'Receita Bruta (R$ MM)',data:rb,backgroundColor:rb.map((_,i)=>gGnV(i,10)),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Mix Receita Stacked
+  new Chart(document.getElementById('cRecMix'),{type:'bar',
+    data:{labels:anos,datasets:[
+      {label:'Pecuária (FVH)',data:pec,backgroundColor:GP,stack:'r'},
+      {label:'Agricultura',data:agri,backgroundColor:GB,stack:'r'},
+      {label:'RAAS',data:raas,backgroundColor:G,stack:'r'},
+      {label:'COGA (Carbono)',data:coga,backgroundColor:F3,stack:'r'},
+      {label:'JAV (SCPs)',data:jav,backgroundColor:F,stack:'r'}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:10},color:'#1a3a1a'}}},
+      scales:{x:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MU}},
+        y:{stacked:true,ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}}}}});
+
+  // EBITDA
+  new Chart(document.getElementById('cEbitda'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'EBITDA (R$ MM)',data:ebitda,backgroundColor:ebitda.map((_,i)=>gGnV(i,10)),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Margens
+  const mB=[0,70.8,71.9,73.0,73.7,74.8,75.2,75.5,75.7,75.8];
+  const mE=[0,53.1,54.8,56.5,57.7,59.5,60.0,60.4,60.6,60.7];
+  const mEB=[0,44.2,46.9,48.5,50.1,52.8,53.9,54.9,55.6,56.2];
+  const mL=[0,22.4,25.1,26.9,28.4,30.8,31.9,32.8,33.6,34.2];
+  new Chart(document.getElementById('cMargens'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'Margem Bruta',data:mB,borderColor:GP,backgroundColor:'transparent',tension:0.3,pointRadius:4,borderDash:[2,2],spanGaps:true},
+      {label:'Margem EBITDA',data:mE,borderColor:GB,backgroundColor:'transparent',tension:0.3,pointRadius:5,spanGaps:true},
+      {label:'Margem EBIT',data:mEB,borderColor:G,backgroundColor:'transparent',tension:0.3,pointRadius:4,borderDash:[4,2],spanGaps:true},
+      {label:'Margem Líquida',data:mL,borderColor:F3,backgroundColor:'transparent',tension:0.3,pointRadius:4,borderDash:[7,3],spanGaps:true}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:10},color:'#1a3a1a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,0.05)'},min:0,max:80},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // FCFF Bar
+  new Chart(document.getElementById('cFcffBar'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'FCFF (R$ MM)',data:fcff,backgroundColor:fcff.map((v,i)=>v>=0?gGnV(i,10):RED),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // FCFF Acumulado
+  let ac=0;const fcffAcum=fcff.map(v=>{ac+=v;return+ac.toFixed(1);});
+  new Chart(document.getElementById('cFcffAcum'),{type:'line',
+    data:{labels:anos,datasets:[{label:'FCFF Acumulado (R$ MM)',data:fcffAcum,borderColor:G,backgroundColor:'rgba(42,138,42,0.08)',fill:true,tension:0.4,pointRadius:5,pointBackgroundColor:fcffAcum.map(v=>v>=0?G:RED)}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Fluxo Equity (distribuições SCP)
+  new Chart(document.getElementById('cEquity'),{type:'bar',
+    data:{labels:anos,datasets:[{label:'Distribuições SCP (R$ MM)',data:[0,...equity.slice(1)],backgroundColor:equity.map((_,i)=>gGnV(i,10)),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // WACC Decomp
+  new Chart(document.getElementById('cWacc'),{type:'bar',
+    data:{labels:['Selic Longa (Rf)','ERP × Beta (1,485)','Risco Brasil (CDS)','Ke = 21,65%','Kd PF líquido (6,93%)','WACC Mid (11,71%)'],
+      datasets:[{data:[15.0,5.197,1.45,21.647,6.93,11.71],backgroundColor:[F,F2,F3,GM,TEAL,G],borderRadius:4}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' '+ctx.raw.toFixed(3)+'%'}}},
+      scales:{x:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v+'%'},grid:{color:'rgba(0,0,0,0.05)'}},y:{ticks:{font:{family:'Montserrat',size:10},color:'#1a3a1a'}}}}});
+
+  // ROIC vs WACC
+  new Chart(document.getElementById('cRoic'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'ROIC Projeto (%)',data:roic,borderColor:G,backgroundColor:'transparent',tension:0.3,pointRadius:5,pointBackgroundColor:roic.map(v=>v>11.71?G:RED),spanGaps:true},
+      {label:'WACC (11,71%)',data:waccL,borderColor:MU,backgroundColor:'transparent',borderDash:[6,3],pointRadius:0}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#1a3a1a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(0)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Sens WACC (g=4%)
+  const wL=['10,0%','11,0%','11,5%','11,71% ★','12,0%','13,0%'];
+  const evW=[1941,1586,1444,1333,1320,1115];
+  new Chart(document.getElementById('cSensW'),{type:'bar',
+    data:{labels:wL,datasets:[{data:evW,backgroundColor:wL.map((_,i)=>i===3?G:`rgba(42,138,42,${0.22+i*0.06})`),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw+' MM'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>'R$ '+v+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Sens Múltiplo
+  const mLb=['8× ★','9×','10×','11×','12×'];
+  const evM=[1228,1360,1472,1585,1697];
+  new Chart(document.getElementById('cSensM'),{type:'bar',
+    data:{labels:mLb,datasets:[{data:evM,backgroundColor:mLb.map((_,i)=>i===0?F3:`rgba(30,106,30,${0.4+i*0.12})`),borderRadius:4}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>' R$ '+ctx.raw+' MM'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>'R$ '+v+' MM'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+  // Macro
+  new Chart(document.getElementById('cMacro'),{type:'line',
+    data:{labels:anos,datasets:[
+      {label:'IPCA (%)',data:ipca,borderColor:GB,backgroundColor:'transparent',tension:0.4,pointRadius:4},
+      {label:'Selic Nominal (%)',data:selic,borderColor:F3,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[8,4]},
+      {label:'PIB Agronegócio (%)',data:pibAgro,borderColor:GOLD,backgroundColor:'transparent',tension:0.4,pointRadius:4,borderDash:[4,3]}
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{family:'Montserrat',size:11},color:'#1a3a1a'}}},
+      scales:{y:{ticks:{font:{family:'Montserrat',size:10},color:MU,callback:v=>v.toFixed(2)+'%'},grid:{color:'rgba(0,0,0,0.05)'}},x:{ticks:{font:{family:'Montserrat',size:10},color:MU}}}}});
+
+});
+</script>
+</body>
+</html>

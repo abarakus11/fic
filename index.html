@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Financial Intelligence Center — DCF Valuation Hub · FIC Capital Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --silver-brightest:#f8f8f8;--silver-bright:#e8e8e8;--silver-light:#d4d4d4;
+  --silver:#b8b8b8;--silver-mid:#989898;--silver-deep:#747474;--silver-dark:#585858;
+  --graphite:#383838;--ink:#161616;
+  --header-bg:#0e0e0e;--header-bg-2:#181818;--bg:#f6f6f6;
+  --card-bg:#ffffff;--card-border:#e0e0e0;--card-border-strong:#c0c0c0;
+  --text-dark:#0e0e0e;--text-mid:#2e2e2e;--text-muted:#787878;
+  --text-on-dark:#e8e8e8;--text-on-dark-mid:#b0b0b0;--text-on-dark-muted:#606060;
+  --green:#2a7a2a;--red:#c03030;--amber:#a06020;--teal:#207070;--blue:#2060a0;--violet:#6a4d9c;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+html,body{background:var(--bg);color:var(--text-dark);font-family:'Montserrat',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+::selection{background:rgba(120,120,120,.25);}
+
+/* ===================== HEADER ===================== */
+header{background:linear-gradient(180deg,var(--header-bg) 0%,var(--header-bg-2) 100%);position:sticky;top:0;z-index:100;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,#383838,#c8c8c8,#f0f0f0,#c8c8c8,#383838) 1;}
+.header-inner{padding:0 56px;}
+.header-top{display:flex;align-items:center;justify-content:space-between;padding:24px 0 24px;gap:24px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:18px;}
+.brand-mark{width:50px;height:50px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:22px;color:#0e0e0e;background:linear-gradient(145deg,#f0f0f0,#989898);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(0,0,0,.4);}
+.brand h1{font-size:22px;font-weight:900;background:linear-gradient(135deg,#f0f0f0 0%,#b0b0b0 50%,#e8e8e8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:.05em;text-transform:uppercase;line-height:1.1;}
+.brand h1 .sub{display:block;font-size:11px;font-weight:400;letter-spacing:.16em;margin-top:5px;background:linear-gradient(90deg,#909090,#c8c8c8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.brand p{font-size:10px;color:var(--text-on-dark-muted);letter-spacing:.2em;text-transform:uppercase;margin-top:7px;font-weight:500;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.hsearch{position:relative;}
+.hsearch input{background:rgba(180,180,180,.06);border:1px solid rgba(180,180,180,.22);color:var(--silver-light);padding:9px 14px 9px 36px;border-radius:8px;font-family:'Montserrat',sans-serif;font-size:12px;outline:none;width:280px;transition:border-color .18s;}
+.hsearch input:focus{border-color:var(--silver-mid);}
+.hsearch input::placeholder{color:var(--text-on-dark-muted);}
+.hsearch svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:14px;height:14px;stroke:var(--text-on-dark-muted);}
+.hbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:8px;border:1px solid rgba(180,180,180,.25);background:rgba(180,180,180,.06);color:var(--silver-light);font-family:'Montserrat',sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;cursor:pointer;transition:all .18s;white-space:nowrap;}
+.hbtn:hover{background:rgba(200,200,200,.18);color:#fff;border-color:rgba(200,200,200,.5);}
+.hbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;}
+.hbtn-primary{background:linear-gradient(135deg,#e8e8e8,#989898);color:#0e0e0e;border-color:transparent;}
+.hbtn-primary:hover{background:linear-gradient(135deg,#fff,#b0b0b0);color:#0e0e0e;}
+
+/* ===== TOP NAV (replaces sidebar) ===== */
+.header-nav{display:flex;align-items:center;gap:4px;padding:0 0 4px;border-top:1px solid rgba(180,180,180,.12);overflow:visible;}
+.header-nav::-webkit-scrollbar{height:5px;}
+.header-nav::-webkit-scrollbar-thumb{background:rgba(180,180,180,.25);border-radius:5px;}
+.navlink{display:inline-flex;align-items:center;gap:8px;padding:13px 15px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--text-on-dark-mid);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all .16s;position:relative;}
+.navlink svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9;opacity:.7;}
+.navlink:hover{color:#fff;}
+.navlink:hover svg{opacity:1;}
+.navlink.active{color:#fff;border-bottom-color:var(--silver-light);}
+.navlink.active svg{opacity:1;}
+.navlink .codot{width:9px;height:9px;border-radius:3px;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);}
+.navlink .chev{width:12px;height:12px;opacity:.55;transition:transform .18s;}
+.nav-dropdown-wrap{position:relative;flex-shrink:0;}
+.nav-dropdown-wrap.open .chev{transform:rotate(180deg);}
+.nav-dropdown{position:absolute;top:calc(100% + 4px);left:0;min-width:240px;max-height:360px;overflow-y:auto;background:linear-gradient(180deg,#1c1c1c,#141414);border:1px solid rgba(180,180,180,.22);border-radius:10px;padding:6px;box-shadow:0 14px 36px rgba(0,0,0,.5);display:none;z-index:200;}
+.nav-dropdown.open{display:block;}
+.nav-dropdown-item{display:flex;align-items:center;gap:10px;width:100%;padding:10px 13px;border:none;background:transparent;color:var(--text-on-dark-mid);font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-align:left;cursor:pointer;border-radius:7px;transition:background .14s,color .14s;}
+.nav-dropdown-item:hover{background:rgba(200,200,200,.12);color:#fff;}
+.nav-dropdown-item.active{background:rgba(200,200,200,.16);color:#fff;}
+
+/* ===================== CONTENT ===================== */
+.content{padding:36px 56px 70px;width:100%;}
+
+/* HERO */
+.hero{margin-bottom:34px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--silver-deep);font-weight:700;padding:6px 13px;border:1px solid var(--card-border-strong);border-radius:20px;background:#fff;margin-bottom:18px;}
+.hero-eyebrow .dotmk{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,#989898,#585858);}
+.hero h2{font-size:clamp(28px,4.4vw,46px);font-weight:800;line-height:1.06;letter-spacing:-.01em;color:var(--text-dark);max-width:18ch;}
+.hero h2 em{font-style:normal;background:linear-gradient(135deg,#585858,#989898);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{margin-top:18px;max-width:62ch;font-size:14.5px;line-height:1.7;color:var(--text-muted);font-weight:400;}
+.hero-cta{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;}
+.btn-dark{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:13px 24px;border-radius:9px;cursor:pointer;border:none;color:#e8e8e8;background:linear-gradient(135deg,var(--graphite),var(--ink));box-shadow:0 8px 22px -10px rgba(0,0,0,.5);transition:transform .2s,box-shadow .2s;}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(0,0,0,.6);}
+.btn-dark svg{width:15px;height:15px;stroke:currentColor;fill:none;}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;padding:13px 22px;border-radius:9px;cursor:pointer;color:var(--text-mid);background:#fff;border:1px solid var(--card-border-strong);transition:all .2s;}
+.btn-outline:hover{border-color:var(--silver-mid);color:var(--text-dark);}
+.btn-outline svg{width:15px;height:15px;stroke:currentColor;fill:none;}
+
+/* SECTION TITLE */
+.section-title{font-size:13px;font-weight:700;color:var(--text-dark);text-transform:uppercase;letter-spacing:.08em;margin:0 0 18px;display:flex;align-items:center;gap:12px;}
+.section-title svg{width:16px;height:16px;stroke:var(--silver-deep);fill:none;stroke-width:1.9;}
+.section-title .count{font-size:10px;font-weight:600;letter-spacing:.05em;padding:4px 11px;border-radius:20px;background:linear-gradient(135deg,rgba(220,220,220,.5),rgba(180,180,180,.25));color:var(--silver-dark);border:1px solid var(--card-border-strong);text-transform:none;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+.sec-head .upd{font-size:10.5px;color:var(--text-muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
+
+/* KPI GRID */
+.grid-6{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:38px;}
+.metric-card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:12px;padding:18px 20px;position:relative;transition:all .2s;overflow:hidden;}
+.metric-card:hover{border-color:var(--silver-mid);box-shadow:0 4px 16px rgba(0,0,0,.07);transform:translateY(-3px);}
+.metric-card::before{content:'';position:absolute;left:0;top:16px;bottom:16px;width:3px;border-radius:2px;background:linear-gradient(180deg,var(--silver-light),var(--silver-mid));}
+.metric-card.green::before{background:var(--green);}
+.metric-card.amber::before{background:var(--amber);}
+.metric-card.teal::before{background:var(--teal);}
+.metric-card.blue::before{background:var(--blue);}
+.metric-card.violet::before{background:var(--violet);}
+.metric-icon{position:absolute;top:16px;right:18px;width:18px;height:18px;opacity:.22;stroke:var(--silver-dark);fill:none;stroke-width:1.8;}
+.metric-label{font-size:9px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;font-weight:600;}
+.metric-value{font-size:22px;font-weight:800;color:var(--silver-dark);line-height:1.05;}
+.metric-value.green{color:var(--green);}.metric-value.amber{color:var(--amber);}
+.metric-value.teal{color:var(--teal);}.metric-value.blue{color:var(--blue);}.metric-value.violet{color:var(--violet);}
+.metric-sub{font-size:10.5px;color:var(--text-muted);margin-top:8px;font-weight:500;}
+
+/* ===================== EXECUTIVE DIRECTORY ===================== */
+.directory-panel{background:var(--card-bg);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.04);}
+.directory-table{width:100%;border-collapse:collapse;}
+.directory-table thead{background:linear-gradient(180deg,#fafafa,#f3f3f3);border-bottom:1px solid var(--card-border);}
+.directory-table th{padding:13px 18px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);text-align:left;white-space:nowrap;}
+.directory-table th:last-child{text-align:right;}
+.directory-row{cursor:pointer;transition:background .15s;border-bottom:1px solid var(--card-border);}
+.directory-row:last-child{border-bottom:none;}
+.directory-row:hover{background:#f8f8f8;}
+.directory-row td{padding:16px 18px;font-size:13px;color:var(--text-mid);vertical-align:middle;}
+.directory-row .co{font-size:14px;font-weight:800;color:var(--text-dark);letter-spacing:.02em;}
+.directory-row .meta{font-size:11px;color:var(--text-muted);margin-top:3px;font-weight:500;}
+.directory-row .num{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:.06em;}
+.directory-row .val{font-weight:700;color:var(--text-dark);font-size:13px;}
+.directory-row .act{text-align:right;white-space:nowrap;}
+.directory-row .act span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--silver-deep);letter-spacing:.04em;transition:color .15s,transform .15s;}
+.directory-row:hover .act span{color:var(--text-dark);transform:translateX(2px);}
+.directory-row .act svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;}
+.directory-empty{padding:48px 20px;text-align:center;color:var(--text-muted);font-size:12px;font-weight:600;letter-spacing:.04em;}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--text-muted);}
+.empty svg{width:42px;height:42px;stroke:var(--silver);fill:none;stroke-width:1.4;margin-bottom:14px;}
+.empty p{font-size:12px;letter-spacing:.04em;font-weight:600;}
+
+/* ===================== MODAL ===================== */
+.overlay{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,10,10,.7);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:.3s;}
+.overlay.open{opacity:1;visibility:visible;}
+.modal{width:min(1180px,96vw);height:min(86vh,860px);background:#fff;border:1px solid var(--card-border-strong);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 100px -30px rgba(0,0,0,.6);transform:scale(.95) translateY(12px);transition:.35s cubic-bezier(.34,1.4,.5,1);}
+.overlay.open .modal{transform:scale(1) translateY(0);}
+.modal-bar{display:flex;align-items:center;gap:14px;padding:14px 20px;border-bottom:1px solid var(--card-border);background:linear-gradient(180deg,var(--header-bg),var(--header-bg-2));}
+.modal-bar .dots{display:flex;gap:7px;}
+.modal-bar .dots span{width:11px;height:11px;border-radius:50%;}
+.modal-bar .dots span:nth-child(1){background:#c03030;}.modal-bar .dots span:nth-child(2){background:#a06020;}.modal-bar .dots span:nth-child(3){background:#2a7a2a;}
+.modal-bar .ttl{font-size:12px;color:var(--silver-light);letter-spacing:.04em;flex:1;display:flex;align-items:center;gap:9px;font-weight:600;}
+.modal-bar .ttl svg{width:14px;height:14px;stroke:var(--silver-mid);fill:none;}
+.modal-bar .url{font-size:11px;color:var(--text-on-dark-muted);background:rgba(180,180,180,.08);padding:6px 12px;border-radius:7px;border:1px solid rgba(180,180,180,.2);}
+.modal-bar button{width:34px;height:34px;border-radius:8px;background:rgba(180,180,180,.08);border:1px solid rgba(180,180,180,.2);color:var(--silver-light);cursor:pointer;transition:.2s;display:grid;place-items:center;}
+.modal-bar button svg{width:16px;height:16px;stroke:currentColor;fill:none;}
+.modal-bar button:hover{color:#fff;border-color:var(--silver-mid);}
+.modal-body{flex:1;position:relative;background:#fff;}
+.modal-body iframe{width:100%;height:100%;border:none;}
+.modal-empty{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:#fafafa;color:var(--text-muted);text-align:center;padding:40px;}
+.modal-empty svg{width:48px;height:48px;stroke:var(--silver);fill:none;stroke-width:1.4;}
+.modal-empty h4{font-size:20px;font-weight:700;color:var(--text-dark);}
+.modal-empty p{font-size:12px;max-width:48ch;line-height:1.7;}
+.modal-empty code{color:var(--silver-dark);background:var(--silver-bright);padding:2px 8px;border-radius:5px;font-weight:600;}
+
+/* FOOTER */
+.footer-bar{background:var(--header-bg);color:var(--text-on-dark-muted);font-size:10.5px;font-weight:500;letter-spacing:.06em;padding:18px 56px;border-top:1px solid rgba(180,180,180,.1);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;}
+.footer-bar .disc{color:rgba(150,150,150,.6);max-width:64ch;line-height:1.6;}
+
+::-webkit-scrollbar{width:11px;height:11px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--silver);border-radius:7px;border:2px solid var(--bg);}
+::-webkit-scrollbar-thumb:hover{background:var(--silver-deep);}
+
+@media(max-width:1200px){.grid-6{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:900px){
+  .header-inner,.content,.footer-bar{padding-left:20px;padding-right:20px;}
+  .hsearch input{width:180px;}
+}
+@media(max-width:640px){
+  .grid-6{grid-template-columns:repeat(2,1fr);}
+  .directory-table th:nth-child(4),.directory-table td:nth-child(4){display:none;}
+  .hsearch{order:3;width:100%;}.hsearch input{width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-mark">F</div>
+        <div>
+          <h1>FINANCIAL INTELLIGENCE CENTER <span class="sub">DCF Valuation Hub · Desk de Valuation Institucional</span></h1>
+          <p>Ecossistema FIC Capital Group · Exercício 2026</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="hsearch">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="globalSearch" placeholder="Buscar por empresa">
+        </div>
+      </div>
+    </div>
+
+    <!-- TOP NAV (substitui a sidebar) -->
+    <nav class="header-nav" id="headerNav"></nav>
+  </div>
+</header>
+
+<!-- ===================== CONTENT ===================== -->
+<div class="content">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="hero-eyebrow"><span class="dotmk"></span> Financial Intelligence Center</span>
+    <h2>Relatórios estratégicos de <em>Fluxo de Caixa Descontado</em>, em uma visão executiva.</h2>
+  </section>
+
+  <!-- KPIs -->
+  <div class="sec-head">
+    <div class="section-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15.5A9 9 0 1 1 8.5 3"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg> Executive Overview</div>
+    <div class="upd">Atualizado · Q2 2026</div>
+  </div>
+  <div class="grid-6" id="kpis"></div>
+
+  <!-- DIRETÓRIO EXECUTIVO -->
+  <section id="reports">
+    <div class="sec-head">
+      <div class="section-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5a1 1 0 0 1 1-1h4l2 2h4a1 1 0 0 1 1 1v2"/><rect x="3" y="9" width="12" height="11" rx="1"/></svg> Diretório Executivo DCF <span class="count"><span id="resultCount">16</span> Relatórios</span></div>
+    </div>
+    <div class="directory-panel">
+      <table class="directory-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Empresa</th>
+            <th>Enterprise Value</th>
+            <th>TIR · a.a.</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="directory"></tbody>
+      </table>
+      <div class="directory-empty" id="directoryEmpty" style="display:none">Nenhum relatório encontrado.</div>
+    </div>
+  </section>
+</div>
+
+<div class="footer-bar">
+  <span>© 2026 FIC CAPITAL · Todos os direitos reservados</span>
+</div>
+
+<!-- ===================== MODAL ===================== -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-bar">
+      <div class="dots"><span></span><span></span><span></span></div>
+      <div class="ttl"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg> <span id="modalTitle">Relatório DCF</span></div>
+      <div class="url" id="modalUrl">/reports/report01.html</div>
+      <button onclick="window.open(document.getElementById('modalUrl').textContent,'_blank')" title="Abrir em nova aba"><svg viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M21 3l-9 9M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg></button>
+      <button id="modalClose" title="Fechar"><svg viewBox="0 0 24 24" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA MODEL — 16 DCF reports
+   ============================================================ */
+const REPORTS = [
+  {n:1, file:"ANIMA",            company:"ANIMA",           code:"ANM-DCF-001", sector:"Wellness Premium",          cat:"Growth Equity",   status:"active", year:"2026", ev:"R$ 10,0 MM",  irr:"72,0%",  wacc:"15,17%", ebitda:"27,75%", color:["#989898","#585858"]},
+  {n:2, file:"BIOFEED",          company:"BIOFEED",         code:"BFD-DCF-002", sector:"Agro-Tech · FVH",           cat:"Venture",         status:"active", year:"2025", ev:"R$ 7,9 MM",   irr:"~95,0%", wacc:"10,50%", ebitda:"37,5%",  color:["#b8b8b8","#747474"]},
+  {n:3, file:"ÇACANA",           company:"ÇACANA",          code:"CAC-DCF-003", sector:"Bebidas Naturais",          cat:"Venture",         status:"active", year:"2026", ev:"R$ 52,2 MM",  irr:"~42,0%", wacc:"14,45%", ebitda:"10,1%",  color:["#a06020","#6a4000"]},
+  {n:4, file:"DEEP_CREATORS",    company:"DEEP CREATORS",   code:"DPC-DCF-004", sector:"SaaS White Label",          cat:"Venture",         status:"active", year:"2025", ev:"R$ 63,2 MM",  irr:"~187%",  wacc:"13,51%", ebitda:"15,3%",  color:["#6a4d9c","#3f2d62]"]},
+  {n:5, file:"FIC_CAPITAL",      company:"FIC CAPITAL",     code:"FIC-DCF-005", sector:"Private Equity",            cat:"Growth Equity",   status:"done",   year:"2026", ev:"R$ 111,4 MM", irr:"38,2%",  wacc:"13,50%", ebitda:"12,5%",  color:["#e8e8e8","#989898"]},
+  {n:6, file:"FICCIONARIOS",     company:"FICCIONARIOS",    code:"FCC-DCF-006", sector:"Mídia Executiva",           cat:"Venture",         status:"active", year:"2026", ev:"R$ 12,1 MM",  irr:"38,2%",  wacc:"13,10%", ebitda:"5,5%",   color:["#989898","#585858"]},
+  {n:7, file:"GOLDEN_VALLEY",    company:"GOLDEN VALLEY",   code:"GLV-DCF-007", sector:"Laticínios",                cat:"Project Finance", status:"done",   year:"2026", ev:"R$ 2,87 Bi",  irr:"—",      wacc:"9,59%",  ebitda:"21,5%",  color:["#a06020","#6a4000"]},
+  {n:8, file:"IPROTECTOR",       company:"IPROTECTOR",      code:"PRT-DCF-008", sector:"TechSec Marketplace",       cat:"Growth Equity",   status:"done",   year:"2025", ev:"R$ 44,9 MM",  irr:"34,44%", wacc:"16,41%", ebitda:"42,0%",  color:["#207070","#0d4040"]},
+  {n:9, file:"LEGAL_EXPERT",     company:"LEGAL EXPERT",    code:"LEX-DCF-009", sector:"Edutech",                   cat:"Venture",         status:"active", year:"2026", ev:"R$ 232,1 MM", irr:"—",      wacc:"18,03%", ebitda:"42,5%",  color:["#2060a0","#10355c"]},
+  {n:10,file:"LEGALCERT",        company:"LEGALCERT",       code:"LCT-DCF-010", sector:"Legaltech",                 cat:"Growth Equity",   status:"done",   year:"2026", ev:"R$ 532 MM",   irr:"287%",   wacc:"16,24%", ebitda:"63,0%",  color:["#383838","#161616"]},
+  {n:11,file:"LIV_ECO_HABITATS", company:"LIV ECO HABITATS",code:"LIV-DCF-011", sector:"Construtech / Real Estate", cat:"Buyout",          status:"done",   year:"2026", ev:"R$ 202,3 MM", irr:"18,0%",  wacc:"9,08%",  ebitda:"88,1%",  color:["#2a7a2a","#114411"]},
+  {n:12,file:"METAL_INVEST_PAY", company:"METAL INVEST PAY",code:"MIP-DCF-012", sector:"Fintech Industrial",        cat:"Venture",         status:"done",   year:"2025", ev:"R$ 179 MM",   irr:"38,7%",  wacc:"22,00%", ebitda:"—",      color:["#2060a0","#10355c"]},
+  {n:13,file:"RWB",              company:"RWB",             code:"RWB-DCF-013", sector:"Agroindustrial 6.0",        cat:"Project Finance", status:"done",   year:"2026", ev:"R$ 1.333 MM", irr:"49,2%",  wacc:"11,71%", ebitda:"—",      color:["#a06020","#6a4000"]},
+  {n:14,file:"SCAN_ATIVOS",      company:"SCAN ATIVOS",     code:"SCN-DCF-014", sector:"Marketplace Judicial",      cat:"Growth Equity",   status:"active", year:"2026", ev:"R$ 17,9 MM",  irr:"41,0%",  wacc:"17,00%", ebitda:"72,0%",  color:["#747474","#383838"]},
+  {n:15,file:"SINATRA",          company:"SINATRA",         code:"SNT-DCF-015", sector:"Hospitalidade Premium",     cat:"Growth Equity",   status:"active", year:"2026", ev:"R$ 264,5 MM", irr:"71,2%",  wacc:"14,73%", ebitda:"44,0%",  color:["#207070","#0d4040"]},
+  {n:16,file:"WALL_BRAZIL",      company:"WALL BRAZIL",     code:"WBR-DCF-016", sector:"Armazenagem / Logística",   cat:"Project Finance", status:"done",   year:"2026", ev:"R$ 1,44 Bi",  irr:"—",      wacc:"9,59%",  ebitda:"36,3%",  color:["#2060a0","#10355c"]},
+];
+// fix a stray bracket in one color value
+REPORTS[3].color = ["#6a4d9c","#3f2d62"];
+
+const STATUS_LABEL = {done:"Concluído", active:"Em andamento", review:"Em revisão"};
+function reportPageUrl(company){return encodeURI(company+'.html');}
+
+/* ---- KPI CARDS ---- */
+const KPIS = [
+  {ico:"sack",     val:"R$ 7,37 Bi", lab:"Enterprise Value Total", sub:"soma dos 16 EVs",    cls:"blue"},
+  {ico:"trend",    val:"42,0%",      lab:"TIR Mediana · a.a.",     sub:"cenário base",       cls:"green"},
+  {ico:"percent",  val:"37,0%",      lab:"Margem EBITDA Y5 Média", sub:"projeção ano 5",     cls:"amber"},
+];
+const ICONS = {
+  folder:'<path d="M4 20h16a1 1 0 0 0 1-1l1-8H6l-2 9zM4 20V6a1 1 0 0 1 1-1h4l2 2h6a1 1 0 0 1 1 1v2"/>',
+  sack:'<path d="M8 3l1.5 3M16 3l-1.5 3M7 6h10c2 3 4 6 4 9a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6c0-3 2-6 4-9z"/><path d="M12 10v8M10.5 11.5h3a1.3 1.3 0 0 1 0 2.6h-3a1.3 1.3 0 0 0 0 2.6h3"/>',
+  trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M16 7h5v5"/>',
+  percent:'<path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>',
+  bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+  check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-5"/>',
+};
+function renderKPIs(){
+  document.getElementById('kpis').innerHTML = KPIS.map(k=>`
+    <div class="metric-card ${k.cls}">
+      <svg class="metric-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">${ICONS[k.ico]}</svg>
+      <div class="metric-label">${k.lab}</div>
+      <div class="metric-value ${k.cls}">${k.val}</div>
+      <div class="metric-sub">${k.sub}</div>
+    </div>`).join('');
+}
+
+/* ---- EXECUTIVE DIRECTORY ---- */
+function directoryRowHTML(r){
+  return `<tr class="directory-row" data-search="${(r.company+' '+r.sector+' '+r.cat).toLowerCase()}" data-report="${reportPageUrl(r.company)}">
+    <td class="num">${String(r.n).padStart(2,'0')}</td>
+    <td><div class="co">${r.company}</div></td>
+    <td class="val">${r.ev}</td>
+    <td class="val">${r.irr}</td>
+    <td class="act"><span>Abrir <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></td>
+  </tr>`;
+}
+function renderDirectory(){
+  const body=document.getElementById('directory');
+  body.innerHTML=REPORTS.map(directoryRowHTML).join('');
+  body.querySelectorAll('.directory-row').forEach(row=>{
+    row.addEventListener('click',()=>{ window.location.href=row.dataset.report; });
+  });
+  applyFilters();
+}
+function applyFilters(){
+  const q=(document.getElementById('globalSearch').value||'').toLowerCase().trim();
+  let shown=0;
+  document.querySelectorAll('.directory-row').forEach(row=>{
+    const ok=!q||row.dataset.search.includes(q);
+    row.style.display=ok?'':'none';
+    if(ok) shown++;
+  });
+  document.getElementById('resultCount').textContent=shown;
+  document.getElementById('directoryEmpty').style.display=shown?'none':'block';
+}
+document.getElementById('globalSearch').addEventListener('input',applyFilters);
+
+/* ---- MODAL ---- */
+const overlay=document.getElementById('overlay'),modalBody=document.getElementById('modalBody');
+function openReport(url,title){
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalUrl').textContent=url;
+  modalBody.innerHTML=`
+    <iframe src="${url}" title="${title}" onload="this.dataset.ok='1'"></iframe>
+    <div class="modal-empty" id="modalEmpty" style="display:none">
+      <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h7"/><path d="M14 2v6h6"/><circle cx="18" cy="18" r="4"/><path d="M18 16.5a.8.8 0 0 1 .6 1.3c-.3.3-.6.4-.6.9M18 20.2v.01"/></svg>
+      <h4>Relatório pronto para conexão</h4>
+      <p>Coloque os arquivos de relatório na pasta <code>reports/</code>, ao lado deste HTML (ex.: <code>${url}</code>), e o relatório será carregado automaticamente aqui. Você também pode abri-lo em nova aba pelo ícone acima.</p>
+    </div>`;
+  const iframe=modalBody.querySelector('iframe'),empty=modalBody.querySelector('#modalEmpty');
+  setTimeout(()=>{ if(iframe.dataset.ok!=='1'){ empty.style.display='flex'; } },900);
+  iframe.addEventListener('error',()=>empty.style.display='flex');
+  overlay.classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(){overlay.classList.remove('open');document.body.style.overflow='';setTimeout(()=>{modalBody.innerHTML='';},340);}
+document.getElementById('modalClose').addEventListener('click',closeModal);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+
+/* ---- TOP NAV ---- */
+function closeEmpresasDropdown(){
+  const wrap=document.getElementById('empresasWrap');
+  const menu=document.getElementById('empresasDropdown');
+  if(!wrap||!menu)return;
+  wrap.classList.remove('open');
+  menu.classList.remove('open');
+}
+function renderTopNav(){
+  const nav=document.getElementById('headerNav');
+  const companyItems=REPORTS.map(r=>`<button type="button" class="nav-dropdown-item" data-company="${r.company}" data-report="${reportPageUrl(r.company)}"><span class="codot" style="background:linear-gradient(145deg,${r.color[0]},${r.color[1]})"></span>${r.company}</button>`).join('');
+  nav.innerHTML=`<a class="navlink active" data-nav="overview"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Visão Geral</a>
+  <div class="nav-dropdown-wrap" id="empresasWrap">
+    <a class="navlink" id="empresasBtn" data-nav="companies"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-3"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg> Empresas <svg class="chev" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></a>
+    <div class="nav-dropdown" id="empresasDropdown">${companyItems}</div>
+  </div>`;
+
+  const overviewLink=nav.querySelector('[data-nav="overview"]');
+  const empresasBtn=document.getElementById('empresasBtn');
+  const empresasWrap=document.getElementById('empresasWrap');
+  const empresasDropdown=document.getElementById('empresasDropdown');
+
+  overviewLink.addEventListener('click',e=>{
+    e.preventDefault();
+    closeEmpresasDropdown();
+    nav.querySelectorAll('.navlink').forEach(n=>n.classList.remove('active'));
+    overviewLink.classList.add('active');
+    empresasDropdown.querySelectorAll('.nav-dropdown-item').forEach(i=>i.classList.remove('active'));
+    document.querySelector('.hero').scrollIntoView({behavior:'smooth'});
+  });
+
+  empresasBtn.addEventListener('click',e=>{
+    e.preventDefault();
+    e.stopPropagation();
+    const isOpen=empresasDropdown.classList.contains('open');
+    closeEmpresasDropdown();
+    if(!isOpen){
+      nav.querySelectorAll('.navlink').forEach(n=>n.classList.remove('active'));
+      empresasBtn.classList.add('active');
+      empresasWrap.classList.add('open');
+      empresasDropdown.classList.add('open');
+      document.getElementById('reports').scrollIntoView({behavior:'smooth'});
+    }
+  });
+
+  empresasDropdown.querySelectorAll('.nav-dropdown-item').forEach(item=>{
+    item.addEventListener('click',e=>{
+      e.stopPropagation();
+      window.location.href=item.dataset.report;
+    });
+  });
+
+  document.addEventListener('click',e=>{
+    if(!empresasWrap.contains(e.target))closeEmpresasDropdown();
+  });
+}
+
+/* ---- EXPORT (sumário CSV — disponível via console se necessário) ---- */
+function exportSummary(){
+  const hdr=['Empresa','Código','Setor','Categoria','Status','Enterprise Value','TIR','WACC','Margem EBITDA Y5','Data-base'];
+  const rows=REPORTS.map(r=>[r.company,r.code,r.sector,r.cat,STATUS_LABEL[r.status],r.ev,r.irr,r.wacc,r.ebitda,r.year]);
+  const csv=[hdr,...rows].map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='sumario_dcf_fic_capital.csv';a.click();
+}
+
+/* ---- BOOT ---- */
+renderKPIs();
+renderDirectory();
+renderTopNav();
+</script>
+</body>
+</html>
